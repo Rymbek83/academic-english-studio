@@ -78,6 +78,27 @@
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     }
 
+    /* Slim Auto-Hiding Contextual Sub-Bar */
+    #reader-subbar {
+      transition: transform 0.22s ease, opacity 0.2s ease;
+      transform: translateY(0);
+      opacity: 1;
+    }
+    #reader-subbar.subbar-hidden {
+      transform: translateY(-105%);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Slide-over Hamburger Drawer */
+    #nav-drawer {
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateX(-100%);
+    }
+    #nav-drawer.open {
+      transform: translateX(0);
+    }
+
     /* Interactive word styling - zero clutter by default */
     .w-tok {
       cursor: pointer;
@@ -180,7 +201,7 @@
     }
 
     /* Popover / Bottom Drawer */
-    #word-popover {
+    .floating-card {
       background-color: var(--bg-surface);
       border: 1px solid var(--border-color);
       box-shadow: var(--shadow-popover);
@@ -198,6 +219,8 @@
     .flip-back { transform: rotateY(180deg); }
 
     /* Custom subtle scrollbar */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     ::-webkit-scrollbar { width: 8px; height: 8px; }
     ::-webkit-scrollbar-track { background: transparent; }
     ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.4); border-radius: 999px; }
@@ -237,158 +260,303 @@
 </head>
 <body data-theme="light" class="min-h-screen antialiased selection:bg-indigo-200 selection:text-indigo-900">
 
-  <!-- Sticky Top Header -->
-  <header class="sticky top-0 z-40 border-b backdrop-blur-md" style="background-color: color-mix(in srgb, var(--bg-surface) 90%, transparent); border-color: var(--border-color);">
-    <div class="max-w-5xl mx-auto px-3 sm:px-5 py-2.5">
-      <!-- Top Row: Brand + Mode Tabs + Theme/Font -->
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <div class="flex items-center gap-2.5">
-          <div class="w-8 h-8 rounded-lg flex items-center justify-center font-bold text-white text-sm shadow-sm" style="background-color: var(--accent);">
-            EN
-          </div>
-          <div>
-            <h1 class="text-sm sm:text-base font-bold leading-tight">Academic English Studio</h1>
-            <p class="text-[11px] leading-tight" style="color: var(--text-muted);">Диссертация • Индустрия 4.0 • Подготовка к экзамену</p>
-          </div>
+  <!-- ==================== SLIM SINGLE-ROW STICKY HEADER (~52px) ==================== -->
+  <header class="sticky top-0 z-40 h-[52px] border-b backdrop-blur-md" style="background-color: color-mix(in srgb, var(--bg-surface) 92%, transparent); border-color: var(--border-color);">
+    <div class="max-w-5xl mx-auto h-full px-2.5 sm:px-5 flex items-center justify-between gap-2">
+      <!-- Left: Hamburger + Brand + Compact Inline Doc Selector -->
+      <div class="flex items-center gap-1.5 sm:gap-2 min-w-0 flex-1 sm:flex-initial">
+        <button id="btn-hamburger" type="button" onclick="toggleDrawer(true)" title="Меню: библиотека документов, оглавление и навигация" class="w-8 h-8 shrink-0 rounded-lg border flex items-center justify-center text-base hover:opacity-80 transition-all" style="background-color: var(--bg-subtle); border-color: var(--border-color); color: var(--text-main);">
+          ☰
+        </button>
+        <div class="w-7 h-7 shrink-0 rounded-lg flex items-center justify-center font-bold text-white text-xs shadow-xs" style="background-color: var(--accent);">
+          EN
         </div>
-
-        <!-- Mode Switcher -->
-        <nav class="flex items-center gap-1 p-1 rounded-xl" style="background-color: var(--bg-subtle);">
-          <button onclick="switchMode('reader')" id="tab-reader" class="mode-tab px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all">
-            📖 Текст и разбор
-          </button>
-          <button onclick="switchMode('grammar')" id="tab-grammar" class="mode-tab px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all">
-            🧠 Справочник
-          </button>
-          <button onclick="switchMode('vocab')" id="tab-vocab" class="mode-tab px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all flex items-center gap-1.5">
-            🃏 Словарь <span id="saved-count-badge" class="px-1.5 py-0.5 text-[10px] rounded-full bg-indigo-500/15 text-indigo-600 dark:text-indigo-300 font-semibold">0</span>
-          </button>
-        </nav>
-
-        <!-- Appearance Controls -->
-        <div class="flex flex-wrap items-center gap-1.5">
-          <!-- Global Speech Speed Control -->
-          <div class="flex items-center rounded-lg border p-0.5 gap-0.5" title="Скорость озвучки" style="border-color: var(--border-color); background-color: var(--bg-subtle);">
-            <span class="text-[11px] pl-1 pr-0.5 select-none" style="color: var(--text-muted);">🔊</span>
-            <button type="button" onclick="setSpeechRate(0.5)" data-rate="0.5" class="speed-pill px-1.5 py-0.5 rounded-md text-[11px] font-semibold">0.5x</button>
-            <button type="button" onclick="setSpeechRate(0.75)" data-rate="0.75" class="speed-pill px-1.5 py-0.5 rounded-md text-[11px] font-semibold">0.75x</button>
-            <button type="button" onclick="setSpeechRate(1)" data-rate="1" class="speed-pill px-1.5 py-0.5 rounded-md text-[11px] font-semibold">1.0x</button>
-            <button type="button" onclick="setSpeechRate(1.25)" data-rate="1.25" class="speed-pill px-1.5 py-0.5 rounded-md text-[11px] font-semibold">1.25x</button>
-          </div>
-          <div class="flex items-center rounded-lg border overflow-hidden" style="border-color: var(--border-color);">
-            <button onclick="changeFontSize(-1)" title="Уменьшить шрифт" class="px-2 py-1 text-xs font-medium hover:opacity-80" style="background-color: var(--bg-subtle);">A-</button>
-            <button onclick="changeFontSize(1)" title="Увеличить шрифт" class="px-2 py-1 text-xs font-medium border-l hover:opacity-80" style="background-color: var(--bg-subtle); border-color: var(--border-color);">A+</button>
-          </div>
-          <button onclick="toggleFontFamily()" id="btn-font-family" title="Переключить шрифт (Serif / Sans)" class="px-2 py-1 rounded-lg border text-xs font-medium" style="border-color: var(--border-color); background-color: var(--bg-subtle);">
-            Serif
-          </button>
-          <div class="flex items-center rounded-lg border p-0.5 gap-0.5" style="border-color: var(--border-color); background-color: var(--bg-subtle);">
-            <button onclick="setTheme('light')" id="th-light" title="Светлая тема" class="w-6 h-6 rounded-md text-xs flex items-center justify-center">☀️</button>
-            <button onclick="setTheme('sepia')" id="th-sepia" title="Бумага (Сепия)" class="w-6 h-6 rounded-md text-xs flex items-center justify-center">📜</button>
-            <button onclick="setTheme('dark')" id="th-dark" title="Тёмная тема" class="w-6 h-6 rounded-md text-xs flex items-center justify-center">🌙</button>
-          </div>
-          <button onclick="openSettingsModal()" title="Настройки (акцент, API-ключ, резервная копия)" class="w-7 h-7 rounded-lg border text-xs flex items-center justify-center hover:opacity-80" style="border-color: var(--border-color); background-color: var(--bg-subtle);">
-            ⚙️
-          </button>
-        </div>
+        <select id="doc-selector-inline" onchange="selectDoc(this.value)" title="Быстрое переключение документа" class="min-w-0 max-w-[140px] sm:max-w-[220px] md:max-w-[260px] px-2 py-1 rounded-lg border text-xs font-medium truncate outline-none cursor-pointer" style="background-color: var(--bg-subtle); border-color: var(--border-color); color: var(--text-main);"></select>
       </div>
 
-      <!-- Document Library Bar (only visible in reader mode) -->
-      <div id="doc-library-bar" class="mt-2 pt-2 border-t flex flex-wrap items-center justify-between gap-2" style="border-color: var(--border-color);">
-        <div class="flex items-center gap-2 flex-1 min-w-[200px]">
-          <span class="text-xs font-semibold whitespace-nowrap" style="color: var(--text-muted);">📚 Документ:</span>
-          <select id="doc-selector" onchange="selectDoc(this.value)" class="flex-1 max-w-md px-2.5 py-1.5 rounded-lg border text-xs sm:text-sm font-medium outline-none" style="background-color: var(--bg-subtle); border-color: var(--border-color); color: var(--text-main);"></select>
-        </div>
-        <div class="flex items-center gap-1.5">
-          <button onclick="openInsertModal()" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-white hover:opacity-90 transition-all flex items-center gap-1" style="background-color: var(--accent);">
-            <span>➕</span> Вставить текст
-          </button>
-          <button onclick="deleteOrResetDoc()" class="px-2.5 py-1.5 rounded-lg border text-xs font-medium hover:opacity-80 transition-all flex items-center gap-1" style="background-color: var(--bg-subtle); border-color: var(--border-color); color: var(--text-secondary);">
-            <span>🗑️</span> <span id="btn-doc-delete-label">Сбросить</span>
-          </button>
-        </div>
-      </div>
+      <!-- Center: Segmented Mode Tabs -->
+      <nav class="flex items-center gap-0.5 p-0.5 rounded-xl shrink-0" style="background-color: var(--bg-subtle);">
+        <button onclick="switchMode('reader')" id="tab-reader" class="mode-tab px-2.5 sm:px-3 py-1 rounded-lg text-xs font-semibold transition-all whitespace-nowrap">
+          📖 <span class="hidden md:inline">Чтение</span>
+        </button>
+        <button onclick="switchMode('grammar')" id="tab-grammar" class="mode-tab px-2.5 sm:px-3 py-1 rounded-lg text-xs font-semibold transition-all whitespace-nowrap">
+          🧠 <span class="hidden md:inline">Справочник</span>
+        </button>
+        <button onclick="switchMode('vocab')" id="tab-vocab" class="mode-tab px-2.5 sm:px-3 py-1 rounded-lg text-xs font-semibold transition-all flex items-center gap-1 whitespace-nowrap">
+          🃏 <span class="hidden md:inline">Словарь</span>
+          <span id="saved-count-badge" class="px-1.5 py-0.2 text-[10px] rounded-full bg-indigo-500/15 text-indigo-600 dark:text-indigo-300 font-bold">0</span>
+        </button>
+      </nav>
 
-      <!-- Reader Sub-toolbar (only visible in reader mode) -->
-      <div id="reader-toolbar" class="mt-2 pt-2 border-t flex flex-wrap items-center justify-between gap-2" style="border-color: var(--border-color);">
-        <!-- Section Filter Pills -->
-        <div id="section-pills-container" class="flex items-center gap-1 overflow-x-auto pb-0.5 max-w-full">
-          <!-- Rendered dynamically per document -->
-        </div>
-
-        <!-- Study & Edit Toggles -->
-        <div class="flex flex-wrap items-center gap-1.5">
-          <button onclick="toggleEditMode()" id="btn-edit-mode" class="px-2.5 py-1 rounded-lg border text-xs font-medium transition-all flex items-center gap-1" style="border-color: var(--border-color);">
-            <span>✏️</span> Режим правки
-          </button>
-          <button onclick="toggleGrammarHighlight()" id="btn-grammar-hl" class="px-2.5 py-1 rounded-lg border text-xs font-medium transition-all flex items-center gap-1" style="border-color: var(--border-color);">
-            <span>🎨</span> Грамматика
-          </button>
-          <button onclick="toggleClicheHighlight()" id="btn-cliche-hl" class="px-2.5 py-1 rounded-lg border text-xs font-medium transition-all flex items-center gap-1" style="border-color: var(--border-color);">
-            <span>✨</span> Клише
-          </button>
-          <button onclick="toggleAllTranslations()" id="btn-all-trans" class="px-2.5 py-1 rounded-lg border text-xs font-medium transition-all flex items-center gap-1" style="border-color: var(--border-color);">
-            <span>🌐</span> Все переводы
-          </button>
-          <button onclick="translateUntranslatedBatch()" id="btn-ai-batch" class="hidden px-2.5 py-1 rounded-lg border text-xs font-medium transition-all flex items-center gap-1 text-indigo-600 dark:text-indigo-300" style="border-color: var(--accent); background-color: var(--accent-soft);">
-            <span>✨</span> Перевести (ИИ)
-          </button>
-        </div>
-      </div>
-
-      <!-- Optional Grammar Legend (shown only when Grammar Highlight is ON) -->
-      <div id="grammar-legend" class="hidden mt-2 pt-2 border-t flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px]" style="border-color: var(--border-color); color: var(--text-secondary);">
-        <span class="flex items-center gap-1.5"><span class="w-3 h-2.5 rounded-sm bg-blue-500/25 border-b-2 border-blue-500"></span> Present Simple Active</span>
-        <span class="flex items-center gap-1.5"><span class="w-3 h-2.5 rounded-sm bg-teal-500/25 border-b-2 border-teal-500"></span> Present Simple Passive</span>
-        <span class="flex items-center gap-1.5"><span class="w-3 h-2.5 rounded-sm bg-amber-500/25 border-b-2 border-amber-500"></span> Future Simple Active</span>
-        <span class="flex items-center gap-1.5"><span class="w-3 h-2.5 rounded-sm bg-purple-500/25 border-b-2 border-purple-500"></span> Future Simple Passive</span>
-        <span class="flex items-center gap-1.5"><span class="underline decoration-dotted decoration-rose-500 decoration-2 font-medium">word</span> Исключение / Неправ. глагол</span>
+      <!-- Right: Quick "+ Текст" & "⚙️ Вид и звук" Popover Trigger -->
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button type="button" onclick="openInsertModal()" title="Вставить новый английский текст" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold text-white hover:opacity-90 transition-all flex items-center gap-1 whitespace-nowrap" style="background-color: var(--accent);">
+          <span>+</span><span class="hidden sm:inline">Текст</span>
+        </button>
+        <button id="btn-view-popover" type="button" onclick="toggleViewPopover(event)" title="Вид страницы, шрифт, тема, скорость озвучки и настройки" class="px-2.5 py-1.5 rounded-lg border text-xs font-medium hover:opacity-85 transition-all flex items-center gap-1 whitespace-nowrap" style="background-color: var(--bg-subtle); border-color: var(--border-color); color: var(--text-main);">
+          <span>⚙️</span>
+          <span class="hidden sm:inline">Вид и звук</span>
+          <span id="header-rate-pill" class="text-[10px] font-bold px-1 rounded" style="color: var(--accent);">1.0x</span>
+        </button>
       </div>
     </div>
   </header>
 
-  <!-- Main Content Container -->
-  <main class="max-w-5xl mx-auto px-3 sm:px-5 py-6 sm:py-8">
+  <!-- ==================== SLIM AUTO-HIDING CONTEXTUAL SUB-BAR (~38px) ==================== -->
+  <div id="reader-subbar" class="sticky top-[52px] z-30 h-[38px] border-b backdrop-blur-md" style="background-color: color-mix(in srgb, var(--bg-surface) 88%, transparent); border-color: var(--border-color);">
+    <div class="max-w-5xl mx-auto h-full px-2.5 sm:px-5 flex items-center justify-between gap-2">
+      <!-- Left: Horizontally Scrollable Section Filter Pills -->
+      <div id="section-pills-container" class="flex items-center gap-1 overflow-x-auto no-scrollbar py-0.5 min-w-0 flex-1">
+        <!-- Rendered dynamically per document -->
+      </div>
+
+      <!-- Right: Compact Study & Edit Toggles + Legend Popover Trigger -->
+      <div class="flex items-center gap-1 shrink-0">
+        <button type="button" onclick="toggleEditMode()" id="btn-edit-mode" title="Режим редактирования предложений" class="px-2 py-0.5 rounded-md border text-[11px] font-medium transition-all flex items-center gap-1 whitespace-nowrap" style="border-color: var(--border-color);">
+          <span>✏️</span><span class="hidden md:inline">Правка</span>
+        </button>
+        <button type="button" onclick="toggleGrammarHighlight()" id="btn-grammar-hl" title="Подсветка времён глаголов и исключений" class="px-2 py-0.5 rounded-md border text-[11px] font-medium transition-all flex items-center gap-1 whitespace-nowrap" style="border-color: var(--border-color);">
+          <span>🎨</span><span class="hidden md:inline">Грамматика</span>
+        </button>
+        <button type="button" onclick="toggleClicheHighlight()" id="btn-cliche-hl" title="Подсветка академических клише" class="px-2 py-0.5 rounded-md border text-[11px] font-medium transition-all flex items-center gap-1 whitespace-nowrap" style="border-color: var(--border-color);">
+          <span>✨</span><span class="hidden lg:inline">Клише</span>
+        </button>
+        <button type="button" onclick="toggleAllTranslations()" id="btn-all-trans" title="Открыть / скрыть все русские переводы" class="px-2 py-0.5 rounded-md border text-[11px] font-medium transition-all flex items-center gap-1 whitespace-nowrap" style="border-color: var(--border-color);">
+          <span>🌐</span><span class="hidden sm:inline">Все RU</span>
+        </button>
+        <button type="button" id="btn-legend-popover" onclick="toggleLegendPopover(event)" title="Расшифровка цветовых обозначений" class="px-2 py-0.5 rounded-md border text-[11px] font-semibold transition-all flex items-center gap-1 whitespace-nowrap" style="border-color: var(--border-color); color: var(--text-secondary);">
+          <span>?</span><span class="hidden lg:inline">Легенда</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== POPOVER: VIEW & SOUND SETTINGS ==================== -->
+  <div id="view-popover" class="floating-card hidden fixed right-2.5 sm:right-5 top-[58px] z-50 w-[calc(100vw-20px)] max-w-[340px] rounded-2xl p-4 text-xs space-y-3.5 max-h-[84vh] overflow-y-auto">
+    <div class="flex items-center justify-between pb-2 border-b" style="border-color: var(--border-color);">
+      <span class="font-bold text-sm">⚙️ Вид, озвучка и настройки</span>
+      <button type="button" onclick="closeAllFloatingMenus()" class="text-lg leading-none opacity-60 hover:opacity-100 px-1">&times;</button>
+    </div>
+
+    <!-- Font Size & Family -->
+    <div class="flex items-center justify-between gap-2">
+      <span class="font-semibold" style="color: var(--text-secondary);">Шрифт текста</span>
+      <div class="flex items-center gap-1.5">
+        <div class="flex items-center rounded-lg border overflow-hidden" style="border-color: var(--border-color);">
+          <button type="button" onclick="changeFontSize(-1)" class="px-2.5 py-1 font-semibold hover:opacity-80" style="background-color: var(--bg-subtle);">A-</button>
+          <span id="view-font-size-val" class="px-2 py-1 font-mono text-[11px]" style="background-color: var(--bg-surface);">18px</span>
+          <button type="button" onclick="changeFontSize(1)" class="px-2.5 py-1 font-semibold border-l hover:opacity-80" style="background-color: var(--bg-subtle); border-color: var(--border-color);">A+</button>
+        </div>
+        <button type="button" onclick="toggleFontFamily()" id="btn-font-family" class="px-2.5 py-1 rounded-lg border font-semibold" style="border-color: var(--border-color); background-color: var(--bg-subtle);">
+          Serif
+        </button>
+      </div>
+    </div>
+
+    <!-- Theme Selector -->
+    <div>
+      <div class="font-semibold mb-1.5" style="color: var(--text-secondary);">Тема оформления</div>
+      <div class="grid grid-cols-3 gap-1.5 p-1 rounded-xl border" style="background-color: var(--bg-subtle); border-color: var(--border-color);">
+        <button type="button" onclick="setTheme('light')" id="th-light" class="py-1.5 rounded-lg font-medium flex items-center justify-center gap-1">☀️ Светлая</button>
+        <button type="button" onclick="setTheme('sepia')" id="th-sepia" class="py-1.5 rounded-lg font-medium flex items-center justify-center gap-1">📜 Бумага</button>
+        <button type="button" onclick="setTheme('dark')" id="th-dark" class="py-1.5 rounded-lg font-medium flex items-center justify-center gap-1">🌙 Тёмная</button>
+      </div>
+    </div>
+
+    <!-- Global Speech Speed -->
+    <div>
+      <div class="flex items-center justify-between mb-1.5">
+        <span class="font-semibold" style="color: var(--text-secondary);">🔊 Скорость озвучки</span>
+        <span class="speed-badge font-bold" style="color: var(--accent);">1.0x</span>
+      </div>
+      <div class="grid grid-cols-4 gap-1 p-1 rounded-xl border" style="background-color: var(--bg-subtle); border-color: var(--border-color);">
+        <button type="button" onclick="setSpeechRate(0.5)" data-rate="0.5" class="speed-pill py-1.5 rounded-lg font-semibold">0.5x</button>
+        <button type="button" onclick="setSpeechRate(0.75)" data-rate="0.75" class="speed-pill py-1.5 rounded-lg font-semibold">0.75x</button>
+        <button type="button" onclick="setSpeechRate(1)" data-rate="1" class="speed-pill py-1.5 rounded-lg font-semibold">1.0x</button>
+        <button type="button" onclick="setSpeechRate(1.25)" data-rate="1.25" class="speed-pill py-1.5 rounded-lg font-semibold">1.25x</button>
+      </div>
+    </div>
+
+    <!-- Voice Accent -->
+    <div>
+      <label class="block font-semibold mb-1" style="color: var(--text-secondary);">Акцент голоса (TTS)</label>
+      <select id="settings-accent" onchange="saveSettingsInline()" class="w-full px-2.5 py-1.5 rounded-xl border text-xs outline-none" style="background-color: var(--bg-subtle); border-color: var(--border-color); color: var(--text-main);">
+        <option value="auto">Auto (лучший английский голос)</option>
+        <option value="en-US">US (Американский английский)</option>
+        <option value="en-GB">UK (Британский английский)</option>
+      </select>
+    </div>
+
+    <!-- Optional Gemini API Key -->
+    <div>
+      <label class="block font-semibold mb-1" style="color: var(--text-secondary);">Gemini API Key (необязательно)</label>
+      <div class="flex gap-1.5">
+        <input id="settings-api-key" type="password" placeholder="AIzaSy... (только в браузере)" class="flex-1 min-w-0 px-2.5 py-1.5 rounded-xl border text-xs outline-none" style="background-color: var(--bg-subtle); border-color: var(--border-color); color: var(--text-main);" />
+        <button type="button" onclick="saveSettingsInline(true)" class="px-2.5 py-1.5 rounded-xl font-semibold text-white shrink-0" style="background-color: var(--accent);">ОК</button>
+      </div>
+      <p class="mt-1 text-[10px] leading-snug" style="color: var(--text-muted);">Без ключа новые тексты переводятся через бесплатный резервный переводчик без расхода токенов.</p>
+    </div>
+
+    <!-- JSON Backup Export / Import -->
+    <div class="pt-2 border-t" style="border-color: var(--border-color);">
+      <div class="font-semibold mb-1.5" style="color: var(--text-secondary);">Резервная копия данных (JSON)</div>
+      <div class="grid grid-cols-2 gap-1.5">
+        <button type="button" onclick="exportBackupJSON()" class="px-2.5 py-1.5 rounded-xl border font-medium hover:opacity-80" style="background-color: var(--bg-subtle); border-color: var(--border-color);">⬇️ Экспорт</button>
+        <label class="px-2.5 py-1.5 rounded-xl border font-medium hover:opacity-80 text-center cursor-pointer" style="background-color: var(--bg-subtle); border-color: var(--border-color);">
+          ⬆️ Импорт
+          <input type="file" accept=".json" onchange="importBackupJSON(event)" class="hidden" />
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== POPOVER: GRAMMAR LEGEND ==================== -->
+  <div id="legend-popover" class="floating-card hidden fixed right-2.5 sm:right-5 top-[94px] z-50 w-[calc(100vw-20px)] max-w-[320px] rounded-2xl p-4 text-xs space-y-2.5">
+    <div class="flex items-center justify-between pb-2 border-b" style="border-color: var(--border-color);">
+      <span class="font-bold text-sm">🎨 Легенда подсветки</span>
+      <button type="button" onclick="closeAllFloatingMenus()" class="text-lg leading-none opacity-60 hover:opacity-100 px-1">&times;</button>
+    </div>
+    <div class="space-y-2" style="color: var(--text-secondary);">
+      <div class="flex items-center gap-2">
+        <span class="w-4 h-3 rounded-xs shrink-0 bg-blue-500/25 border-b-2 border-blue-500"></span>
+        <span><strong>Present Simple Active</strong> — цель, предмет, факты</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <span class="w-4 h-3 rounded-xs shrink-0 bg-teal-500/25 border-b-2 border-teal-500"></span>
+        <span><strong>Present Simple Passive</strong> — стиль аннотации</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <span class="w-4 h-3 rounded-xs shrink-0 bg-amber-500/25 border-b-2 border-amber-500"></span>
+        <span><strong>Future Simple Active</strong> — задачи и действия</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <span class="w-4 h-3 rounded-xs shrink-0 bg-purple-500/25 border-b-2 border-purple-500"></span>
+        <span><strong>Future Simple Passive</strong> — стандарт реферирования</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <span class="w-4 h-3 rounded-xs shrink-0 bg-emerald-500/25 border border-emerald-500/40"></span>
+        <span><strong>Академические клише</strong> — связки и штампы</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <span class="underline decoration-dotted decoration-rose-500 decoration-2 font-bold px-1">word</span>
+        <span><strong>Исключения и неправильные глаголы</strong></span>
+      </div>
+    </div>
+    <div class="pt-2 border-t flex gap-1.5" style="border-color: var(--border-color);">
+      <button type="button" onclick="if(!state.grammarOn) toggleGrammarHighlight(); closeAllFloatingMenus();" class="flex-1 py-1.5 rounded-lg font-semibold text-white" style="background-color: var(--accent);">Вкл. грамматику</button>
+      <button type="button" onclick="if(!state.clicheOn) toggleClicheHighlight(); closeAllFloatingMenus();" class="flex-1 py-1.5 rounded-lg border font-semibold" style="background-color: var(--bg-subtle); border-color: var(--border-color);">Вкл. клише</button>
+    </div>
+  </div>
+
+  <!-- ==================== SLIDE-OVER HAMBURGER DRAWER ==================== -->
+  <div id="drawer-backdrop" onclick="toggleDrawer(false)" class="hidden fixed inset-0 z-50 bg-black/40 backdrop-blur-[1px]"></div>
+  <aside id="nav-drawer" class="fixed top-0 left-0 bottom-0 z-50 w-[310px] max-w-[86vw] border-r flex flex-col shadow-2xl" style="background-color: var(--bg-surface); border-color: var(--border-color); color: var(--text-main);">
+    <!-- Drawer Header -->
+    <div class="h-[52px] px-4 border-b flex items-center justify-between shrink-0" style="border-color: var(--border-color);">
+      <div class="flex items-center gap-2">
+        <div class="w-7 h-7 rounded-lg flex items-center justify-center font-bold text-white text-xs" style="background-color: var(--accent);">EN</div>
+        <div>
+          <div class="text-sm font-bold leading-tight">Academic English Studio</div>
+          <div class="text-[10px]" style="color: var(--text-muted);">Навигация и библиотека</div>
+        </div>
+      </div>
+      <button type="button" onclick="toggleDrawer(false)" class="w-8 h-8 rounded-lg flex items-center justify-center text-lg opacity-70 hover:opacity-100">&times;</button>
+    </div>
+
+    <!-- Drawer Scrollable Content -->
+    <div class="flex-1 overflow-y-auto p-4 space-y-5 text-xs">
+      <!-- 1. Document Library -->
+      <div class="space-y-2.5">
+        <div class="font-bold uppercase tracking-wider text-[10px]" style="color: var(--text-muted);">📚 Библиотека документов</div>
+        <select id="doc-selector" onchange="selectDoc(this.value)" class="w-full px-2.5 py-2 rounded-xl border text-xs font-medium outline-none" style="background-color: var(--bg-subtle); border-color: var(--border-color); color: var(--text-main);"></select>
+
+        <div class="grid grid-cols-1 gap-1.5">
+          <button type="button" onclick="toggleDrawer(false); openInsertModal();" class="w-full py-2 px-3 rounded-xl font-semibold text-white flex items-center justify-center gap-1.5 hover:opacity-90" style="background-color: var(--accent);">
+            <span>➕</span> Вставить новый текст
+          </button>
+          <button type="button" id="btn-drawer-ai-batch" onclick="toggleDrawer(false); translateUntranslatedBatch();" class="hidden w-full py-2 px-3 rounded-xl border font-semibold flex items-center justify-center gap-1.5 hover:opacity-85" style="background-color: var(--accent-soft); border-color: var(--accent); color: var(--accent);">
+            <span>✨</span> Перевести непереведённое (ИИ)
+          </button>
+          <button type="button" onclick="toggleDrawer(false); deleteOrResetDoc();" class="w-full py-1.5 px-3 rounded-xl border font-medium flex items-center justify-center gap-1.5 hover:opacity-80" style="background-color: var(--bg-subtle); border-color: var(--border-color); color: var(--text-secondary);">
+            <span id="drawer-doc-delete-icon">↺</span>
+            <span id="btn-doc-delete-label">Сбросить к оригиналу</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 2. Reading Progress & Table of Contents -->
+      <div class="pt-4 border-t space-y-2.5" style="border-color: var(--border-color);">
+        <div class="flex items-center justify-between">
+          <span class="font-bold uppercase tracking-wider text-[10px]" style="color: var(--text-muted);">📑 Оглавление и прогресс</span>
+          <span id="drawer-progress-pct" class="font-bold text-[11px]" style="color: var(--accent);">100%</span>
+        </div>
+        <div class="w-full h-1.5 rounded-full overflow-hidden" style="background-color: var(--bg-subtle);">
+          <div id="drawer-progress-bar" class="h-full rounded-full transition-all duration-300" style="width: 100%; background-color: var(--accent);"></div>
+        </div>
+        <div id="drawer-toc-list" class="space-y-1 pt-1">
+          <!-- Rendered dynamically -->
+        </div>
+      </div>
+
+      <!-- 3. Quick Study Actions -->
+      <div class="pt-4 border-t space-y-2" style="border-color: var(--border-color);">
+        <div class="font-bold uppercase tracking-wider text-[10px]" style="color: var(--text-muted);">🎯 Быстрый переход к тренировке</div>
+        <button type="button" onclick="toggleDrawer(false); switchMode('vocab'); setTrainerMode('cards');" class="w-full text-left px-3 py-2 rounded-xl border font-medium hover:opacity-85 flex items-center justify-between" style="background-color: var(--bg-subtle); border-color: var(--border-color);">
+          <span>📇 Карточки терминов</span>
+          <span style="color: var(--text-muted);">→</span>
+        </button>
+        <button type="button" onclick="toggleDrawer(false); switchMode('vocab'); setTrainerMode('quiz');" class="w-full text-left px-3 py-2 rounded-xl border font-medium hover:opacity-85 flex items-center justify-between" style="background-color: var(--bg-subtle); border-color: var(--border-color);">
+          <span>✅ Экзаменационный мини-тест</span>
+          <span style="color: var(--text-muted);">→</span>
+        </button>
+        <button type="button" onclick="toggleDrawer(false); switchMode('grammar');" class="w-full text-left px-3 py-2 rounded-xl border font-medium hover:opacity-85 flex items-center justify-between" style="background-color: var(--bg-subtle); border-color: var(--border-color);">
+          <span>🧠 Времена и исключения</span>
+          <span style="color: var(--text-muted);">→</span>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ==================== MAIN CONTENT CONTAINER ==================== -->
+  <main class="max-w-5xl mx-auto px-3 sm:px-5 pt-4 pb-16 sm:pt-6">
 
     <!-- ==================== VIEW 1: READER ==================== -->
     <section id="view-reader">
-      <!-- Edit Mode Action Bar (visible only in Edit Mode) -->
-      <div id="edit-mode-bar" class="hidden max-w-[820px] mx-auto mb-4 px-4 py-2.5 rounded-xl border flex flex-wrap items-center justify-between gap-2 text-xs" style="background-color: var(--bg-subtle); border-color: var(--accent);">
-        <div class="flex items-center gap-2 font-semibold" style="color: var(--accent);">
-          <span>✏️ Режим правки активен</span>
-          <span class="font-normal hidden sm:inline" style="color: var(--text-muted);">— изменяйте, добавляйте или удаляйте предложения и абзацы</span>
-        </div>
-        <div class="flex flex-wrap items-center gap-1.5">
-          <button onclick="undoLastAction()" id="btn-undo" disabled class="px-2.5 py-1.5 rounded-lg border font-medium disabled:opacity-40" style="background-color: var(--bg-surface); border-color: var(--border-color);">
-            ↩️ Отменить
-          </button>
-          <button onclick="openBulkEditModal()" class="px-2.5 py-1.5 rounded-lg border font-medium" style="background-color: var(--bg-surface); border-color: var(--border-color);">
-            📝 Сплошной текст
-          </button>
-          <button onclick="confirmClearDoc()" class="px-2.5 py-1.5 rounded-lg border font-medium text-rose-600 dark:text-rose-400" style="background-color: var(--bg-surface); border-color: var(--border-color);">
-            🧹 Очистить всё
-          </button>
-        </div>
-      </div>
-
-      <!-- Quick Hint Banner -->
-      <div id="hint-banner" class="max-w-[820px] mx-auto mb-5 px-4 py-2.5 rounded-xl border flex items-center justify-between gap-3 text-xs sm:text-sm" style="background-color: var(--accent-soft); border-color: color-mix(in srgb, var(--accent) 25%, transparent); color: var(--text-main);">
-        <div class="flex items-center gap-2">
+      <!-- Compact Dismissible Hint Pill -->
+      <div id="hint-banner" class="max-w-[820px] mx-auto mb-3.5 px-3.5 py-2 rounded-xl border flex items-center justify-between gap-2 text-xs" style="background-color: var(--accent-soft); border-color: color-mix(in srgb, var(--accent) 25%, transparent); color: var(--text-main);">
+        <div class="flex items-center gap-2 min-w-0">
           <span>💡</span>
-          <span>Нажмите на <strong>любое английское слово</strong> для перевода, озвучки и разбора времени глагола. Нажмите на значок <span class="px-1.5 py-0.5 rounded-full border text-[10px] font-semibold" style="border-color: var(--accent); color: var(--accent);">RU</span> после предложения для полного перевода.</span>
+          <span class="truncate sm:whitespace-normal">Нажмите на <strong>слово</strong> для перевода и разбора времени, или на <span class="px-1.5 py-0.2 rounded-full border text-[10px] font-semibold" style="border-color: var(--accent); color: var(--accent);">RU</span> для перевода предложения.</span>
         </div>
-        <button onclick="document.getElementById('hint-banner').classList.add('hidden')" class="opacity-60 hover:opacity-100 text-base leading-none px-1">&times;</button>
+        <button type="button" onclick="dismissHintBanner()" class="opacity-60 hover:opacity-100 text-base leading-none px-1 shrink-0">&times;</button>
       </div>
 
       <!-- Academic Paper Container -->
-      <article id="paper-container" class="reader-paper max-w-[820px] mx-auto rounded-2xl shadow-sm px-5 sm:px-10 md:px-12 py-7 sm:py-10 font-serif-reader" style="font-size: 18px; line-height: 1.85;">
+      <article id="paper-container" class="reader-paper max-w-[820px] mx-auto rounded-2xl shadow-xs px-5 sm:px-10 md:px-12 py-6 sm:py-9 font-serif-reader" style="font-size: 18px; line-height: 1.85;">
         <!-- Rendered dynamically by JS -->
       </article>
     </section>
 
+    <!-- Floating Bottom-Right Edit Toolbar (visible only when Edit Mode is ON) -->
+    <div id="edit-mode-bar" class="hidden fixed bottom-4 right-4 z-40 floating-card px-3 py-2 rounded-2xl flex flex-wrap items-center gap-1.5 text-xs">
+      <span class="font-bold px-1.5" style="color: var(--accent);">✏️ Правка</span>
+      <button type="button" onclick="undoLastAction()" id="btn-undo" disabled class="px-2.5 py-1.5 rounded-xl border font-medium disabled:opacity-40" style="background-color: var(--bg-subtle); border-color: var(--border-color);">
+        ↩️ Отменить
+      </button>
+      <button type="button" onclick="openBulkEditModal()" class="px-2.5 py-1.5 rounded-xl border font-medium" style="background-color: var(--bg-subtle); border-color: var(--border-color);">
+        📝 Сплошной текст
+      </button>
+      <button type="button" onclick="confirmClearDoc()" class="px-2.5 py-1.5 rounded-xl border font-medium text-rose-600 dark:text-rose-400" style="background-color: var(--bg-subtle); border-color: var(--border-color);">
+        🧹 Очистить
+      </button>
+      <button type="button" onclick="toggleEditMode()" class="px-2.5 py-1.5 rounded-xl font-semibold text-white" style="background-color: var(--accent);">
+        Готово
+      </button>
+    </div>
+
     <!-- ==================== VIEW 2: GRAMMAR CHEAT SHEET ==================== -->
     <section id="view-grammar" class="hidden max-w-4xl mx-auto space-y-6">
-      <div class="reader-paper rounded-2xl p-6 sm:p-8 shadow-sm">
+      <div class="reader-paper rounded-2xl p-5 sm:p-8 shadow-xs">
         <h2 class="text-xl sm:text-2xl font-bold mb-2">🧠 Грамматический справочник по вашей диссертации</h2>
         <p class="text-sm mb-6" style="color: var(--text-secondary);">Шпаргалка к экзамену по академическому английскому, составленная строго на материале вашего реферирования и аннотации.</p>
 
@@ -436,6 +604,7 @@
                 <th class="p-3 font-semibold">V1 – V2 – V3</th>
                 <th class="p-3 font-semibold">Перевод в контексте</th>
                 <th class="p-3 font-semibold">Экзаменационная заметка</th>
+                <th class="p-3 font-semibold text-right">Звук</th>
               </tr>
             </thead>
             <tbody id="irregular-table-body" class="divide-y" style="border-color: var(--border-color);"></tbody>
@@ -444,7 +613,7 @@
 
         <!-- Academic Exceptions Table -->
         <h3 class="font-bold text-base mb-3">🎓 Академические исключения и особые правила</h3>
-        <div class="overflow-x-auto rounded-xl border" style="border-color: var(--border-color);">
+        <div class="overflow-x-auto mb-7 rounded-xl border" style="border-color: var(--border-color);">
           <table class="w-full text-left text-xs sm:text-sm">
             <thead style="background-color: var(--bg-subtle);">
               <tr>
@@ -456,12 +625,16 @@
             <tbody id="exceptions-table-body" class="divide-y" style="border-color: var(--border-color);"></tbody>
           </table>
         </div>
+
+        <!-- Academic Clichés Bank -->
+        <h3 class="font-bold text-base mb-3">✨ Банк академических клише из реферирования</h3>
+        <div id="cliches-bank-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs"></div>
       </div>
     </section>
 
     <!-- ==================== VIEW 3: VOCABULARY & TRAINER ==================== -->
     <section id="view-vocab" class="hidden max-w-4xl mx-auto space-y-6">
-      <div class="reader-paper rounded-2xl p-6 sm:p-8 shadow-sm">
+      <div class="reader-paper rounded-2xl p-5 sm:p-8 shadow-xs">
         <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
           <div>
             <h2 class="text-xl sm:text-2xl font-bold">🃏 Мой словарь и экзаменационный тренажёр</h2>
@@ -476,20 +649,20 @@
         <!-- Sub-mode: Flashcards / Quiz / List -->
         <div class="flex items-center gap-2 mb-6 border-b pb-3" style="border-color: var(--border-color);">
           <button onclick="setTrainerMode('cards')" id="tr-cards" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium">📇 Карточки</button>
-          <button onclick="setTrainerMode('quiz')" id="tr-quiz" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium">✅ Мини-тест</button>
+          <button onclick="setTrainerMode('quiz')" id="tr-quiz" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium">✅ Мини-тест (10 вопросов)</button>
           <button onclick="setTrainerMode('list')" id="tr-list" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium">📋 Список слов</button>
         </div>
 
         <!-- Flashcard Area -->
         <div id="trainer-cards" class="space-y-4">
           <div id="flashcard-empty" class="hidden text-center py-10 text-sm" style="color: var(--text-muted);">
-            В вашем личном словаре пока нет слов. Нажмите на любое слово в тексте и выберите «⭐ Сохранить в словарь».
+            В вашем личном словаре пока нет слов. Нажмите на любое слово в тексте и выберите «☆ Сохранить в мой словарь».
           </div>
           <div id="flashcard-stage">
             <div class="perspective max-w-md mx-auto h-56 cursor-pointer" onclick="flipCard()">
               <div id="flip-inner" class="flip-inner relative w-full h-full">
                 <!-- Front -->
-                <div class="flip-face absolute inset-0 rounded-2xl border p-6 flex flex-col items-center justify-center text-center shadow-sm" style="background-color: var(--bg-subtle); border-color: var(--border-color);">
+                <div class="flip-face absolute inset-0 rounded-2xl border p-6 flex flex-col items-center justify-center text-center shadow-xs" style="background-color: var(--bg-subtle); border-color: var(--border-color);">
                   <span id="fc-pos" class="text-[11px] uppercase tracking-wider font-semibold mb-2" style="color: var(--accent);"></span>
                   <div id="fc-word" class="text-2xl sm:text-3xl font-bold mb-1"></div>
                   <div id="fc-ipa" class="text-sm mb-4" style="color: var(--text-muted);"></div>
@@ -500,7 +673,7 @@
                   <span class="mt-4 text-[11px]" style="color: var(--text-muted);">Нажмите на карточку, чтобы перевернуть</span>
                 </div>
                 <!-- Back -->
-                <div class="flip-face flip-back absolute inset-0 rounded-2xl border p-6 flex flex-col items-center justify-center text-center shadow-sm" style="background-color: var(--accent-soft); border-color: var(--accent);">
+                <div class="flip-face flip-back absolute inset-0 rounded-2xl border p-6 flex flex-col items-center justify-center text-center shadow-xs" style="background-color: var(--accent-soft); border-color: var(--accent);">
                   <div id="fc-ru" class="text-xl sm:text-2xl font-bold mb-2"></div>
                   <div id="fc-note" class="text-xs sm:text-sm max-w-xs" style="color: var(--text-secondary);"></div>
                 </div>
@@ -514,12 +687,12 @@
           </div>
         </div>
 
-        <!-- Quiz Area -->
+        <!-- Quiz Area (10-Question Exam Quiz) -->
         <div id="trainer-quiz" class="hidden max-w-lg mx-auto space-y-4">
           <div id="quiz-box" class="p-6 rounded-2xl border" style="background-color: var(--bg-subtle); border-color: var(--border-color);">
             <div class="flex items-center justify-between text-xs mb-3" style="color: var(--text-muted);">
-              <span>Выберите точный академический перевод</span>
-              <span id="quiz-score">Счёт: 0</span>
+              <span id="quiz-progress">Вопрос 1 из 10</span>
+              <span id="quiz-score" class="font-semibold" style="color: var(--accent);">Счёт: 0 / 10</span>
             </div>
             <div class="flex items-center justify-between mb-4">
               <div id="quiz-word" class="text-2xl font-bold"></div>
@@ -531,8 +704,9 @@
             <div id="quiz-options" class="grid grid-cols-1 gap-2.5"></div>
             <div id="quiz-feedback" class="mt-3 text-xs font-medium min-h-[18px]"></div>
           </div>
-          <div class="text-center">
-            <button onclick="nextQuizQuestion()" class="px-5 py-2 rounded-xl text-sm font-medium text-white" style="background-color: var(--accent);">Следующий вопрос →</button>
+          <div class="flex items-center justify-center gap-2">
+            <button id="btn-quiz-next" onclick="nextQuizQuestion()" class="px-5 py-2 rounded-xl text-sm font-medium text-white" style="background-color: var(--accent);">Следующий вопрос →</button>
+            <button onclick="resetQuiz()" class="px-4 py-2 rounded-xl border text-xs sm:text-sm font-medium" style="border-color: var(--border-color);">Начать заново</button>
           </div>
         </div>
 
@@ -547,7 +721,7 @@
 
   <!-- Floating Word Popover (Desktop) / Bottom Drawer (Mobile) -->
   <div id="popover-backdrop" onclick="closePopover()" class="fixed inset-0 z-40 hidden sm:hidden bg-black/30 backdrop-blur-[1px]"></div>
-  <div id="word-popover" class="hidden fixed z-50 w-full sm:w-[370px] bottom-0 left-0 sm:bottom-auto sm:left-auto rounded-t-2xl sm:rounded-2xl p-4 sm:p-5 max-h-[82vh] overflow-y-auto">
+  <div id="word-popover" class="floating-card hidden fixed z-50 w-full sm:w-[370px] bottom-0 left-0 sm:bottom-auto sm:left-auto rounded-t-2xl sm:rounded-2xl p-4 sm:p-5 max-h-[82vh] overflow-y-auto">
     <div class="flex items-start justify-between gap-2 mb-2.5">
       <div>
         <div class="flex items-center gap-2 flex-wrap">
@@ -642,13 +816,13 @@
         <!-- Optional Russian Translation -->
         <div>
           <label class="block text-xs font-semibold mb-1" style="color: var(--text-secondary);">Параллельный перевод на русский (необязательно)</label>
-          <textarea id="insert-ru" rows="3" placeholder="Оставьте пустым — ИИ переведёт автоматически или по клику на RU..." class="w-full px-3 py-2 rounded-xl border text-sm outline-none" style="background-color: var(--bg-subtle); border-color: var(--border-color); color: var(--text-main);"></textarea>
+          <textarea id="insert-ru" rows="3" placeholder="Оставьте пустым — перевод выполнится автоматически или по клику на RU..." class="w-full px-3 py-2 rounded-xl border text-sm outline-none" style="background-color: var(--bg-subtle); border-color: var(--border-color); color: var(--text-main);"></textarea>
         </div>
 
         <!-- Progress Bar -->
         <div id="insert-progress" class="hidden p-3 rounded-xl border text-xs flex items-center gap-2" style="background-color: var(--accent-soft); border-color: var(--accent); color: var(--accent);">
           <span class="animate-spin inline-block">⏳</span>
-          <span id="insert-progress-text">Переводим предложения и определяем времена глаголов с помощью ИИ...</span>
+          <span id="insert-progress-text">Переводим предложения и определяем времена глаголов...</span>
         </div>
 
         <!-- Actions -->
@@ -658,7 +832,7 @@
             💾 Сохранить без перевода
           </button>
           <button type="button" onclick="submitInsertModal(true)" id="btn-save-with-ai" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-white hover:opacity-90" style="background-color: var(--accent);">
-            ✨ Сохранить и перевести с ИИ
+            ✨ Сохранить и перевести
           </button>
         </div>
       </div>
@@ -693,47 +867,8 @@
     </div>
   </div>
 
-  <!-- Settings Modal (Voice Accent, Gemini API Key, Backup) -->
-  <div id="settings-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs">
-    <div class="reader-paper w-full max-w-md rounded-2xl shadow-2xl p-5 sm:p-6 max-h-[90vh] overflow-y-auto">
-      <div class="flex items-center justify-between pb-3 mb-4 border-b" style="border-color: var(--border-color);">
-        <h3 class="text-base sm:text-lg font-bold">⚙️ Настройки студии</h3>
-        <button onclick="closeSettingsModal()" class="text-xl leading-none opacity-60 hover:opacity-100 px-1">&times;</button>
-      </div>
-      <div class="space-y-4 text-xs sm:text-sm">
-        <div>
-          <label class="block text-xs font-semibold mb-1.5" style="color: var(--text-secondary);">Акцент озвучивания (Web Speech API)</label>
-          <select id="settings-accent" class="w-full px-3 py-2 rounded-xl border text-xs sm:text-sm outline-none" style="background-color: var(--bg-subtle); border-color: var(--border-color); color: var(--text-main);">
-            <option value="auto">Авто (лучший доступный английский голос)</option>
-            <option value="en-US">Американский (en-US)</option>
-            <option value="en-GB">Британский (en-GB)</option>
-          </select>
-        </div>
-        <div>
-          <label class="block text-xs font-semibold mb-1" style="color: var(--text-secondary);">Gemini API Key (необязательно, для Render)</label>
-          <input id="settings-api-key" type="password" placeholder="AIzaSy... (хранится только в вашем браузере)" class="w-full px-3 py-2 rounded-xl border text-xs sm:text-sm outline-none" style="background-color: var(--bg-subtle); border-color: var(--border-color); color: var(--text-main);" />
-          <p class="mt-1 text-[11px]" style="color: var(--text-muted);">Если оставить пустым, для новых текстов на внешнем сайте автоматически используется бесплатный резервный переводчик.</p>
-        </div>
-        <div class="pt-2 border-t" style="border-color: var(--border-color);">
-          <div class="text-xs font-semibold mb-2" style="color: var(--text-secondary);">Резервная копия документов и словаря (JSON)</div>
-          <div class="flex flex-wrap gap-2">
-            <button type="button" onclick="exportBackupJSON()" class="flex-1 px-3 py-2 rounded-xl border text-xs font-medium hover:opacity-80" style="background-color: var(--bg-subtle); border-color: var(--border-color);">⬇️ Экспорт JSON</button>
-            <label class="flex-1 px-3 py-2 rounded-xl border text-xs font-medium hover:opacity-80 text-center cursor-pointer" style="background-color: var(--bg-subtle); border-color: var(--border-color);">
-              ⬆️ Импорт JSON
-              <input type="file" accept=".json" onchange="importBackupJSON(event)" class="hidden" />
-            </label>
-          </div>
-        </div>
-      </div>
-      <div class="flex justify-end gap-2 mt-5 pt-3 border-t" style="border-color: var(--border-color);">
-        <button onclick="closeSettingsModal()" class="px-4 py-2 rounded-xl border text-xs font-medium" style="border-color: var(--border-color);">Закрыть</button>
-        <button onclick="saveSettings()" class="px-4 py-2 rounded-xl text-xs font-semibold text-white" style="background-color: var(--accent);">💾 Сохранить</button>
-      </div>
-    </div>
-  </div>
-
   <!-- Toast Notification -->
-  <div id="toast-box" class="hidden fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-xl shadow-lg border text-xs sm:text-sm font-medium" style="background-color: var(--bg-surface); border-color: var(--accent); color: var(--text-main);">
+  <div id="toast-box" class="hidden fixed bottom-5 left-5 z-50 px-4 py-2.5 rounded-xl shadow-lg border text-xs sm:text-sm font-medium" style="background-color: var(--bg-surface); border-color: var(--accent); color: var(--text-main);">
     <span id="toast-msg"></span>
   </div>
 
@@ -745,6 +880,7 @@
       {
         id: 'annotation',
         title: 'ANNOTATION',
+        shortTitle: 'Annotation',
         subtitle: 'Аннотация магистерской диссертации • Present Simple Passive (10 предложений)',
         meta: 'Master\'s Candidate: Rymbek Zhakypbayev • Industrial Economics • Abylkas Saginov Karaganda Technical University, 2028',
         keywordsEn: 'Industry 4.0, industrial modernization, Kazakhstan, Smart Bottleneck model, Theory of Constraints, value-chain strategy, Industrial IoT, CAPEX optimization, ESG metrics.',
@@ -807,6 +943,7 @@
       {
         id: 'intro',
         title: '1. Introduction',
+        shortTitle: '1. Intro',
         subtitle: 'Введение реферирования • Переход из Present Simple в Future Simple',
         bibCard: 'Author: Rymbek Zhakypbayev • Title: A Study of the Challenges Facing the Modernization of Kazakhstan’s Industry in the Context of Industry 4.0 • Type of work: Master\'s Dissertation • Year: 2028',
         paragraphs: [
@@ -894,6 +1031,7 @@
       {
         id: 'part1',
         title: '2. First Part — Theory & Barriers',
+        shortTitle: '2. Part I',
         subtitle: 'Первая часть реферирования • Теоретические основы и барьеры модернизации (Future Simple)',
         headingSentence: {
           en: '2. In the first part of this dissertation, the theoretical foundations of Industry 4.0 modernization and the systemic barriers facing Kazakhstan’s industrial sector will be examined by us, and the economic criteria governing selective digitalization will be discussed by us.',
@@ -991,6 +1129,7 @@
       {
         id: 'part2',
         title: '3. Second Part — Smart Bottleneck',
+        shortTitle: '3. Part II',
         subtitle: 'Вторая часть реферирования • Модель «Умное ограничение», расчёты и апробация (Future Simple)',
         headingSentence: {
           en: '3. In the second part of this dissertation, the "Smart Bottleneck" modernization methodology will be developed by us, and its economic and operational viability will be assessed by us through comparative modeling and empirical approbation, followed by a comparison of modernization scenarios and recommendations for industrial implementation.',
@@ -1085,6 +1224,7 @@
       {
         id: 'conclusion',
         title: 'Conclusion',
+        shortTitle: 'Conclusion',
         subtitle: 'Заключение • Ожидаемые результаты, ограничения, теоретическая и практическая значимость',
         paragraphs: [
           [
@@ -1181,12 +1321,13 @@
     ];
 
     // =========================================================================
-    // 2. BUILT-IN ACADEMIC DICTIONARY, IRREGULAR VERBS & EXCEPTIONS
+    // 2. BUILT-IN ACADEMIC DICTIONARY (180+ TERMS), IRREGULAR VERBS & EXCEPTIONS
     // =========================================================================
     const DICT = {
-      // Core Academic & Economic Terms
       'dissertation': { ru: 'диссертация', pos: 'Существительное', ipa: '/ˌdɪs.əˈteɪ.ʃən/' },
+      'thesis': { ru: 'диссертация, тезис', pos: 'Существительное', ipa: '/ˈθiː.sɪs/' },
       'modernization': { ru: 'модернизация, обновление', pos: 'Существительное', ipa: '/ˌmɒd.ə.naɪˈzeɪ.ʃən/' },
+      'modernizing': { ru: 'модернизация, обновление (герундий)', pos: 'Герундий / Причастие', ipa: '/ˈmɒd.ə.naɪ.zɪŋ/', base: 'modernize' },
       'industry': { ru: 'промышленность, отрасль', pos: 'Существительное', ipa: '/ˈɪn.də.stri/' },
       'industrial': { ru: 'промышленный, индустриальный', pos: 'Прилагательное', ipa: '/ɪnˈdʌs.tri.əl/' },
       'challenges': { ru: 'вызовы, системные проблемы', pos: 'Существительное (мн.ч.)', ipa: '/ˈtʃæl.ɪn.dʒɪz/', base: 'challenge' },
@@ -1198,6 +1339,7 @@
       'research': { ru: 'исследование (неисч.)', pos: 'Существительное (неисч.)', ipa: '/rɪˈsɜːtʃ/' },
       'methodology': { ru: 'методология', pos: 'Существительное', ipa: '/ˌmeθ.əˈdɒl.ə.dʒi/' },
       'methodological': { ru: 'методологический', pos: 'Прилагательное', ipa: '/ˌmeθ.ə.dəˈlɒdʒ.ɪ.kəl/' },
+      'methodologies': { ru: 'методологии', pos: 'Существительное (мн.ч.)', ipa: '/ˌmeθ.əˈdɒl.ə.dʒiz/', base: 'methodology' },
       'throughput': { ru: 'пропускная способность, совокупный выпуск (TOC)', pos: 'Существительное (неисч.)', ipa: '/ˈθruː.pʊt/' },
       'capex': { ru: 'капитальные затраты (Capital Expenditures)', pos: 'Аббревиатура', ipa: '/ˈkæp.eks/' },
       'expenditures': { ru: 'расходы, затраты', pos: 'Существительное (мн.ч.)', ipa: '/ɪkˈspen.dɪ.tʃəz/', base: 'expenditure' },
@@ -1209,6 +1351,7 @@
       'bottlenecks': { ru: '«узкие места»', pos: 'Существительное (мн.ч.)', ipa: '/ˈbɒt.əl.neks/', base: 'bottleneck' },
       'value-chain': { ru: 'цепочка создания ценности', pos: 'Существительное / Прил.', ipa: '/ˈvæl.juː tʃeɪn/' },
       'framework': { ru: 'аналитическая рамка, система, модель', pos: 'Существительное', ipa: '/ˈfreɪm.wɜːk/' },
+      'frameworks': { ru: 'аналитические модели, концепции', pos: 'Существительное (мн.ч.)', ipa: '/ˈfreɪm.wɜːks/', base: 'framework' },
       'unified': { ru: 'единый, объединённый', pos: 'Прилагательное', ipa: '/ˈjuː.nɪ.faɪd/' },
       'metrics': { ru: 'метрики, показатели', pos: 'Существительное (мн.ч.)', ipa: '/ˈmet.rɪks/', base: 'metric' },
       'criteria': { ru: 'критерии (мн.ч. от criterion)', pos: 'Существительное (мн.ч.)', ipa: '/kraɪˈtɪə.ri.ə/', base: 'criterion' },
@@ -1227,7 +1370,7 @@
       'selective': { ru: 'селективный, выборочный, точечный', pos: 'Прилагательное', ipa: '/sɪˈlek.tɪv/' },
       'digitalization': { ru: 'цифровизация', pos: 'Существительное', ipa: '/ˌdɪdʒ.ɪ.təl.aɪˈzeɪ.ʃən/' },
       'non-invasive': { ru: 'неинвазивный (без вмешательства в конструкцию)', pos: 'Прилагательное', ipa: '/ˌnɒn.ɪnˈveɪ.sɪv/' },
-      'telemetry': { ru: 'телеметрия (удалённый сбор данных)', pos: 'Существительное', ipa: '/təˈlem.ə.tri/' },
+      'telemetry': { ru: 'телеметрия (удалённый сбор данных)', pos: 'Существительное (неисч.)', ipa: '/təˈlem.ə.tri/' },
       'analytics': { ru: 'аналитика данных', pos: 'Существительное (неисч.)', ipa: '/ˌæn.əˈlɪt.ɪks/' },
       'nodes': { ru: 'узлы (производственной цепи)', pos: 'Существительное (мн.ч.)', ipa: '/nəʊdz/', base: 'node' },
       'comparative': { ru: 'сравнительный', pos: 'Прилагательное', ipa: '/kəmˈpær.ə.tɪv/' },
@@ -1235,11 +1378,13 @@
       'roadmap': { ru: 'дорожная карта', pos: 'Существительное', ipa: '/ˈrəʊd.mæp/' },
       'executives': { ru: 'руководители, топ-менеджеры', pos: 'Существительное (мн.ч.)', ipa: '/ɪɡˈzek.jə.tɪvz/', base: 'executive' },
       'foundation': { ru: 'фундамент, основа, базис', pos: 'Существительное', ipa: '/faʊnˈdeɪ.ʃən/' },
+      'foundations': { ru: 'основы, базис', pos: 'Существительное (мн.ч.)', ipa: '/faʊnˈdeɪ.ʃənz/', base: 'foundation' },
       'doctoral': { ru: 'докторский (PhD)', pos: 'Прилагательное', ipa: '/ˈdɒk.tər.əl/' },
       'purpose': { ru: 'цель, назначение', pos: 'Существительное', ipa: '/ˈpɜː.pəs/' },
       'subject': { ru: 'предмет (исследования)', pos: 'Существительное', ipa: '/ˈsʌb.dʒekt/' },
       'depreciation': { ru: 'износ, амортизация', pos: 'Существительное', ipa: '/dɪˌpriː.ʃiˈeɪ.ʃən/' },
       'assets': { ru: 'основные фонды, активы', pos: 'Существительное (мн.ч.)', ipa: '/ˈæs.ets/', base: 'asset' },
+      'asset': { ru: 'актив, единица оборудования', pos: 'Существительное', ipa: '/ˈæs.et/' },
       'shop-floor': { ru: 'цеховой, производственный (уровень цеха)', pos: 'Прилагательное', ipa: '/ˈʃɒp.flɔːr/' },
       'payback': { ru: 'окупаемость', pos: 'Существительное', ipa: '/ˈpeɪ.bæk/' },
       'approbation': { ru: 'апробация, практическая проверка', pos: 'Существительное', ipa: '/ˌæp.rəˈbeɪ.ʃən/' },
@@ -1274,6 +1419,30 @@
       'data': { ru: 'данные', pos: 'Существительное', ipa: '/ˈdeɪ.tə/' },
       'software': { ru: 'программное обеспечение (неисч.)', pos: 'Существительное (неисч.)', ipa: '/ˈsɒft.weər/' },
       'hardware': { ru: 'аппаратное обеспечение, оборудование (неисч.)', pos: 'Существительное (неисч.)', ipa: '/ˈhɑːd.weər/' },
+      'mechanisms': { ru: 'механизмы', pos: 'Существительное (мн.ч.)', ipa: '/ˈmek.ə.nɪ.zəmz/', base: 'mechanism' },
+      'architectures': { ru: 'архитектуры, структуры', pos: 'Существительное (мн.ч.)', ipa: '/ˈɑː.kɪ.tek.tʃəz/', base: 'architecture' },
+      'architecture': { ru: 'архитектура, построение', pos: 'Существительное', ipa: '/ˈɑː.kɪ.tek.tʃər/' },
+      'strategies': { ru: 'стратегии', pos: 'Существительное (мн.ч.)', ipa: '/ˈstræt.ə.dʒiz/', base: 'strategy' },
+      'renewal': { ru: 'обновление, реновация', pos: 'Существительное', ipa: '/rɪˈnjuː.əl/' },
+      'indicators': { ru: 'индикаторы, показатели', pos: 'Существительное (мн.ч.)', ipa: '/ˈɪn.dɪ.keɪ.təz/', base: 'indicator' },
+      'synthesis': { ru: 'синтез, объединение', pos: 'Существительное', ipa: '/ˈsɪn.θə.sɪs/' },
+      'decomposition': { ru: 'декомпозиция, разложение', pos: 'Существительное', ipa: '/ˌdiː.kɒm.pəˈzɪʃ.ən/' },
+      'diagnostics': { ru: 'диагностика', pos: 'Существительное', ipa: '/ˌdaɪ.əɡˈnɒs.tɪks/' },
+      'evaluation': { ru: 'оценка, оценивание', pos: 'Существительное', ipa: '/ɪˌvæl.juˈeɪ.ʃən/' },
+      'transparency': { ru: 'прозрачность', pos: 'Существительное', ipa: '/trænˈspær.ən.si/' },
+      'productivity': { ru: 'производительность', pos: 'Существительное', ipa: '/ˌprɒd.ʌkˈtɪv.ə.ti/' },
+      'templates': { ru: 'шаблоны, типовые решения', pos: 'Существительное (мн.ч.)', ipa: '/ˈtem.pleɪts/', base: 'template' },
+      'prioritization': { ru: 'приоритизация', pos: 'Существительное', ipa: '/praɪˌɒr.ɪ.taɪˈzeɪ.ʃən/' },
+      'deployment': { ru: 'развёртывание, внедрение', pos: 'Существительное', ipa: '/dɪˈplɔɪ.mənt/' },
+      'gains': { ru: 'прирост, выигрыш, выгоды', pos: 'Существительное (мн.ч.)', ipa: '/ɡeɪnz/', base: 'gain' },
+      'scaling': { ru: 'масштабирование', pos: 'Существительное', ipa: '/ˈskeɪ.lɪŋ/' },
+      'utilization': { ru: 'загрузка, коэффициент использования', pos: 'Существительное', ipa: '/ˌjuː.təl.aɪˈzeɪ.ʃən/' },
+      'synchronization': { ru: 'синхронизация', pos: 'Существительное', ipa: '/ˌsɪŋ.krə.naɪˈzeɪ.ʃən/' },
+      'alignment': { ru: 'согласование, увязка', pos: 'Существительное', ipa: '/əˈlaɪn.mənt/' },
+      'benchmarks': { ru: 'эталоны, критерии, бенчмарки', pos: 'Существительное (мн.ч.)', ipa: '/ˈbentʃ.mɑːks/', base: 'benchmark' },
+      'auditing': { ru: 'аудит, проверка', pos: 'Существительное', ipa: '/ˈɔː.dɪ.tɪŋ/' },
+      'readiness': { ru: 'готовность', pos: 'Существительное', ipa: '/ˈred.i.nəs/' },
+      'verification': { ru: 'верификация, проверка', pos: 'Существительное', ipa: '/ˌver.ɪ.fɪˈkeɪ.ʃən/' },
 
       // Verbs (Base & Inflected)
       'investigated': { ru: 'исследуются / исследованный', pos: 'Глагол (V3)', ipa: '/ɪnˈves.tɪ.ɡeɪ.tɪd/', base: 'investigate' },
@@ -1354,26 +1523,37 @@
     };
 
     const IRREGULAR_VERBS = [
-      { forms: 'be – was/were – been', ru: 'быть, являться', note: 'Ключевой глагол для Passive Voice (is/are + V3; will be + V3).', keys: ['be', 'is', 'are', 'was', 'were', 'been'] },
-      { forms: 'lie – lay – lain', ru: 'заключаться (в чём-либо)', note: 'Не путать с правильным глаголом lie – lied (лгать) и lay – laid (класть). В тексте: «The novelty will lie in...», «The relevance lies in...».', keys: ['lie', 'lies', 'lay', 'lain'] },
-      { forms: 'give – gave – given', ru: 'уделять (внимание), давать', note: 'В тексте используется V3 в Future Simple Passive: «Particular attention will be given to...».', keys: ['give', 'gives', 'gave', 'given'] },
-      { forms: 'hold – held – held', ru: 'удерживать (параметры постоянными)', note: 'В тексте: «while holding baseline plant conditions constant».', keys: ['hold', 'holds', 'held', 'holding'] },
-      { forms: 'build – built – built', ru: 'опираться на, строить', note: 'В тексте: «Building on these models...».', keys: ['build', 'builds', 'built', 'building'] },
-      { forms: 'show – showed – shown', ru: 'показывать', note: 'Частый академический глагол с неправильным V3 (shown).', keys: ['show', 'showed', 'shown'] },
-      { forms: 'find – found – found', ru: 'выявлять, находить', note: 'Не путать с правильным глаголом found – founded (основывать).', keys: ['find', 'found', 'findings'] },
-      { forms: 'lead – led – led', ru: 'вести к, приводить к', note: 'В прошедшем времени и V3 пишется led (без буквы a).', keys: ['lead', 'leads', 'led'] }
+      { forms: 'be – was/were – been', speak: 'be, was, were, been', ru: 'быть, являться', note: 'Ключевой глагол для Passive Voice (is/are + V3; will be + V3).', keys: ['be', 'is', 'are', 'was', 'were', 'been'] },
+      { forms: 'lie – lay – lain', speak: 'lie, lay, lain', ru: 'заключаться (в чём-либо)', note: 'Не путать с правильным глаголом lie – lied (лгать) и lay – laid (класть). В тексте: «The novelty will lie in...», «The relevance lies in...».', keys: ['lie', 'lies', 'lay', 'lain'] },
+      { forms: 'give – gave – given', speak: 'give, gave, given', ru: 'уделять (внимание), давать', note: 'В тексте используется V3 в Future Simple Passive: «Particular attention will be given to...».', keys: ['give', 'gives', 'gave', 'given'] },
+      { forms: 'hold – held – held', speak: 'hold, held, held', ru: 'удерживать (параметры постоянными)', note: 'В тексте: «while holding baseline plant conditions constant».', keys: ['hold', 'holds', 'held', 'holding'] },
+      { forms: 'build – built – built', speak: 'build, built, built', ru: 'опираться на, строить', note: 'В тексте: «Building on these models...».', keys: ['build', 'builds', 'built', 'building'] },
+      { forms: 'lead – led – led', speak: 'lead, led, led', ru: 'вести к, приводить к', note: 'В прошедшем времени и V3 пишется led (без буквы a).', keys: ['lead', 'leads', 'led'] },
+      { forms: 'show – showed – shown', speak: 'show, showed, shown', ru: 'показывать', note: 'Частый академический глагол с неправильным V3 (shown).', keys: ['show', 'showed', 'shown'] },
+      { forms: 'find – found – found', speak: 'find, found, found', ru: 'выявлять, находить', note: 'Не путать с правильным глаголом found – founded (основывать).', keys: ['find', 'found', 'findings'] },
+      { forms: 'cut – cut – cut', speak: 'cut, cut, cut', ru: 'сокращать, снижать', note: 'Все три формы совпадают (cut – cut – cut).', keys: ['cut', 'cutting'] },
+      { forms: 'seek – sought – sought', speak: 'seek, sought, sought', ru: 'стремиться, искать', note: 'Частый глагол в аннотациях Scopus (seek to evaluate / optimize).', keys: ['seek', 'seeks', 'sought', 'seeking'] },
+      { forms: 'leave – left – left', speak: 'leave, left, left', ru: 'оставлять (без данных/интерфейсов)', note: 'Не путать с live – lived (жить).', keys: ['leave', 'leaves', 'left', 'leaving'] },
+      { forms: 'make – made – made', speak: 'make, made, made', ru: 'делать, обеспечивать', note: 'Устойчивые связки: make it possible, decision-making.', keys: ['make', 'makes', 'made', 'making'] },
+      { forms: 'keep – kept – kept', speak: 'keep, kept, kept', ru: 'сохранять, поддерживать', note: 'В тексте: «keep model comparisons transparent».', keys: ['keep', 'keeps', 'kept', 'keeping'] },
+      { forms: 'set – set – set', speak: 'set, set, set', ru: 'устанавливать, задавать', note: 'Все три формы совпадают (set – set – set).', keys: ['set', 'sets', 'setting'] },
+      { forms: 'drive – drove – driven', speak: 'drive, drove, driven', ru: 'определять, стимулировать', note: 'В тексте: «debt-driven capital burden».', keys: ['drive', 'drives', 'drove', 'driven', 'debt-driven'] },
+      { forms: 'arise – arose – arisen', speak: 'arise, arose, arisen', ru: 'возникать (о барьерах/ограничениях)', note: 'Академический синоним глагола emerge / appear.', keys: ['arise', 'arises', 'arose', 'arisen', 'arising'] },
+      { forms: 'undergo – underwent – undergone', speak: 'undergo, underwent, undergone', ru: 'проходить (апробацию/испытания)', note: 'Частый глагол в методологии: «undergo empirical approbation».', keys: ['undergo', 'undergoes', 'underwent', 'undergone'] }
     ];
 
     const ACADEMIC_EXCEPTIONS = [
       { word: 'criteria', cat: 'Греческое мн.ч.', note: 'Единственное число — criterion, множественное — criteria (без -s!). Глагол ставится во мн.ч.: «criteria will be established».', keys: ['criteria', 'criterion'] },
       { word: 'hypothesis / hypotheses', cat: 'Греческое мн.ч.', note: 'Единственное число — hypothesis /-sɪs/, множественное — hypotheses /-siːz/.', keys: ['hypothesis', 'hypotheses'] },
-      { word: 'analysis / analyses', cat: 'Греческое мн.ч.', note: 'Единственное число — analysis, множественное — analyses. Аналогично: basis → bases.', keys: ['analysis', 'analyses', 'basis', 'bases'] },
+      { word: 'analysis / analyses', cat: 'Греческое мн.ч.', note: 'Единственное число — analysis, множественное — analyses. Аналогично: basis → bases, phenomenon → phenomena.', keys: ['analysis', 'analyses', 'basis', 'bases', 'phenomenon', 'phenomena'] },
       { word: 'research', cat: 'Неисчисляемое (Uncountable)', note: 'В академическом английском НИКОГДА не употребляется во мн.ч. (нельзя «researches») и не принимает артикль «a».', keys: ['research'] },
       { word: 'equipment / machinery', cat: 'Неисчисляемые (Uncountable)', note: 'Всегда в единственном числе, без окончания -s: «legacy equipment is...», «machinery will trigger...».', keys: ['equipment', 'machinery'] },
       { word: 'middleware / software / hardware', cat: 'Неисчисляемые IT-термины', note: 'Никогда не принимают окончание -s и согласуются с глаголом в ед.ч.', keys: ['middleware', 'software', 'hardware'] },
       { word: 'economics / analytics', cat: 'Науки на -ics (ед.ч.)', note: 'Несмотря на окончание -s, обозначают единую дисциплину и согласуются с глаголом в ед.ч. (Economics is...).', keys: ['economics', 'analytics'] },
+      { word: 'telemetry', cat: 'Неисчисляемое (Uncountable)', note: 'Обозначает процесс и поток данных телеметрии — употребляется в ед.ч. («telemetry will be synchronized»).', keys: ['telemetry'] },
       { word: 'data', cat: 'Латинское мн.ч. / Неисч.', note: 'Изначально мн.ч. от datum. В современных технических текстах допустимо и как неисчисляемое (ед.ч.), и как мн.ч.', keys: ['data'] },
       { word: 'throughput / downtime', cat: 'Производственные неисчисляемые', note: 'Сложные термины (compound uncountable nouns) из теории ограничений и Индустрии 4.0 — обычно без -s.', keys: ['throughput', 'downtime'] },
+      { word: 'chassis', cat: 'Нулевое мн.ч. (Zero plural)', note: 'Одинаково пишется в ед.ч. и мн.ч. (chassis), но произносится по-разному: /ˈʃæs.i/ (ед.ч.) и /ˈʃæs.iːz/ (мн.ч.).', keys: ['chassis'] },
       { word: 'analyse / favourably', cat: 'Британская орфография', note: 'В академическом стиле (как в образце ESQUIRE) часто используется британское написание -yse / -our вместо амер. -yze / -or.', keys: ['analyse', 'analysed', 'favourably'] }
     ];
 
@@ -1462,7 +1642,8 @@
       'set', 'cut', 'put', 'run', 'become', 'begun', 'brought', 'bought', 'caught',
       'chosen', 'dealt', 'felt', 'gotten', 'heard', 'laid', 'lain', 'left', 'lost',
       'meant', 'met', 'paid', 'proven', 'read', 'risen', 'said', 'sent', 'sold',
-      'spent', 'spoken', 'stood', 'struck', 'taught', 'thought', 'told', 'understood', 'won'
+      'spent', 'spoken', 'stood', 'struck', 'taught', 'thought', 'told', 'understood',
+      'won', 'sought', 'arisen', 'undergone'
     ]);
 
     const ADVERB_BRIDGE = new Set([
@@ -1499,7 +1680,6 @@
         const w0 = words[i];
         if (map[w0.idx]) continue;
 
-        // 1. FUTURE SIMPLE (Passive & Active): will + [adv...] + be + [adv...] + V3  OR  will + [adv...] + V1
         if (w0.lower === 'will') {
           const span = [w0];
           let j = i + 1;
@@ -1545,7 +1725,6 @@
           }
         }
 
-        // 2. PRESENT SIMPLE PASSIVE: is / are / am + [adv...] + V3
         if (w0.lower === 'is' || w0.lower === 'are' || w0.lower === 'am') {
           const span = [w0];
           let j = i + 1;
@@ -1569,7 +1748,6 @@
           }
         }
 
-        // 3. PRESENT SIMPLE ACTIVE (key verbs from Introduction)
         if (['focuses', 'lies', 'guarantees', 'fail'].includes(w0.lower)) {
           const base = (DICT[w0.lower] && DICT[w0.lower].base) || w0.lower;
           assignSpan([w0], {
@@ -1627,7 +1805,6 @@
       const low = (wordRaw || '').toLowerCase().replace(/’/g, "'");
       if (DICT[low]) return DICT[low];
       if (state.wordCache[low]) return state.wordCache[low];
-      // Try simple plural / singular normalization
       if (low.endsWith('s') && DICT[low.slice(0, -1)]) {
         const base = DICT[low.slice(0, -1)];
         return { ...base, base: low.slice(0, -1) };
@@ -1660,6 +1837,7 @@
       speechRate: parseFloat(localStorage.getItem('ae_speechRate') || '1.0'),
       voiceAccent: localStorage.getItem('ae_voiceAccent') || 'auto',
       geminiApiKey: localStorage.getItem('ae_geminiApiKey') || '',
+      hintDismissed: localStorage.getItem('ae_hintDismissed') === '1',
       cachedVoices: [],
       isSpeaking: false,
       activeSpeakBtn: null,
@@ -1674,7 +1852,10 @@
       vocabDeck: 'top25',
       trainerMode: 'cards',
       cardIdx: 0,
+      quizNum: 1,
+      quizTotal: 10,
       quizScore: 0,
+      quizAnswered: false,
       quizCurrent: null,
       activePopWord: null
     };
@@ -1725,6 +1906,12 @@
       window._toastTimer = setTimeout(() => box.classList.add('hidden'), 3000);
     }
 
+    function dismissHintBanner() {
+      state.hintDismissed = true;
+      localStorage.setItem('ae_hintDismissed', '1');
+      document.getElementById('hint-banner').classList.add('hidden');
+    }
+
     function openConfirmModal(title, msg, onConfirm) {
       document.getElementById('confirm-title').textContent = title;
       document.getElementById('confirm-msg').textContent = msg;
@@ -1735,6 +1922,66 @@
 
     function closeConfirmModal() {
       document.getElementById('confirm-modal').classList.add('hidden');
+    }
+
+    // =========================================================================
+    // 4A. HAMBURGER DRAWER, VIEW POPOVER, LEGEND POPOVER & AUTO-HIDE SUB-BAR
+    // =========================================================================
+    function toggleDrawer(forceOpen = null) {
+      const drawer = document.getElementById('nav-drawer');
+      const backdrop = document.getElementById('drawer-backdrop');
+      const willOpen = forceOpen !== null ? forceOpen : !drawer.classList.contains('open');
+      if (willOpen) {
+        closeAllFloatingMenus();
+        renderDrawerTOC();
+      }
+      drawer.classList.toggle('open', willOpen);
+      backdrop.classList.toggle('hidden', !willOpen);
+    }
+
+    function toggleViewPopover(event) {
+      if (event) event.stopPropagation();
+      const pop = document.getElementById('view-popover');
+      const willOpen = pop.classList.contains('hidden');
+      closeAllFloatingMenus();
+      if (willOpen) {
+        document.getElementById('settings-accent').value = state.voiceAccent || 'auto';
+        document.getElementById('settings-api-key').value = state.geminiApiKey || '';
+        document.getElementById('view-font-size-val').textContent = state.fontSize + 'px';
+        pop.classList.remove('hidden');
+      }
+    }
+
+    function toggleLegendPopover(event) {
+      if (event) event.stopPropagation();
+      const pop = document.getElementById('legend-popover');
+      const willOpen = pop.classList.contains('hidden');
+      closeAllFloatingMenus();
+      if (willOpen) pop.classList.remove('hidden');
+    }
+
+    function closeAllFloatingMenus() {
+      document.getElementById('view-popover').classList.add('hidden');
+      document.getElementById('legend-popover').classList.add('hidden');
+    }
+
+    function setupAutoHideSubbar() {
+      let lastY = window.scrollY;
+      window.addEventListener('scroll', () => {
+        if (state.mode !== 'reader') return;
+        const subbar = document.getElementById('reader-subbar');
+        if (!subbar) return;
+        const curY = window.scrollY;
+        const legendOpen = !document.getElementById('legend-popover').classList.contains('hidden');
+        if (curY < 70 || legendOpen) {
+          subbar.classList.remove('subbar-hidden');
+        } else if (curY > lastY + 14) {
+          subbar.classList.add('subbar-hidden');
+        } else if (curY < lastY - 10) {
+          subbar.classList.remove('subbar-hidden');
+        }
+        lastY = curY;
+      }, { passive: true });
     }
 
     // =========================================================================
@@ -1951,24 +2198,69 @@
     }
 
     // =========================================================================
-    // 5. DOCUMENT LIBRARY, INSERT MODAL, BULK EDIT & UNDO
+    // 5. DOCUMENT LIBRARY, DRAWER TOC, INSERT MODAL, BULK EDIT & UNDO
     // =========================================================================
     function renderDocSelector() {
-      const sel = document.getElementById('doc-selector');
-      sel.innerHTML = state.docs.map(d =>
+      const optionsHtml = state.docs.map(d =>
         `<option value="${d.id}" ${d.id === state.activeDocId ? 'selected' : ''}>${escapeHtml(d.title)}</option>`
       ).join('');
+      const selDrawer = document.getElementById('doc-selector');
+      const selInline = document.getElementById('doc-selector-inline');
+      if (selDrawer) selDrawer.innerHTML = optionsHtml;
+      if (selInline) selInline.innerHTML = optionsHtml;
+
       const active = getActiveDoc();
-      document.getElementById('btn-doc-delete-label').textContent = active.isDefault ? 'Сбросить' : 'Удалить';
+      document.getElementById('btn-doc-delete-label').textContent = active.isDefault ? 'Сбросить к оригиналу' : 'Удалить документ';
+      document.getElementById('drawer-doc-delete-icon').textContent = active.isDefault ? '↺' : '🗑️';
+    }
+
+    function renderDrawerTOC() {
+      const doc = getActiveDoc();
+      let totalSents = 0;
+      let translatedSents = 0;
+
+      const items = doc.sections.map(sec => {
+        let secTotal = sec.headingSentence ? 1 : 0;
+        let secTrans = (sec.headingSentence && sec.headingSentence.ru) ? 1 : 0;
+        sec.paragraphs.forEach(p => p.forEach(s => {
+          secTotal++;
+          if (s.ru) secTrans++;
+        }));
+        totalSents += secTotal;
+        translatedSents += secTrans;
+        const active = state.section === sec.id && state.mode === 'reader';
+        return `
+          <button type="button" onclick="toggleDrawer(false); switchMode('reader'); filterSection('${sec.id}');"
+            class="w-full text-left px-2.5 py-2 rounded-xl text-xs transition-all flex items-center justify-between gap-2"
+            style="background-color: ${active ? 'var(--accent-soft)' : 'transparent'}; color: ${active ? 'var(--accent)' : 'var(--text-main)'};">
+            <span class="font-medium truncate">${escapeHtml(sec.title)}</span>
+            <span class="text-[10px] font-mono shrink-0 px-1.5 py-0.5 rounded" style="background-color: var(--bg-subtle); color: var(--text-muted);">${secTrans}/${secTotal}</span>
+          </button>`;
+      });
+
+      const allActive = state.section === 'all' && state.mode === 'reader';
+      const allBtn = `
+        <button type="button" onclick="toggleDrawer(false); switchMode('reader'); filterSection('all');"
+          class="w-full text-left px-2.5 py-2 rounded-xl text-xs font-semibold transition-all flex items-center justify-between gap-2"
+          style="background-color: ${allActive ? 'var(--accent-soft)' : 'transparent'}; color: ${allActive ? 'var(--accent)' : 'var(--text-main)'};">
+          <span>📖 Весь документ целиком</span>
+          <span class="text-[10px] font-mono shrink-0 px-1.5 py-0.5 rounded" style="background-color: var(--bg-subtle); color: var(--text-muted);">${totalSents} предл.</span>
+        </button>`;
+
+      document.getElementById('drawer-toc-list').innerHTML = allBtn + items.join('');
+
+      const pct = totalSents > 0 ? Math.round((translatedSents / totalSents) * 100) : 100;
+      document.getElementById('drawer-progress-pct').textContent = `${pct}% (${translatedSents}/${totalSents})`;
+      document.getElementById('drawer-progress-bar').style.width = `${pct}%`;
     }
 
     function renderSectionPills() {
       const doc = getActiveDoc();
       const cont = document.getElementById('section-pills-container');
-      let html = `<button onclick="filterSection('all')" data-sec="all" class="sec-pill px-2.5 py-1 rounded-full text-xs font-medium whitespace-nowrap transition-all">Все разделы</button>`;
+      let html = `<button type="button" onclick="filterSection('all')" data-sec="all" class="sec-pill px-2.5 py-0.5 rounded-full text-[11px] font-semibold whitespace-nowrap transition-all">Все</button>`;
       doc.sections.forEach(s => {
-        const shortTitle = s.title.length > 22 ? s.title.slice(0, 20) + '…' : s.title;
-        html += `<button onclick="filterSection('${s.id}')" data-sec="${s.id}" class="sec-pill px-2.5 py-1 rounded-full text-xs font-medium whitespace-nowrap transition-all">${escapeHtml(shortTitle)}</button>`;
+        const label = s.shortTitle || (s.title.length > 18 ? s.title.slice(0, 16) + '…' : s.title);
+        html += `<button type="button" onclick="filterSection('${s.id}')" data-sec="${s.id}" class="sec-pill px-2.5 py-0.5 rounded-full text-[11px] font-semibold whitespace-nowrap transition-all">${escapeHtml(label)}</button>`;
       });
       cont.innerHTML = html;
       updateSectionPillsUI();
@@ -1986,6 +2278,7 @@
       state.section = secId;
       updateSectionPillsUI();
       renderReader();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function selectDoc(docId) {
@@ -1997,6 +2290,7 @@
       renderDocSelector();
       renderSectionPills();
       renderReader();
+      renderDrawerTOC();
       updateUndoUI();
     }
 
@@ -2014,6 +2308,7 @@
             saveDocs();
             renderSectionPills();
             renderReader();
+            renderDrawerTOC();
             showToast('Исходный текст диссертации восстановлен');
           }
         );
@@ -2029,6 +2324,7 @@
             renderDocSelector();
             renderSectionPills();
             renderReader();
+            renderDrawerTOC();
             showToast('Документ удалён');
           }
         );
@@ -2036,6 +2332,7 @@
     }
 
     function openInsertModal() {
+      closeAllFloatingMenus();
       document.getElementById('insert-title').value = '';
       document.getElementById('insert-en').value = '';
       document.getElementById('insert-ru').value = '';
@@ -2150,13 +2447,15 @@
       }
 
       if (mode === 'new') {
+        const cleanTitle = titleInput || `Новый текст (${new Date().toLocaleDateString('ru-RU')})`;
         const newDoc = {
           id: 'doc_' + Date.now(),
-          title: titleInput || `Новый текст (${new Date().toLocaleDateString('ru-RU')})`,
+          title: cleanTitle,
           isDefault: false,
           sections: [{
             id: 'sec_' + Date.now(),
-            title: titleInput || 'Текст для изучения',
+            title: cleanTitle,
+            shortTitle: cleanTitle.slice(0, 16),
             subtitle: 'Пользовательский документ • Нажмите на слово или RU для разбора',
             paragraphs
           }]
@@ -2167,9 +2466,12 @@
       } else {
         pushUndo();
         const doc = getActiveDoc();
+        const secNum = doc.sections.length + 1;
+        const cleanSecTitle = titleInput || `Добавленный раздел (${secNum})`;
         doc.sections.push({
           id: 'sec_' + Date.now(),
-          title: titleInput || `Добавленный раздел (${doc.sections.length + 1})`,
+          title: cleanSecTitle,
+          shortTitle: `Раздел ${secNum}`,
           subtitle: 'Добавлено пользователем',
           paragraphs
         });
@@ -2177,11 +2479,13 @@
 
       saveDocs();
       closeInsertModal();
+      switchMode('reader');
       renderDocSelector();
       renderSectionPills();
       renderReader();
+      renderDrawerTOC();
       if (translationFailed) {
-        showToast('Сохранено без перевода — нажмите RU или «✨ Перевести (ИИ)»');
+        showToast('Сохранено без перевода — нажмите RU для перевода');
       } else {
         showToast(withAI ? 'Текст добавлен и переведён!' : 'Текст успешно добавлен!');
       }
@@ -2202,6 +2506,7 @@
       saveDocs();
       renderSectionPills();
       renderReader();
+      renderDrawerTOC();
       updateUndoUI();
       showToast('Последнее изменение отменено');
     }
@@ -2258,6 +2563,7 @@
       doc.sections = [{
         id: 'sec_bulk_' + Date.now(),
         title: doc.title,
+        shortTitle: 'Текст',
         subtitle: 'Отредактировано сплошным текстом',
         paragraphs: newParas
       }];
@@ -2266,6 +2572,7 @@
       closeBulkEditModal();
       renderSectionPills();
       renderReader();
+      renderDrawerTOC();
       showToast('Текст обновлён');
     }
 
@@ -2279,13 +2586,15 @@
           doc.sections = [{
             id: 'sec_empty_' + Date.now(),
             title: doc.title,
-            subtitle: 'Документ очищен — нажмите «➕ Вставить текст»',
+            shortTitle: 'Пусто',
+            subtitle: 'Документ очищен — нажмите «+ Текст»',
             paragraphs: []
           }];
           state.section = 'all';
           saveDocs();
           renderSectionPills();
           renderReader();
+          renderDrawerTOC();
           showToast('Текст очищен');
         }
       );
@@ -2316,6 +2625,7 @@
       state.editingSid = null;
       saveDocs();
       renderReader();
+      renderDrawerTOC();
       showToast('Предложение сохранено');
     }
 
@@ -2328,6 +2638,7 @@
       state.editingSid = `${secId}_p${pIdx}_s${sIdx + 1}`;
       saveDocs();
       renderReader();
+      renderDrawerTOC();
     }
 
     function deleteSentence(secIdx, pIdx, sIdx) {
@@ -2339,6 +2650,7 @@
       }
       saveDocs();
       renderReader();
+      renderDrawerTOC();
       showToast('Предложение удалено (можно отменить)');
     }
 
@@ -2348,6 +2660,7 @@
       doc.sections[secIdx].paragraphs.splice(pIdx, 1);
       saveDocs();
       renderReader();
+      renderDrawerTOC();
       showToast('Абзац удалён (можно отменить)');
     }
 
@@ -2359,6 +2672,7 @@
       state.editingSid = `${doc.sections[secIdx].id}_p${pIdx}_s0`;
       saveDocs();
       renderReader();
+      renderDrawerTOC();
     }
 
     // =========================================================================
@@ -2367,6 +2681,7 @@
     function switchMode(mode) {
       state.mode = mode;
       closePopover();
+      closeAllFloatingMenus();
       ['reader', 'grammar', 'vocab'].forEach(m => {
         document.getElementById('view-' + m).classList.toggle('hidden', m !== mode);
         const tab = document.getElementById('tab-' + m);
@@ -2374,9 +2689,12 @@
         tab.style.color = m === mode ? 'var(--accent)' : 'var(--text-secondary)';
         tab.style.boxShadow = m === mode ? '0 1px 2px rgba(0,0,0,0.06)' : 'none';
       });
-      document.getElementById('reader-toolbar').classList.toggle('hidden', mode !== 'reader');
-      document.getElementById('doc-library-bar').classList.toggle('hidden', mode !== 'reader');
-      document.getElementById('grammar-legend').classList.toggle('hidden', mode !== 'reader' || !state.grammarOn);
+      const subbar = document.getElementById('reader-subbar');
+      subbar.classList.toggle('hidden', mode !== 'reader');
+      subbar.classList.remove('subbar-hidden');
+      if (mode !== 'reader' && state.editMode) {
+        toggleEditMode();
+      }
       if (mode === 'vocab') renderVocab();
     }
 
@@ -2386,7 +2704,6 @@
       btn.style.backgroundColor = state.grammarOn ? 'var(--accent-soft)' : 'transparent';
       btn.style.borderColor = state.grammarOn ? 'var(--accent)' : 'var(--border-color)';
       btn.style.color = state.grammarOn ? 'var(--accent)' : 'var(--text-main)';
-      document.getElementById('grammar-legend').classList.toggle('hidden', !state.grammarOn);
       applyReaderClasses();
     }
 
@@ -2418,6 +2735,8 @@
       paper.classList.toggle('font-sans-reader', state.fontFamily === 'sans');
       paper.style.fontSize = state.fontSize + 'px';
       document.getElementById('btn-font-family').textContent = state.fontFamily === 'serif' ? 'Serif' : 'Sans';
+      const szEl = document.getElementById('view-font-size-val');
+      if (szEl) szEl.textContent = state.fontSize + 'px';
     }
 
     function setTheme(theme) {
@@ -2426,7 +2745,10 @@
       document.body.setAttribute('data-theme', theme);
       ['light', 'sepia', 'dark'].forEach(t => {
         const el = document.getElementById('th-' + t);
-        el.style.backgroundColor = t === theme ? 'var(--bg-surface)' : 'transparent';
+        if (el) {
+          el.style.backgroundColor = t === theme ? 'var(--bg-surface)' : 'transparent';
+          el.style.color = t === theme ? 'var(--accent)' : 'var(--text-secondary)';
+        }
       });
     }
 
@@ -2523,7 +2845,8 @@
       });
 
       container.innerHTML = html;
-      document.getElementById('btn-ai-batch').classList.toggle('hidden', !hasUntranslated);
+      const drawerAiBtn = document.getElementById('btn-drawer-ai-batch');
+      if (drawerAiBtn) drawerAiBtn.classList.toggle('hidden', !hasUntranslated);
       applyReaderClasses();
     }
 
@@ -2533,7 +2856,7 @@
           <div class="my-3 p-3.5 rounded-xl border font-sans-reader space-y-2.5" style="background-color: var(--bg-subtle); border-color: var(--accent);">
             <div class="text-xs font-bold" style="color: var(--accent);">✏️ Редактирование предложения</div>
             <textarea id="inline-en" rows="3" class="w-full px-3 py-2 rounded-lg border text-sm outline-none font-serif-reader" style="background-color: var(--bg-surface); border-color: var(--border-color); color: var(--text-main);">${escapeHtml(sentObj.en)}</textarea>
-            <textarea id="inline-ru" rows="2" placeholder="Перевод на русский (можно оставить пустым для ИИ)" class="w-full px-3 py-2 rounded-lg border text-xs sm:text-sm outline-none" style="background-color: var(--bg-surface); border-color: var(--border-color); color: var(--text-main);">${escapeHtml(sentObj.ru || '')}</textarea>
+            <textarea id="inline-ru" rows="2" placeholder="Перевод на русский (можно оставить пустым)" class="w-full px-3 py-2 rounded-lg border text-xs sm:text-sm outline-none" style="background-color: var(--bg-surface); border-color: var(--border-color); color: var(--text-main);">${escapeHtml(sentObj.ru || '')}</textarea>
             <div class="flex flex-wrap items-center justify-between gap-2">
               <input id="inline-tag" type="text" value="${escapeHtml(sentObj.tag || '')}" placeholder="Грамматический тег (например: Future Simple Passive)" class="flex-1 min-w-[180px] px-2.5 py-1.5 rounded-lg border text-xs outline-none" style="background-color: var(--bg-surface); border-color: var(--border-color); color: var(--text-main);" />
               <div class="flex items-center gap-1.5">
@@ -2577,7 +2900,7 @@
 
       const ruContent = sentObj.ru
         ? escapeHtml(sentObj.ru)
-        : `<span class="italic text-xs" style="color: var(--text-muted);">Нажмите RU для автоматического ИИ-перевода...</span>`;
+        : `<span class="italic text-xs" style="color: var(--text-muted);">Нажмите RU для автоматического перевода...</span>`;
       const rateLabel = formatRate(state.speechRate);
 
       return `
@@ -2613,12 +2936,12 @@
     // =========================================================================
     async function onWordClick(event, sid, tid) {
       event.stopPropagation();
+      closeAllFloatingMenus();
       const entry = sentenceStore[sid];
       if (!entry) return;
       const tok = entry.tokens.find(t => t.idx === tid);
       if (!tok) return;
 
-      // Clear previous word highlights
       document.querySelectorAll('.w-tok.w-active').forEach(el => el.classList.remove('w-active'));
 
       const vp = entry.vpMap[tid];
@@ -2643,7 +2966,6 @@
       document.getElementById('pop-pos').textContent = localInfo?.pos || (vp ? 'Глагол' : 'Загрузка...');
       document.getElementById('pop-ru').textContent = localInfo?.ru || '⏳ Загружаем контекстный перевод...';
 
-      // Speak buttons & interactive speed pills inside popover
       const speakTarget = vp ? vp.phrase : displayWord;
       const popSpeakBtn = document.getElementById('pop-speak');
       popSpeakBtn.onclick = () => speakText(speakTarget, state.speechRate, popSpeakBtn);
@@ -2657,7 +2979,6 @@
       });
       syncSpeedUI();
 
-      // Verb phrase block
       const vpBlock = document.getElementById('pop-verb-block');
       if (vp) {
         vpBlock.classList.remove('hidden');
@@ -2670,7 +2991,6 @@
         vpBlock.classList.add('hidden');
       }
 
-      // Exception block
       const excBlock = document.getElementById('pop-exc-block');
       if (excInfo) {
         excBlock.classList.remove('hidden');
@@ -2690,12 +3010,10 @@
       };
       updatePopSaveButton();
 
-      // Show & position popover
       pop.classList.remove('hidden');
       backdrop.classList.remove('hidden');
       positionPopover(event.currentTarget);
 
-      // Fetch AI/fallback lookup if not in local dictionary
       if (!localInfo) {
         try {
           const prompt = `Explain the academic English word "${displayWord}" in Russian inside the context: "${entry.sentObj.en}". Return JSON with: ru (concise contextual Russian translation), pos (Russian part of speech), ipa (British IPA transcription), base (dictionary lemma), exc (brief Russian grammar/irregularity note if any, else empty string).`;
@@ -2726,7 +3044,6 @@
           state.wordCache[key] = cached;
           localStorage.setItem('ae_wordCache', JSON.stringify(state.wordCache));
 
-          // Update popover if still open on the same word
           if (state.activePopWord && state.activePopWord.word === key) {
             document.getElementById('pop-ru').textContent = cached.ru;
             document.getElementById('pop-pos').textContent = cached.pos;
@@ -2765,7 +3082,7 @@
 
       let top = rect.bottom + 10;
       if (top + popH > window.innerHeight - 12) {
-        top = Math.max(12, rect.top - popH - 10);
+        top = Math.max(60, rect.top - popH - 10);
       }
       pop.style.left = left + 'px';
       pop.style.top = top + 'px';
@@ -2812,6 +3129,7 @@
           textEl.textContent = entry.sentObj.ru;
           tagEl.textContent = '📌 ' + entry.sentObj.tag;
           saveDocs();
+          renderDrawerTOC();
         } catch (err) {
           textEl.innerHTML = `<span class="text-xs text-rose-500">Не удалось перевести предложение. Попробуйте ещё раз.</span>`;
         }
@@ -2829,11 +3147,6 @@
         showToast('Все предложения уже переведены!');
         return;
       }
-
-      const btn = document.getElementById('btn-ai-batch');
-      btn.disabled = true;
-      const origHtml = btn.innerHTML;
-      btn.innerHTML = `<span class="animate-spin inline-block">⏳</span> Перевод...`;
 
       try {
         const chunkSize = 8;
@@ -2870,12 +3183,10 @@
         }
         saveDocs();
         renderReader();
+        renderDrawerTOC();
         showToast('Все предложения успешно переведены!');
       } catch (err) {
         showToast('Ошибка перевода — проверьте подключение к сети');
-      } finally {
-        btn.disabled = false;
-        btn.innerHTML = origHtml;
       }
     }
 
@@ -2928,6 +3239,8 @@
       document.querySelectorAll('.speed-badge').forEach(el => {
         el.textContent = label;
       });
+      const hdrPill = document.getElementById('header-rate-pill');
+      if (hdrPill) hdrPill.textContent = label;
     }
 
     function setSpeechRate(rate, replaySid = null) {
@@ -2972,7 +3285,6 @@
       clearTimeout(window._speakTimer);
       clearSpeakVisuals();
 
-      // Small delay ensures Chrome/Edge/Safari apply the new rate cleanly after cancel()
       window._speakTimer = setTimeout(() => {
         const utter = new SpeechSynthesisUtterance(cleanText);
         utter.rate = appliedRate;
@@ -3004,25 +3316,14 @@
     }
 
     // =========================================================================
-    // 9B. SETTINGS MODAL & JSON BACKUP (FOR RENDER DEPLOYMENT)
+    // 9B. SETTINGS INLINE SAVE & JSON BACKUP
     // =========================================================================
-    function openSettingsModal() {
-      document.getElementById('settings-accent').value = state.voiceAccent || 'auto';
-      document.getElementById('settings-api-key').value = state.geminiApiKey || '';
-      document.getElementById('settings-modal').classList.remove('hidden');
-    }
-
-    function closeSettingsModal() {
-      document.getElementById('settings-modal').classList.add('hidden');
-    }
-
-    function saveSettings() {
+    function saveSettingsInline(notify = false) {
       state.voiceAccent = document.getElementById('settings-accent').value || 'auto';
       state.geminiApiKey = document.getElementById('settings-api-key').value.trim();
       localStorage.setItem('ae_voiceAccent', state.voiceAccent);
       localStorage.setItem('ae_geminiApiKey', state.geminiApiKey);
-      closeSettingsModal();
-      showToast('Настройки сохранены');
+      if (notify) showToast('Настройки сохранены');
     }
 
     function exportBackupJSON() {
@@ -3066,8 +3367,9 @@
           renderDocSelector();
           renderSectionPills();
           renderReader();
+          renderDrawerTOC();
           updateSavedBadge();
-          closeSettingsModal();
+          closeAllFloatingMenus();
           showToast('Резервная копия успешно загружена!');
         } catch (err) {
           showToast('Ошибка: некорректный JSON-файл');
@@ -3078,7 +3380,7 @@
     }
 
     // =========================================================================
-    // 10. SAVED VOCABULARY, GRAMMAR TABLES, FLASHCARDS & QUIZ
+    // 10. SAVED VOCABULARY, GRAMMAR TABLES, FLASHCARDS & 10-QUESTION QUIZ
     // =========================================================================
     function updateSavedBadge() {
       document.getElementById('saved-count-badge').textContent = state.savedWords.length;
@@ -3129,6 +3431,9 @@
           <td class="p-3 font-mono font-semibold text-xs">${escapeHtml(v.forms)}</td>
           <td class="p-3">${escapeHtml(v.ru)}</td>
           <td class="p-3 text-xs" style="color: var(--text-secondary);">${escapeHtml(v.note)}</td>
+          <td class="p-3 text-right">
+            <button type="button" onclick="speakText('${escapeHtml(v.speak).replace(/'/g, "\\'")}', null, this)" class="px-2 py-1 rounded-lg border text-xs hover:opacity-80" style="border-color: var(--border-color);">🔊</button>
+          </td>
         </tr>`).join('');
 
       const excBody = document.getElementById('exceptions-table-body');
@@ -3138,6 +3443,15 @@
           <td class="p-3 text-xs"><span class="px-2 py-0.5 rounded-full" style="background-color: var(--accent-soft); color: var(--accent);">${escapeHtml(e.cat)}</span></td>
           <td class="p-3 text-xs" style="color: var(--text-secondary);">${escapeHtml(e.note)}</td>
         </tr>`).join('');
+
+      const bankEl = document.getElementById('cliches-bank-grid');
+      if (bankEl) {
+        bankEl.innerHTML = CLICHES.map(c => `
+          <div class="px-3 py-2 rounded-xl border flex items-center justify-between gap-2" style="background-color: var(--bg-subtle); border-color: var(--border-color);">
+            <span class="font-medium">${escapeHtml(c)}</span>
+            <button type="button" onclick="speakText('${escapeHtml(c).replace(/'/g, "\\'")}', null, this)" class="px-2 py-0.5 rounded border text-[11px] shrink-0" style="background-color: var(--bg-surface); border-color: var(--border-color);">🔊</button>
+          </div>`).join('');
+      }
     }
 
     function getActiveDeck() {
@@ -3169,7 +3483,7 @@
       });
 
       if (state.trainerMode === 'cards') renderFlashcard();
-      else if (state.trainerMode === 'quiz') nextQuizQuestion();
+      else if (state.trainerMode === 'quiz') resetQuiz();
       else renderVocabList();
     }
 
@@ -3201,7 +3515,21 @@
     function nextCard() { state.cardIdx++; renderFlashcard(); }
     function prevCard() { state.cardIdx--; renderFlashcard(); }
 
+    function resetQuiz() {
+      state.quizNum = 0;
+      state.quizScore = 0;
+      state.quizAnswered = false;
+      nextQuizQuestion();
+    }
+
     function nextQuizQuestion() {
+      if (state.quizNum >= state.quizTotal) {
+        resetQuiz();
+        return;
+      }
+      state.quizNum++;
+      state.quizAnswered = false;
+
       const deck = getActiveDeck();
       const pool = deck.length >= 4 ? deck : TOP25_TERMS;
       const q = pool[Math.floor(Math.random() * pool.length)];
@@ -3210,9 +3538,13 @@
       const distractors = TOP25_TERMS.filter(t => t.word !== q.word).sort(() => Math.random() - 0.5).slice(0, 3);
       const options = [q, ...distractors].sort(() => Math.random() - 0.5);
 
+      document.getElementById('quiz-progress').textContent = `Вопрос ${state.quizNum} из ${state.quizTotal}`;
       document.getElementById('quiz-word').textContent = q.word;
-      document.getElementById('quiz-score').textContent = `Счёт: ${state.quizScore}`;
+      document.getElementById('quiz-score').textContent = `Счёт: ${state.quizScore} / ${state.quizTotal}`;
       document.getElementById('quiz-feedback').textContent = '';
+
+      const nextBtn = document.getElementById('btn-quiz-next');
+      nextBtn.textContent = state.quizNum === state.quizTotal ? 'Пройти заново ↻' : 'Следующий вопрос →';
 
       const optsEl = document.getElementById('quiz-options');
       optsEl.innerHTML = options.map((opt, i) => `
@@ -3222,6 +3554,8 @@
     }
 
     function answerQuiz(idx, isCorrect) {
+      if (state.quizAnswered) return;
+      state.quizAnswered = true;
       const btns = document.querySelectorAll('.quiz-opt');
       btns.forEach(b => b.disabled = true);
       const fb = document.getElementById('quiz-feedback');
@@ -3235,7 +3569,10 @@
         btns[idx].style.backgroundColor = 'rgba(244, 63, 94, 0.12)';
         fb.innerHTML = `<span class="text-rose-600 dark:text-rose-400">❌ Правильный ответ: <strong>${escapeHtml(state.quizCurrent.ru)}</strong></span>`;
       }
-      document.getElementById('quiz-score').textContent = `Счёт: ${state.quizScore}`;
+      document.getElementById('quiz-score').textContent = `Счёт: ${state.quizScore} / ${state.quizTotal}`;
+      if (state.quizNum === state.quizTotal) {
+        fb.innerHTML += ` <strong class="ml-1">(Итог теста: ${state.quizScore} из ${state.quizTotal})</strong>`;
+      }
     }
 
     function renderVocabList() {
@@ -3268,11 +3605,19 @@
       renderVocabList();
     }
 
-    // Close popover when clicking outside
+    // Close popovers when clicking outside
     document.addEventListener('click', (e) => {
       const pop = document.getElementById('word-popover');
       if (!pop.classList.contains('hidden') && !pop.contains(e.target) && !e.target.closest('.w-tok')) {
         closePopover();
+      }
+      const viewPop = document.getElementById('view-popover');
+      if (!viewPop.classList.contains('hidden') && !viewPop.contains(e.target) && !e.target.closest('#btn-view-popover')) {
+        viewPop.classList.add('hidden');
+      }
+      const legPop = document.getElementById('legend-popover');
+      if (!legPop.classList.contains('hidden') && !legPop.contains(e.target) && !e.target.closest('#btn-legend-popover')) {
+        legPop.classList.add('hidden');
       }
     });
 
@@ -3283,13 +3628,18 @@
       initDocs();
       initVoices();
       setTheme(state.theme);
+      if (state.hintDismissed) {
+        document.getElementById('hint-banner').classList.add('hidden');
+      }
       renderDocSelector();
       renderSectionPills();
+      renderDrawerTOC();
       renderGrammarTables();
       updateSavedBadge();
       switchMode('reader');
       renderReader();
       syncSpeedUI();
+      setupAutoHideSubbar();
     };
   </script>
 </body>
