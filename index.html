@@ -293,6 +293,22 @@
         </div>
       </div>
 
+      <!-- Document Library Bar (only visible in reader mode) -->
+      <div id="doc-library-bar" class="mt-2 pt-2 border-t flex flex-wrap items-center justify-between gap-2" style="border-color: var(--border-color);">
+        <div class="flex items-center gap-2 flex-1 min-w-[200px]">
+          <span class="text-xs font-semibold whitespace-nowrap" style="color: var(--text-muted);">📚 Документ:</span>
+          <select id="doc-selector" onchange="selectDoc(this.value)" class="flex-1 max-w-md px-2.5 py-1.5 rounded-lg border text-xs sm:text-sm font-medium outline-none" style="background-color: var(--bg-subtle); border-color: var(--border-color); color: var(--text-main);"></select>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button onclick="openInsertModal()" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-white hover:opacity-90 transition-all flex items-center gap-1" style="background-color: var(--accent);">
+            <span>➕</span> Вставить текст
+          </button>
+          <button onclick="deleteOrResetDoc()" class="px-2.5 py-1.5 rounded-lg border text-xs font-medium hover:opacity-80 transition-all flex items-center gap-1" style="background-color: var(--bg-subtle); border-color: var(--border-color); color: var(--text-secondary);">
+            <span>🗑️</span> <span id="btn-doc-delete-label">Сбросить</span>
+          </button>
+        </div>
+      </div>
+
       <!-- Reader Sub-toolbar (only visible in reader mode) -->
       <div id="reader-toolbar" class="mt-2 pt-2 border-t flex flex-wrap items-center justify-between gap-2" style="border-color: var(--border-color);">
         <!-- Section Filter Pills -->
@@ -714,6 +730,11 @@
         <button onclick="saveSettings()" class="px-4 py-2 rounded-xl text-xs font-semibold text-white" style="background-color: var(--accent);">💾 Сохранить</button>
       </div>
     </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast-box" class="hidden fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-xl shadow-lg border text-xs sm:text-sm font-medium" style="background-color: var(--bg-surface); border-color: var(--accent); color: var(--text-main);">
+    <span id="toast-msg"></span>
   </div>
 
   <script>
@@ -1658,6 +1679,13 @@
       activePopWord: null
     };
     if (![0.5, 0.75, 1, 1.25].includes(state.speechRate)) state.speechRate = 1.0;
+
+    let sentenceStore = {};
+
+    function initDocs() {
+      try {
+        const stored = JSON.parse(localStorage.getItem('ae_docs_v2') || 'null');
+        if (Array.isArray(stored) && stored.length > 0) {
           state.docs = stored;
         } else {
           state.docs = [buildDefaultDoc()];
@@ -2606,6 +2634,15 @@
       const displayWord = tok.raw;
       const localInfo = lookupWordLocal(displayWord);
       const excInfo = getExceptionInfo(displayWord);
+
+      const pop = document.getElementById('word-popover');
+      const backdrop = document.getElementById('popover-backdrop');
+
+      document.getElementById('pop-word').textContent = displayWord;
+      document.getElementById('pop-ipa').textContent = localInfo?.ipa || '';
+      document.getElementById('pop-pos').textContent = localInfo?.pos || (vp ? 'Глагол' : 'Загрузка...');
+      document.getElementById('pop-ru').textContent = localInfo?.ru || '⏳ Загружаем контекстный перевод...';
+
       // Speak buttons & interactive speed pills inside popover
       const speakTarget = vp ? vp.phrase : displayWord;
       const popSpeakBtn = document.getElementById('pop-speak');
@@ -3038,20 +3075,6 @@
       };
       reader.readAsText(file);
       event.target.value = '';
-    }
-      window.speechSynthesis.cancel();
-      const utter = new SpeechSynthesisUtterance(text);
-      utter.lang = 'en-GB';
-      utter.rate = rate;
-      const voices = window.speechSynthesis.getVoices();
-      const enVoice = voices.find(v => /^en[-_](GB|US)/i.test(v.lang)) || voices.find(v => /^en/i.test(v.lang));
-      if (enVoice) utter.voice = enVoice;
-      window.speechSynthesis.speak(utter);
-    }
-
-    function speakSentence(sid) {
-      const entry = sentenceStore[sid];
-      if (entry) speakText(entry.sentObj.en, 0.95);
     }
 
     // =========================================================================
