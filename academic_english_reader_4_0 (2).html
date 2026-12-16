@@ -1,0 +1,3273 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Academic English Studio — Диссертация (Индустрия 4.0)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-page: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --bg-translation: #f8fafc;
+      --border-color: #e2e8f0;
+      --text-main: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --accent: #4f46e5;
+      --accent-soft: #eef2ff;
+      --word-hover: rgba(79, 70, 229, 0.10);
+      --word-active: rgba(79, 70, 229, 0.22);
+      --shadow-popover: 0 20px 40px -12px rgba(15, 23, 42, 0.18), 0 4px 12px -2px rgba(15, 23, 42, 0.08);
+    }
+
+    [data-theme="sepia"] {
+      --bg-page: #f5efe6;
+      --bg-surface: #fbf8f1;
+      --bg-subtle: #efe6d5;
+      --bg-translation: #f4ece0;
+      --border-color: #e2d5c1;
+      --text-main: #2c241b;
+      --text-secondary: #5c4f40;
+      --text-muted: #7c6d5c;
+      --accent: #9a5b25;
+      --accent-soft: #f5e6d3;
+      --word-hover: rgba(154, 91, 37, 0.12);
+      --word-active: rgba(154, 91, 37, 0.24);
+      --shadow-popover: 0 20px 40px -12px rgba(44, 36, 27, 0.20);
+    }
+
+    [data-theme="dark"] {
+      --bg-page: #0f172a;
+      --bg-surface: #1e293b;
+      --bg-subtle: #334155;
+      --bg-translation: #162032;
+      --border-color: #334155;
+      --text-main: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --accent: #818cf8;
+      --accent-soft: rgba(129, 140, 248, 0.16);
+      --word-hover: rgba(129, 140, 248, 0.18);
+      --word-active: rgba(129, 140, 248, 0.34);
+      --shadow-popover: 0 20px 40px -12px rgba(0, 0, 0, 0.55);
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .reader-paper {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .font-serif-reader {
+      font-family: 'Lora', Georgia, 'Times New Roman', serif;
+    }
+
+    .font-sans-reader {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    /* Interactive word styling - zero clutter by default */
+    .w-tok {
+      cursor: pointer;
+      border-radius: 4px;
+      padding: 1px 1.5px;
+      margin: 0 -1.5px;
+      transition: background-color 0.12s ease, color 0.12s ease;
+    }
+
+    .w-tok:hover {
+      background-color: var(--word-hover);
+    }
+
+    .w-tok.w-active {
+      background-color: var(--word-active);
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+
+    /* Optional Grammar Highlight Mode */
+    .grammar-on .vp-pres-act {
+      background-color: rgba(59, 130, 246, 0.15);
+      border-bottom: 1.5px solid rgba(59, 130, 246, 0.55);
+    }
+    .grammar-on .vp-pres-pas {
+      background-color: rgba(20, 184, 166, 0.15);
+      border-bottom: 1.5px solid rgba(20, 184, 166, 0.6);
+    }
+    .grammar-on .vp-fut-act {
+      background-color: rgba(245, 158, 11, 0.16);
+      border-bottom: 1.5px solid rgba(245, 158, 11, 0.65);
+    }
+    .grammar-on .vp-fut-pas {
+      background-color: rgba(139, 92, 246, 0.16);
+      border-bottom: 1.5px solid rgba(139, 92, 246, 0.65);
+    }
+    .grammar-on .w-exc {
+      text-decoration: underline dotted #f43f5e 2px;
+      text-underline-offset: 3px;
+    }
+
+    /* Optional Academic Cliché Highlight Mode */
+    .cliche-on .w-cliche {
+      background-color: rgba(16, 185, 129, 0.16);
+      border-radius: 3px;
+    }
+
+    /* Subtle Sentence RU Trigger Pill */
+    .ru-trigger {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Inter', sans-serif;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      padding: 1px 6px;
+      margin-left: 5px;
+      margin-right: 4px;
+      vertical-align: 1px;
+      border-radius: 9999px;
+      border: 1px solid var(--border-color);
+      color: var(--text-muted);
+      background-color: transparent;
+      opacity: 0.55;
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.15s ease;
+    }
+
+    .ru-trigger:hover,
+    .ru-trigger.open {
+      opacity: 1;
+      color: var(--accent);
+      border-color: var(--accent);
+      background-color: var(--accent-soft);
+    }
+
+    /* Collapsible Sentence Translation Box */
+    .sent-trans-box {
+      display: none;
+      margin: 10px 0 14px 0;
+      padding: 12px 16px;
+      border-radius: 10px;
+      background-color: var(--bg-translation);
+      border-left: 3px solid var(--accent);
+      border-top: 1px solid var(--border-color);
+      border-right: 1px solid var(--border-color);
+      border-bottom: 1px solid var(--border-color);
+      font-family: 'Inter', sans-serif;
+      animation: fadeSlide 0.18s ease-out;
+    }
+
+    .sent-trans-box.open {
+      display: block;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Popover / Bottom Drawer */
+    #word-popover {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-popover);
+      color: var(--text-main);
+    }
+
+    /* Flashcard 3D Flip */
+    .perspective { perspective: 1000px; }
+    .flip-inner {
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+    .flip-inner.flipped { transform: rotateY(180deg); }
+    .flip-face { backface-visibility: hidden; }
+    .flip-back { transform: rotateY(180deg); }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.4); border-radius: 999px; }
+
+    /* Edit Mode Controls (Hidden in clean reading mode) */
+    .edit-controls { display: none; }
+    .edit-mode-active .edit-controls { display: inline-flex; }
+    .edit-mode-active .para-edit-bar { display: flex; }
+    .para-edit-bar { display: none; }
+    .edit-mode-active .para-block {
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px dashed var(--border-color);
+      margin-bottom: 14px;
+    }
+
+    /* Active Speech Playback Pulse & Speed Pills */
+    @keyframes speakPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(79, 70, 229, 0.45); }
+      50% { box-shadow: 0 0 0 6px rgba(79, 70, 229, 0); }
+    }
+    .speaking-pulse {
+      animation: speakPulse 1.1s infinite;
+      border-color: var(--accent) !important;
+      color: var(--accent) !important;
+      background-color: var(--accent-soft) !important;
+    }
+    .speed-pill {
+      transition: all 0.14s ease;
+    }
+    .speed-pill.active-speed {
+      background-color: var(--accent) !important;
+      color: #ffffff !important;
+      border-color: var(--accent) !important;
+    }
+  </style>
+</head>
+<body data-theme="light" class="min-h-screen antialiased selection:bg-indigo-200 selection:text-indigo-900">
+
+  <!-- Sticky Top Header -->
+  <header class="sticky top-0 z-40 border-b backdrop-blur-md" style="background-color: color-mix(in srgb, var(--bg-surface) 90%, transparent); border-color: var(--border-color);">
+    <div class="max-w-5xl mx-auto px-3 sm:px-5 py-2.5">
+      <!-- Top Row: Brand + Mode Tabs + Theme/Font -->
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-lg flex items-center justify-center font-bold text-white text-sm shadow-sm" style="background-color: var(--accent);">
+            EN
+          </div>
+          <div>
+            <h1 class="text-sm sm:text-base font-bold leading-tight">Academic English Studio</h1>
+            <p class="text-[11px] leading-tight" style="color: var(--text-muted);">Диссертация • Индустрия 4.0 • Подготовка к экзамену</p>
+          </div>
+        </div>
+
+        <!-- Mode Switcher -->
+        <nav class="flex items-center gap-1 p-1 rounded-xl" style="background-color: var(--bg-subtle);">
+          <button onclick="switchMode('reader')" id="tab-reader" class="mode-tab px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all">
+            📖 Текст и разбор
+          </button>
+          <button onclick="switchMode('grammar')" id="tab-grammar" class="mode-tab px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all">
+            🧠 Справочник
+          </button>
+          <button onclick="switchMode('vocab')" id="tab-vocab" class="mode-tab px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all flex items-center gap-1.5">
+            🃏 Словарь <span id="saved-count-badge" class="px-1.5 py-0.5 text-[10px] rounded-full bg-indigo-500/15 text-indigo-600 dark:text-indigo-300 font-semibold">0</span>
+          </button>
+        </nav>
+
+        <!-- Appearance Controls -->
+        <div class="flex flex-wrap items-center gap-1.5">
+          <!-- Global Speech Speed Control -->
+          <div class="flex items-center rounded-lg border p-0.5 gap-0.5" title="Скорость озвучки" style="border-color: var(--border-color); background-color: var(--bg-subtle);">
+            <span class="text-[11px] pl-1 pr-0.5 select-none" style="color: var(--text-muted);">🔊</span>
+            <button type="button" onclick="setSpeechRate(0.5)" data-rate="0.5" class="speed-pill px-1.5 py-0.5 rounded-md text-[11px] font-semibold">0.5x</button>
+            <button type="button" onclick="setSpeechRate(0.75)" data-rate="0.75" class="speed-pill px-1.5 py-0.5 rounded-md text-[11px] font-semibold">0.75x</button>
+            <button type="button" onclick="setSpeechRate(1)" data-rate="1" class="speed-pill px-1.5 py-0.5 rounded-md text-[11px] font-semibold">1.0x</button>
+            <button type="button" onclick="setSpeechRate(1.25)" data-rate="1.25" class="speed-pill px-1.5 py-0.5 rounded-md text-[11px] font-semibold">1.25x</button>
+          </div>
+          <div class="flex items-center rounded-lg border overflow-hidden" style="border-color: var(--border-color);">
+            <button onclick="changeFontSize(-1)" title="Уменьшить шрифт" class="px-2 py-1 text-xs font-medium hover:opacity-80" style="background-color: var(--bg-subtle);">A-</button>
+            <button onclick="changeFontSize(1)" title="Увеличить шрифт" class="px-2 py-1 text-xs font-medium border-l hover:opacity-80" style="background-color: var(--bg-subtle); border-color: var(--border-color);">A+</button>
+          </div>
+          <button onclick="toggleFontFamily()" id="btn-font-family" title="Переключить шрифт (Serif / Sans)" class="px-2 py-1 rounded-lg border text-xs font-medium" style="border-color: var(--border-color); background-color: var(--bg-subtle);">
+            Serif
+          </button>
+          <div class="flex items-center rounded-lg border p-0.5 gap-0.5" style="border-color: var(--border-color); background-color: var(--bg-subtle);">
+            <button onclick="setTheme('light')" id="th-light" title="Светлая тема" class="w-6 h-6 rounded-md text-xs flex items-center justify-center">☀️</button>
+            <button onclick="setTheme('sepia')" id="th-sepia" title="Бумага (Сепия)" class="w-6 h-6 rounded-md text-xs flex items-center justify-center">📜</button>
+            <button onclick="setTheme('dark')" id="th-dark" title="Тёмная тема" class="w-6 h-6 rounded-md text-xs flex items-center justify-center">🌙</button>
+          </div>
+          <button onclick="openSettingsModal()" title="Настройки (акцент, API-ключ, резервная копия)" class="w-7 h-7 rounded-lg border text-xs flex items-center justify-center hover:opacity-80" style="border-color: var(--border-color); background-color: var(--bg-subtle);">
+            ⚙️
+          </button>
+        </div>
+      </div>
+
+      <!-- Reader Sub-toolbar (only visible in reader mode) -->
+      <div id="reader-toolbar" class="mt-2 pt-2 border-t flex flex-wrap items-center justify-between gap-2" style="border-color: var(--border-color);">
+        <!-- Section Filter Pills -->
+        <div id="section-pills-container" class="flex items-center gap-1 overflow-x-auto pb-0.5 max-w-full">
+          <!-- Rendered dynamically per document -->
+        </div>
+
+        <!-- Study & Edit Toggles -->
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button onclick="toggleEditMode()" id="btn-edit-mode" class="px-2.5 py-1 rounded-lg border text-xs font-medium transition-all flex items-center gap-1" style="border-color: var(--border-color);">
+            <span>✏️</span> Режим правки
+          </button>
+          <button onclick="toggleGrammarHighlight()" id="btn-grammar-hl" class="px-2.5 py-1 rounded-lg border text-xs font-medium transition-all flex items-center gap-1" style="border-color: var(--border-color);">
+            <span>🎨</span> Грамматика
+          </button>
+          <button onclick="toggleClicheHighlight()" id="btn-cliche-hl" class="px-2.5 py-1 rounded-lg border text-xs font-medium transition-all flex items-center gap-1" style="border-color: var(--border-color);">
+            <span>✨</span> Клише
+          </button>
+          <button onclick="toggleAllTranslations()" id="btn-all-trans" class="px-2.5 py-1 rounded-lg border text-xs font-medium transition-all flex items-center gap-1" style="border-color: var(--border-color);">
+            <span>🌐</span> Все переводы
+          </button>
+          <button onclick="translateUntranslatedBatch()" id="btn-ai-batch" class="hidden px-2.5 py-1 rounded-lg border text-xs font-medium transition-all flex items-center gap-1 text-indigo-600 dark:text-indigo-300" style="border-color: var(--accent); background-color: var(--accent-soft);">
+            <span>✨</span> Перевести (ИИ)
+          </button>
+        </div>
+      </div>
+
+      <!-- Optional Grammar Legend (shown only when Grammar Highlight is ON) -->
+      <div id="grammar-legend" class="hidden mt-2 pt-2 border-t flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px]" style="border-color: var(--border-color); color: var(--text-secondary);">
+        <span class="flex items-center gap-1.5"><span class="w-3 h-2.5 rounded-sm bg-blue-500/25 border-b-2 border-blue-500"></span> Present Simple Active</span>
+        <span class="flex items-center gap-1.5"><span class="w-3 h-2.5 rounded-sm bg-teal-500/25 border-b-2 border-teal-500"></span> Present Simple Passive</span>
+        <span class="flex items-center gap-1.5"><span class="w-3 h-2.5 rounded-sm bg-amber-500/25 border-b-2 border-amber-500"></span> Future Simple Active</span>
+        <span class="flex items-center gap-1.5"><span class="w-3 h-2.5 rounded-sm bg-purple-500/25 border-b-2 border-purple-500"></span> Future Simple Passive</span>
+        <span class="flex items-center gap-1.5"><span class="underline decoration-dotted decoration-rose-500 decoration-2 font-medium">word</span> Исключение / Неправ. глагол</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="max-w-5xl mx-auto px-3 sm:px-5 py-6 sm:py-8">
+
+    <!-- ==================== VIEW 1: READER ==================== -->
+    <section id="view-reader">
+      <!-- Edit Mode Action Bar (visible only in Edit Mode) -->
+      <div id="edit-mode-bar" class="hidden max-w-[820px] mx-auto mb-4 px-4 py-2.5 rounded-xl border flex flex-wrap items-center justify-between gap-2 text-xs" style="background-color: var(--bg-subtle); border-color: var(--accent);">
+        <div class="flex items-center gap-2 font-semibold" style="color: var(--accent);">
+          <span>✏️ Режим правки активен</span>
+          <span class="font-normal hidden sm:inline" style="color: var(--text-muted);">— изменяйте, добавляйте или удаляйте предложения и абзацы</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button onclick="undoLastAction()" id="btn-undo" disabled class="px-2.5 py-1.5 rounded-lg border font-medium disabled:opacity-40" style="background-color: var(--bg-surface); border-color: var(--border-color);">
+            ↩️ Отменить
+          </button>
+          <button onclick="openBulkEditModal()" class="px-2.5 py-1.5 rounded-lg border font-medium" style="background-color: var(--bg-surface); border-color: var(--border-color);">
+            📝 Сплошной текст
+          </button>
+          <button onclick="confirmClearDoc()" class="px-2.5 py-1.5 rounded-lg border font-medium text-rose-600 dark:text-rose-400" style="background-color: var(--bg-surface); border-color: var(--border-color);">
+            🧹 Очистить всё
+          </button>
+        </div>
+      </div>
+
+      <!-- Quick Hint Banner -->
+      <div id="hint-banner" class="max-w-[820px] mx-auto mb-5 px-4 py-2.5 rounded-xl border flex items-center justify-between gap-3 text-xs sm:text-sm" style="background-color: var(--accent-soft); border-color: color-mix(in srgb, var(--accent) 25%, transparent); color: var(--text-main);">
+        <div class="flex items-center gap-2">
+          <span>💡</span>
+          <span>Нажмите на <strong>любое английское слово</strong> для перевода, озвучки и разбора времени глагола. Нажмите на значок <span class="px-1.5 py-0.5 rounded-full border text-[10px] font-semibold" style="border-color: var(--accent); color: var(--accent);">RU</span> после предложения для полного перевода.</span>
+        </div>
+        <button onclick="document.getElementById('hint-banner').classList.add('hidden')" class="opacity-60 hover:opacity-100 text-base leading-none px-1">&times;</button>
+      </div>
+
+      <!-- Academic Paper Container -->
+      <article id="paper-container" class="reader-paper max-w-[820px] mx-auto rounded-2xl shadow-sm px-5 sm:px-10 md:px-12 py-7 sm:py-10 font-serif-reader" style="font-size: 18px; line-height: 1.85;">
+        <!-- Rendered dynamically by JS -->
+      </article>
+    </section>
+
+    <!-- ==================== VIEW 2: GRAMMAR CHEAT SHEET ==================== -->
+    <section id="view-grammar" class="hidden max-w-4xl mx-auto space-y-6">
+      <div class="reader-paper rounded-2xl p-6 sm:p-8 shadow-sm">
+        <h2 class="text-xl sm:text-2xl font-bold mb-2">🧠 Грамматический справочник по вашей диссертации</h2>
+        <p class="text-sm mb-6" style="color: var(--text-secondary);">Шпаргалка к экзамену по академическому английскому, составленная строго на материале вашего реферирования и аннотации.</p>
+
+        <!-- Rule 1: Present vs Future Transition -->
+        <div class="mb-6 p-4 rounded-xl border" style="background-color: var(--bg-subtle); border-color: var(--border-color);">
+          <h3 class="font-bold text-base mb-2 flex items-center gap-2">⏱️ Правило перехода времён в реферировании</h3>
+          <ul class="text-sm space-y-2 list-disc pl-5" style="color: var(--text-secondary);">
+            <li><strong>Annotation (Аннотация):</strong> целиком в <strong>Present Simple Passive</strong> (<em>are investigated by us, is conducted, is developed, is introduced by us</em>) — описывает работу как готовый факт в академическом стиле.</li>
+            <li><strong>1. Introduction (Введение):</strong> начинается в <strong>Present Simple</strong> для цели, предмета, актуальности и формулировки гипотезы (<em>The main purpose is..., The subject focuses on..., The relevance lies in...</em>), затем переходит в <strong>Future Simple</strong> для методов, новизны, задач и проверки гипотезы (<em>Research methods will include..., The novelty will lie in..., This hypothesis will be evaluated...</em>).</li>
+            <li><strong>2. First Part, 3. Second Part & Conclusion:</strong> полностью выдержаны в <strong>Future Simple Active & Passive</strong> (<em>will be examined by us, will be developed, will be obtained</em>), так как реферирование описывает планируемое исследование диссертации.</li>
+          </ul>
+        </div>
+
+        <!-- Rule 2: Formulas Grid -->
+        <h3 class="font-bold text-base mb-3">📐 Ключевые формулы глаголов в тексте</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-7 text-sm">
+          <div class="p-4 rounded-xl border" style="border-color: var(--border-color);">
+            <div class="font-semibold text-teal-600 dark:text-teal-400 mb-1">Present Simple Passive</div>
+            <div class="font-mono text-xs px-2 py-1 rounded mb-2 inline-block" style="background-color: var(--bg-subtle);">am / is / are + V3 (-ed)</div>
+            <p class="text-xs" style="color: var(--text-secondary);">Примеры: <em>is conducted, are integrated, is introduced by us, is intended</em>.</p>
+          </div>
+          <div class="p-4 rounded-xl border" style="border-color: var(--border-color);">
+            <div class="font-semibold text-purple-600 dark:text-purple-400 mb-1">Future Simple Passive</div>
+            <div class="font-mono text-xs px-2 py-1 rounded mb-2 inline-block" style="background-color: var(--bg-subtle);">will + [not] + be + V3 (-ed)</div>
+            <p class="text-xs" style="color: var(--text-secondary);">Примеры: <em>will be examined by us, will be developed, will be obtained, will not be presented</em>.</p>
+          </div>
+          <div class="p-4 rounded-xl border" style="border-color: var(--border-color);">
+            <div class="font-semibold text-blue-600 dark:text-blue-400 mb-1">Present Simple Active</div>
+            <div class="font-mono text-xs px-2 py-1 rounded mb-2 inline-block" style="background-color: var(--bg-subtle);">V1 / V-s (he/she/it)</div>
+            <p class="text-xs" style="color: var(--text-secondary);">Примеры: <em>focuses on, lies in, guarantees, fail</em>.</p>
+          </div>
+          <div class="p-4 rounded-xl border" style="border-color: var(--border-color);">
+            <div class="font-semibold text-amber-600 dark:text-amber-400 mb-1">Future Simple Active</div>
+            <div class="font-mono text-xs px-2 py-1 rounded mb-2 inline-block" style="background-color: var(--bg-subtle);">will + [not] + V1</div>
+            <p class="text-xs" style="color: var(--text-secondary);">Примеры: <em>will include, will lie, will establish, will retrofit, will not suit</em>.</p>
+          </div>
+        </div>
+
+        <!-- Irregular Verbs Table -->
+        <h3 class="font-bold text-base mb-3">⚡ Неправильные глаголы (Irregular Verbs) из текста</h3>
+        <div class="overflow-x-auto mb-7 rounded-xl border" style="border-color: var(--border-color);">
+          <table class="w-full text-left text-xs sm:text-sm">
+            <thead style="background-color: var(--bg-subtle);">
+              <tr>
+                <th class="p-3 font-semibold">V1 – V2 – V3</th>
+                <th class="p-3 font-semibold">Перевод в контексте</th>
+                <th class="p-3 font-semibold">Экзаменационная заметка</th>
+              </tr>
+            </thead>
+            <tbody id="irregular-table-body" class="divide-y" style="border-color: var(--border-color);"></tbody>
+          </table>
+        </div>
+
+        <!-- Academic Exceptions Table -->
+        <h3 class="font-bold text-base mb-3">🎓 Академические исключения и особые правила</h3>
+        <div class="overflow-x-auto rounded-xl border" style="border-color: var(--border-color);">
+          <table class="w-full text-left text-xs sm:text-sm">
+            <thead style="background-color: var(--bg-subtle);">
+              <tr>
+                <th class="p-3 font-semibold">Слово / Форма</th>
+                <th class="p-3 font-semibold">Категория</th>
+                <th class="p-3 font-semibold">Объяснение</th>
+              </tr>
+            </thead>
+            <tbody id="exceptions-table-body" class="divide-y" style="border-color: var(--border-color);"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: VOCABULARY & TRAINER ==================== -->
+    <section id="view-vocab" class="hidden max-w-4xl mx-auto space-y-6">
+      <div class="reader-paper rounded-2xl p-6 sm:p-8 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-bold">🃏 Мой словарь и экзаменационный тренажёр</h2>
+            <p class="text-sm" style="color: var(--text-secondary);">Учите сохранённые слова или тренируйте «Топ-25 экзаменационных терминов» вашей диссертации.</p>
+          </div>
+          <div class="flex items-center gap-1 p-1 rounded-xl" style="background-color: var(--bg-subtle);">
+            <button onclick="setVocabDeck('top25')" id="deck-top25" class="px-3 py-1.5 rounded-lg text-xs font-medium">Топ-25 терминов</button>
+            <button onclick="setVocabDeck('saved')" id="deck-saved" class="px-3 py-1.5 rounded-lg text-xs font-medium">Мои сохранённые</button>
+          </div>
+        </div>
+
+        <!-- Sub-mode: Flashcards / Quiz / List -->
+        <div class="flex items-center gap-2 mb-6 border-b pb-3" style="border-color: var(--border-color);">
+          <button onclick="setTrainerMode('cards')" id="tr-cards" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium">📇 Карточки</button>
+          <button onclick="setTrainerMode('quiz')" id="tr-quiz" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium">✅ Мини-тест</button>
+          <button onclick="setTrainerMode('list')" id="tr-list" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium">📋 Список слов</button>
+        </div>
+
+        <!-- Flashcard Area -->
+        <div id="trainer-cards" class="space-y-4">
+          <div id="flashcard-empty" class="hidden text-center py-10 text-sm" style="color: var(--text-muted);">
+            В вашем личном словаре пока нет слов. Нажмите на любое слово в тексте и выберите «⭐ Сохранить в словарь».
+          </div>
+          <div id="flashcard-stage">
+            <div class="perspective max-w-md mx-auto h-56 cursor-pointer" onclick="flipCard()">
+              <div id="flip-inner" class="flip-inner relative w-full h-full">
+                <!-- Front -->
+                <div class="flip-face absolute inset-0 rounded-2xl border p-6 flex flex-col items-center justify-center text-center shadow-sm" style="background-color: var(--bg-subtle); border-color: var(--border-color);">
+                  <span id="fc-pos" class="text-[11px] uppercase tracking-wider font-semibold mb-2" style="color: var(--accent);"></span>
+                  <div id="fc-word" class="text-2xl sm:text-3xl font-bold mb-1"></div>
+                  <div id="fc-ipa" class="text-sm mb-4" style="color: var(--text-muted);"></div>
+                  <button onclick="event.stopPropagation(); speakText(document.getElementById('fc-word').textContent, null, this)" class="px-3 py-1.5 rounded-full text-xs font-medium border hover:opacity-80 flex items-center gap-1.5" style="background-color: var(--bg-surface); border-color: var(--border-color);">
+                    <span>🔊 Произнести</span>
+                    <span class="speed-badge text-[10px] font-semibold px-1.5 py-0.5 rounded-full" style="background-color: var(--accent-soft); color: var(--accent);">1.0x</span>
+                  </button>
+                  <span class="mt-4 text-[11px]" style="color: var(--text-muted);">Нажмите на карточку, чтобы перевернуть</span>
+                </div>
+                <!-- Back -->
+                <div class="flip-face flip-back absolute inset-0 rounded-2xl border p-6 flex flex-col items-center justify-center text-center shadow-sm" style="background-color: var(--accent-soft); border-color: var(--accent);">
+                  <div id="fc-ru" class="text-xl sm:text-2xl font-bold mb-2"></div>
+                  <div id="fc-note" class="text-xs sm:text-sm max-w-xs" style="color: var(--text-secondary);"></div>
+                </div>
+              </div>
+            </div>
+            <div class="flex items-center justify-center gap-4 mt-5">
+              <button onclick="prevCard()" class="px-4 py-2 rounded-xl border text-sm font-medium hover:opacity-80" style="border-color: var(--border-color);">← Назад</button>
+              <span id="fc-counter" class="text-xs font-medium" style="color: var(--text-muted);">1 / 25</span>
+              <button onclick="nextCard()" class="px-4 py-2 rounded-xl text-sm font-medium text-white hover:opacity-90" style="background-color: var(--accent);">Далее →</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quiz Area -->
+        <div id="trainer-quiz" class="hidden max-w-lg mx-auto space-y-4">
+          <div id="quiz-box" class="p-6 rounded-2xl border" style="background-color: var(--bg-subtle); border-color: var(--border-color);">
+            <div class="flex items-center justify-between text-xs mb-3" style="color: var(--text-muted);">
+              <span>Выберите точный академический перевод</span>
+              <span id="quiz-score">Счёт: 0</span>
+            </div>
+            <div class="flex items-center justify-between mb-4">
+              <div id="quiz-word" class="text-2xl font-bold"></div>
+              <button onclick="speakText(document.getElementById('quiz-word').textContent, null, this)" class="px-2.5 py-1 rounded-lg border text-xs flex items-center gap-1" style="background-color: var(--bg-surface); border-color: var(--border-color);">
+                <span>🔊</span>
+                <span class="speed-badge text-[10px] font-semibold" style="color: var(--accent);">1.0x</span>
+              </button>
+            </div>
+            <div id="quiz-options" class="grid grid-cols-1 gap-2.5"></div>
+            <div id="quiz-feedback" class="mt-3 text-xs font-medium min-h-[18px]"></div>
+          </div>
+          <div class="text-center">
+            <button onclick="nextQuizQuestion()" class="px-5 py-2 rounded-xl text-sm font-medium text-white" style="background-color: var(--accent);">Следующий вопрос →</button>
+          </div>
+        </div>
+
+        <!-- List Area -->
+        <div id="trainer-list" class="hidden">
+          <div id="vocab-list-container" class="divide-y rounded-xl border overflow-hidden" style="border-color: var(--border-color);"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Floating Word Popover (Desktop) / Bottom Drawer (Mobile) -->
+  <div id="popover-backdrop" onclick="closePopover()" class="fixed inset-0 z-40 hidden sm:hidden bg-black/30 backdrop-blur-[1px]"></div>
+  <div id="word-popover" class="hidden fixed z-50 w-full sm:w-[370px] bottom-0 left-0 sm:bottom-auto sm:left-auto rounded-t-2xl sm:rounded-2xl p-4 sm:p-5 max-h-[82vh] overflow-y-auto">
+    <div class="flex items-start justify-between gap-2 mb-2.5">
+      <div>
+        <div class="flex items-center gap-2 flex-wrap">
+          <h3 id="pop-word" class="text-lg font-bold leading-tight"></h3>
+          <span id="pop-ipa" class="text-xs font-mono" style="color: var(--text-muted);"></span>
+        </div>
+        <span id="pop-pos" class="inline-block mt-1 text-[11px] font-semibold px-2 py-0.5 rounded-full" style="background-color: var(--accent-soft); color: var(--accent);"></span>
+      </div>
+      <button onclick="closePopover()" class="p-1.5 rounded-lg text-base leading-none opacity-60 hover:opacity-100">&times;</button>
+    </div>
+
+    <!-- Interactive Audio & Speed Bar inside Word Popover -->
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-3 p-2 rounded-xl border" style="background-color: var(--bg-subtle); border-color: var(--border-color);">
+      <button type="button" id="pop-speak" class="px-2.5 py-1.5 rounded-lg border text-xs font-semibold hover:opacity-85 flex items-center gap-1.5" style="background-color: var(--bg-surface); border-color: var(--border-color); color: var(--text-main);">
+        <span>🔊</span> <span>Произнести</span>
+      </button>
+      <div id="pop-speed-bar" class="flex items-center gap-0.5 p-0.5 rounded-lg border" style="background-color: var(--bg-surface); border-color: var(--border-color);">
+        <button type="button" data-rate="0.5" class="speed-pill pop-speed-btn px-1.5 py-1 rounded-md text-[11px] font-semibold">0.5x</button>
+        <button type="button" data-rate="0.75" class="speed-pill pop-speed-btn px-1.5 py-1 rounded-md text-[11px] font-semibold">0.75x</button>
+        <button type="button" data-rate="1" class="speed-pill pop-speed-btn px-1.5 py-1 rounded-md text-[11px] font-semibold">1.0x</button>
+        <button type="button" data-rate="1.25" class="speed-pill pop-speed-btn px-1.5 py-1 rounded-md text-[11px] font-semibold">1.25x</button>
+      </div>
+    </div>
+
+    <!-- Russian Translation -->
+    <div id="pop-ru" class="text-base font-semibold mb-3 pb-2.5 border-b" style="border-color: var(--border-color);"></div>
+
+    <!-- Verb Phrase & Tense Block (Dynamic) -->
+    <div id="pop-verb-block" class="hidden mb-3 p-3 rounded-xl border text-xs space-y-1.5" style="background-color: var(--bg-subtle); border-color: var(--border-color);">
+      <div class="flex items-center justify-between gap-2">
+        <span class="font-bold uppercase tracking-wide text-[10px]" style="color: var(--accent);">Глагольная конструкция</span>
+        <span id="pop-vp-phrase" class="font-mono font-semibold px-1.5 py-0.5 rounded" style="background-color: var(--bg-surface);"></span>
+      </div>
+      <div id="pop-vp-tense" class="font-semibold"></div>
+      <div id="pop-vp-formula" class="font-mono text-[11px]" style="color: var(--text-secondary);"></div>
+      <div id="pop-vp-base" style="color: var(--text-secondary);"></div>
+      <div id="pop-vp-why" class="pt-1 border-t text-[11px] leading-relaxed" style="border-color: var(--border-color); color: var(--text-muted);"></div>
+    </div>
+
+    <!-- Grammar Exception / Irregular Verb Block (Dynamic) -->
+    <div id="pop-exc-block" class="hidden mb-3 p-3 rounded-xl border border-rose-300 dark:border-rose-800 bg-rose-50/70 dark:bg-rose-950/30 text-xs space-y-1">
+      <div class="font-bold text-rose-600 dark:text-rose-400 flex items-center gap-1">
+        <span>⚠️</span> <span id="pop-exc-title">Исключение / Особенность</span>
+      </div>
+      <div id="pop-exc-body" class="leading-relaxed" style="color: var(--text-main);"></div>
+    </div>
+
+    <!-- Save to Vocabulary Button -->
+    <div class="flex items-center justify-between gap-2 pt-1">
+      <button id="pop-save-btn" onclick="toggleSaveCurrentWord()" class="w-full py-2 px-3 rounded-xl text-xs font-semibold transition-all border flex items-center justify-center gap-1.5"></button>
+    </div>
+  </div>
+
+  <!-- Modal: Insert / Add Text -->
+  <div id="insert-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-black/50 backdrop-blur-xs">
+    <div class="reader-paper w-full max-w-2xl rounded-2xl shadow-2xl p-5 sm:p-6 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between pb-3 mb-4 border-b" style="border-color: var(--border-color);">
+        <h3 class="text-base sm:text-lg font-bold">➕ Вставить / Добавить английский текст</h3>
+        <button onclick="closeInsertModal()" class="text-xl leading-none opacity-60 hover:opacity-100 px-1">&times;</button>
+      </div>
+
+      <div class="space-y-4 text-sm">
+        <!-- Mode Toggle -->
+        <div class="flex flex-wrap gap-2">
+          <label class="flex items-center gap-2 px-3 py-2 rounded-xl border cursor-pointer flex-1 text-xs sm:text-sm font-medium" style="background-color: var(--bg-subtle); border-color: var(--border-color);">
+            <input type="radio" name="insert-mode" value="new" checked onchange="toggleInsertModeUI()" />
+            <span>📄 Создать новый документ</span>
+          </label>
+          <label class="flex items-center gap-2 px-3 py-2 rounded-xl border cursor-pointer flex-1 text-xs sm:text-sm font-medium" style="background-color: var(--bg-subtle); border-color: var(--border-color);">
+            <input type="radio" name="insert-mode" value="append" onchange="toggleInsertModeUI()" />
+            <span>📎 Добавить в конец текущего</span>
+          </label>
+        </div>
+
+        <!-- Title Input -->
+        <div>
+          <label id="insert-title-label" class="block text-xs font-semibold mb-1" style="color: var(--text-secondary);">Название нового документа</label>
+          <input id="insert-title" type="text" placeholder="Например: Статья Scopus — Industry 4.0 (2025)" class="w-full px-3 py-2 rounded-xl border text-sm outline-none" style="background-color: var(--bg-subtle); border-color: var(--border-color); color: var(--text-main);" />
+        </div>
+
+        <!-- English Text Input -->
+        <div>
+          <div class="flex items-center justify-between mb-1">
+            <label class="text-xs font-semibold" style="color: var(--text-secondary);">Английский текст (абзацы разделяйте пустой строкой)</label>
+            <button type="button" onclick="pasteFromClipboard()" class="px-2.5 py-1 rounded-lg border text-xs font-medium hover:opacity-80" style="background-color: var(--bg-subtle); border-color: var(--border-color);">
+              📋 Вставить из буфера
+            </button>
+          </div>
+          <textarea id="insert-en" rows="6" placeholder="Paste any academic English article, abstract, or paragraph here..." class="w-full px-3 py-2.5 rounded-xl border text-sm outline-none font-serif-reader" style="background-color: var(--bg-subtle); border-color: var(--border-color); color: var(--text-main);"></textarea>
+        </div>
+
+        <!-- Optional Russian Translation -->
+        <div>
+          <label class="block text-xs font-semibold mb-1" style="color: var(--text-secondary);">Параллельный перевод на русский (необязательно)</label>
+          <textarea id="insert-ru" rows="3" placeholder="Оставьте пустым — ИИ переведёт автоматически или по клику на RU..." class="w-full px-3 py-2 rounded-xl border text-sm outline-none" style="background-color: var(--bg-subtle); border-color: var(--border-color); color: var(--text-main);"></textarea>
+        </div>
+
+        <!-- Progress Bar -->
+        <div id="insert-progress" class="hidden p-3 rounded-xl border text-xs flex items-center gap-2" style="background-color: var(--accent-soft); border-color: var(--accent); color: var(--accent);">
+          <span class="animate-spin inline-block">⏳</span>
+          <span id="insert-progress-text">Переводим предложения и определяем времена глаголов с помощью ИИ...</span>
+        </div>
+
+        <!-- Actions -->
+        <div class="flex flex-wrap items-center justify-end gap-2 pt-2 border-t" style="border-color: var(--border-color);">
+          <button type="button" onclick="closeInsertModal()" class="px-4 py-2 rounded-xl border text-xs sm:text-sm font-medium" style="border-color: var(--border-color);">Отмена</button>
+          <button type="button" onclick="submitInsertModal(false)" id="btn-save-no-ai" class="px-4 py-2 rounded-xl border text-xs sm:text-sm font-medium hover:opacity-85" style="background-color: var(--bg-subtle); border-color: var(--border-color);">
+            💾 Сохранить без перевода
+          </button>
+          <button type="button" onclick="submitInsertModal(true)" id="btn-save-with-ai" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-white hover:opacity-90" style="background-color: var(--accent);">
+            ✨ Сохранить и перевести с ИИ
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Bulk Edit as Plain Text -->
+  <div id="bulk-edit-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-black/50 backdrop-blur-xs">
+    <div class="reader-paper w-full max-w-2xl rounded-2xl shadow-2xl p-5 sm:p-6 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between pb-3 mb-3 border-b" style="border-color: var(--border-color);">
+        <h3 class="text-base sm:text-lg font-bold">📝 Редактировать как сплошной текст</h3>
+        <button onclick="closeBulkEditModal()" class="text-xl leading-none opacity-60 hover:opacity-100 px-1">&times;</button>
+      </div>
+      <p class="text-xs mb-3" style="color: var(--text-muted);">Свободно вставляйте, правьте или удаляйте фрагменты. Пустая строка разделяет абзацы. Совпадающие предложения сохранят свои переводы.</p>
+      <textarea id="bulk-edit-textarea" rows="12" class="w-full px-3 py-2.5 rounded-xl border text-sm outline-none font-serif-reader mb-4" style="background-color: var(--bg-subtle); border-color: var(--border-color); color: var(--text-main);"></textarea>
+      <div class="flex justify-end gap-2">
+        <button onclick="closeBulkEditModal()" class="px-4 py-2 rounded-xl border text-xs sm:text-sm font-medium" style="border-color: var(--border-color);">Отмена</button>
+        <button onclick="saveBulkEdit()" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-white" style="background-color: var(--accent);">💾 Применить изменения</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Confirm Modal (No native confirm/alert) -->
+  <div id="confirm-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs">
+    <div class="reader-paper w-full max-w-sm rounded-2xl shadow-2xl p-5">
+      <h3 id="confirm-title" class="text-base font-bold mb-2">Подтверждение</h3>
+      <p id="confirm-msg" class="text-xs sm:text-sm mb-5" style="color: var(--text-secondary);"></p>
+      <div class="flex justify-end gap-2">
+        <button onclick="closeConfirmModal()" class="px-3.5 py-2 rounded-xl border text-xs font-medium" style="border-color: var(--border-color);">Отмена</button>
+        <button id="confirm-ok-btn" class="px-3.5 py-2 rounded-xl text-xs font-semibold text-white bg-rose-600 hover:bg-rose-700">Подтвердить</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings Modal (Voice Accent, Gemini API Key, Backup) -->
+  <div id="settings-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs">
+    <div class="reader-paper w-full max-w-md rounded-2xl shadow-2xl p-5 sm:p-6 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between pb-3 mb-4 border-b" style="border-color: var(--border-color);">
+        <h3 class="text-base sm:text-lg font-bold">⚙️ Настройки студии</h3>
+        <button onclick="closeSettingsModal()" class="text-xl leading-none opacity-60 hover:opacity-100 px-1">&times;</button>
+      </div>
+      <div class="space-y-4 text-xs sm:text-sm">
+        <div>
+          <label class="block text-xs font-semibold mb-1.5" style="color: var(--text-secondary);">Акцент озвучивания (Web Speech API)</label>
+          <select id="settings-accent" class="w-full px-3 py-2 rounded-xl border text-xs sm:text-sm outline-none" style="background-color: var(--bg-subtle); border-color: var(--border-color); color: var(--text-main);">
+            <option value="auto">Авто (лучший доступный английский голос)</option>
+            <option value="en-US">Американский (en-US)</option>
+            <option value="en-GB">Британский (en-GB)</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold mb-1" style="color: var(--text-secondary);">Gemini API Key (необязательно, для Render)</label>
+          <input id="settings-api-key" type="password" placeholder="AIzaSy... (хранится только в вашем браузере)" class="w-full px-3 py-2 rounded-xl border text-xs sm:text-sm outline-none" style="background-color: var(--bg-subtle); border-color: var(--border-color); color: var(--text-main);" />
+          <p class="mt-1 text-[11px]" style="color: var(--text-muted);">Если оставить пустым, для новых текстов на внешнем сайте автоматически используется бесплатный резервный переводчик.</p>
+        </div>
+        <div class="pt-2 border-t" style="border-color: var(--border-color);">
+          <div class="text-xs font-semibold mb-2" style="color: var(--text-secondary);">Резервная копия документов и словаря (JSON)</div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="exportBackupJSON()" class="flex-1 px-3 py-2 rounded-xl border text-xs font-medium hover:opacity-80" style="background-color: var(--bg-subtle); border-color: var(--border-color);">⬇️ Экспорт JSON</button>
+            <label class="flex-1 px-3 py-2 rounded-xl border text-xs font-medium hover:opacity-80 text-center cursor-pointer" style="background-color: var(--bg-subtle); border-color: var(--border-color);">
+              ⬆️ Импорт JSON
+              <input type="file" accept=".json" onchange="importBackupJSON(event)" class="hidden" />
+            </label>
+          </div>
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 mt-5 pt-3 border-t" style="border-color: var(--border-color);">
+        <button onclick="closeSettingsModal()" class="px-4 py-2 rounded-xl border text-xs font-medium" style="border-color: var(--border-color);">Закрыть</button>
+        <button onclick="saveSettings()" class="px-4 py-2 rounded-xl text-xs font-semibold text-white" style="background-color: var(--accent);">💾 Сохранить</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. DISSERTATION DATA (v4: Passive Voice Annotation + Present/Future Summary)
+    // =========================================================================
+    const SECTIONS = [
+      {
+        id: 'annotation',
+        title: 'ANNOTATION',
+        subtitle: 'Аннотация магистерской диссертации • Present Simple Passive (10 предложений)',
+        meta: 'Master\'s Candidate: Rymbek Zhakypbayev • Industrial Economics • Abylkas Saginov Karaganda Technical University, 2028',
+        keywordsEn: 'Industry 4.0, industrial modernization, Kazakhstan, Smart Bottleneck model, Theory of Constraints, value-chain strategy, Industrial IoT, CAPEX optimization, ESG metrics.',
+        keywordsRu: 'Индустрия 4.0, модернизация промышленности, Казахстан, модель «Умное ограничение» (Smart Bottleneck), теория ограничений, цепочка ценности, промышленный IoT, оптимизация CAPEX, ESG-метрики.',
+        paragraphs: [
+          [
+            {
+              en: 'In this dissertation, the economic, technological, and organizational barriers to Industry 4.0 modernization in Kazakhstan are investigated by us.',
+              ru: 'В данной диссертации нами исследуются экономические, технологические и организационные барьеры модернизации промышленности Казахстана в условиях Индустрии 4.0.',
+              tag: 'Present Simple Passive'
+            },
+            {
+              en: 'The research is conducted at Abylkas Saginov Karaganda Technical University within the Industrial Economics program.',
+              ru: 'Исследование выполняется в Карагандинском техническом университете имени Абылкаса Сагинова по программе «Экономика промышленности».',
+              tag: 'Present Simple Passive'
+            },
+            {
+              en: 'A capital-efficient modernization methodology is developed to increase plant throughput while minimizing capital expenditures (CAPEX).',
+              ru: 'Разрабатывается капиталоэффективная методология модернизации, направленная на рост пропускной способности заводов при минимизации капитальных затрат (CAPEX).',
+              tag: 'Present Simple Passive'
+            },
+            {
+              en: 'Eliyahu Goldratt’s Theory of Constraints, Michael Porter’s value-chain analysis, Lean Six Sigma, TRIZ, and Industrial IoT are integrated into a unified framework.',
+              ru: 'Теория ограничений Элияху Голдратта, анализ цепочки ценности Майкла Портера, Lean Six Sigma, ТРИЗ и промышленный IoT объединяются в единую систему.',
+              tag: 'Present Simple Passive'
+            },
+            {
+              en: 'Environmental, Social, and Governance (ESG) metrics are also embedded into modernization criteria to strengthen export competitiveness.',
+              ru: 'Показатели экологического, социального и корпоративного управления (ESG) также встраиваются в критерии модернизации для усиления экспортной конкурентоспособности.',
+              tag: 'Present Simple Passive'
+            },
+            {
+              en: 'The financial unviability of wholesale, plant-wide automation for most Kazakhstani enterprises operating legacy equipment is demonstrated.',
+              ru: 'Доказывается финансовая нерентабельность сплошной автоматизации всего предприятия для большинства казахстанских заводов с устаревшим оборудованием.',
+              tag: 'Present Simple Passive'
+            },
+            {
+              en: 'To resolve this paradox, the "Smart Bottleneck" model for selective digitalization of systemic production constraints is introduced by us.',
+              ru: 'Для решения данного парадокса нами предлагается модель «Умное ограничение» (Smart Bottleneck) для селективной цифровизации системных «узких мест».',
+              tag: 'Present Simple Passive'
+            },
+            {
+              en: 'Low-cost, non-invasive IoT telemetry and analytics are deployed strictly at bottleneck nodes rather than across entire factories.',
+              ru: 'Бюджетная неинвазивная IoT-телеметрия и аналитика внедряются строго в узлах ограничений, а не на всем производстве.',
+              tag: 'Present Simple Passive'
+            },
+            {
+              en: 'The proposed methodology is validated through comparative economic calculations and cross-disciplinary university student projects.',
+              ru: 'Предложенная методология проверяется посредством сравнительных экономических расчетов и кросс-дисциплинарных университетских студенческих проектов.',
+              tag: 'Present Simple Passive'
+            },
+            {
+              en: 'As a result, a practical transformation roadmap is provided for industrial executives, and a methodological foundation is established for future doctoral research.',
+              ru: 'В результате для руководителей предприятий формируется практическая дорожная карта трансформации и закладывается методологическая основа для будущей докторской диссертации.',
+              tag: 'Present Simple Passive'
+            }
+          ]
+        ]
+      },
+      {
+        id: 'intro',
+        title: '1. Introduction',
+        subtitle: 'Введение реферирования • Переход из Present Simple в Future Simple',
+        bibCard: 'Author: Rymbek Zhakypbayev • Title: A Study of the Challenges Facing the Modernization of Kazakhstan’s Industry in the Context of Industry 4.0 • Type of work: Master\'s Dissertation • Year: 2028',
+        paragraphs: [
+          [
+            {
+              en: 'The main purpose of this work is to investigate the systemic challenges hindering the modernization of Kazakhstan’s industry under Industry 4.0 and to develop a capital-efficient methodology for selective digital transformation.',
+              ru: 'Основная цель данной работы заключается в исследовании системных проблем модернизации промышленности Казахстана в условиях Индустрии 4.0 и разработке капиталоэффективной методологии селективной цифровизации.',
+              tag: 'Present Simple Active'
+            },
+            {
+              en: 'The proposed framework is intended to increase enterprise throughput and investment efficiency while minimizing capital expenditures (CAPEX).',
+              ru: 'Предлагаемый подход предназначен для роста пропускной способности и отдачи инвестиций при минимизации капитальных затрат (CAPEX).',
+              tag: 'Present Simple Passive'
+            }
+          ],
+          [
+            {
+              en: 'The subject of the study focuses on the economic mechanisms, management architectures, and constraint-oriented digitalization strategies governing the technological renewal of Kazakhstani industrial enterprises.',
+              ru: 'Предмет исследования сосредоточен на экономических механизмах, управленческих архитектурах и стратегиях цифровизации ограничений на промышленных предприятиях Казахстана.',
+              tag: 'Present Simple Active'
+            },
+            {
+              en: 'Particular attention is directed towards legacy asset depreciation, CAPEX efficiency, shop-floor IoT telemetry, corporate ERP integration, and ESG performance indicators.',
+              ru: 'Особое внимание уделяется износу основных фондов, эффективности CAPEX, цеховой IoT-телеметрии, интеграции с ERP и показателям ESG.',
+              tag: 'Present Simple Passive'
+            }
+          ],
+          [
+            {
+              en: 'Research methods will include theoretical methods—comparative economic analysis, first-principles systems synthesis, value-chain decomposition, and institutional barrier diagnostics—as well as applied methods: CAPEX and payback modeling, comparative scenario evaluation, and project-based empirical approbation.',
+              ru: 'Методы исследования будут включать теоретические методы — сравнительный экономический анализ, системный синтез из первых принципов, декомпозицию цепочки ценности и диагностику барьеров — а также прикладные методы: моделирование CAPEX и окупаемости, сценарный анализ и проектную апробацию.',
+              tag: 'Future Simple Active'
+            },
+            {
+              en: 'The modeling results will be compared with baseline enterprise metrics to assess consistency and identify limitations.',
+              ru: 'Результаты расчетов будут сопоставлены с базовыми показателями предприятий для проверки согласованности и выявления ограничений.',
+              tag: 'Future Simple Passive'
+            }
+          ],
+          [
+            {
+              en: 'The novelty of the work will lie in the development and assessment of the "Smart Bottleneck" modernization model, in which Goldratt’s Theory of Constraints (TOC), Porter’s value-chain strategy, Lean Six Sigma, TRIZ, Industrial IoT, and ESG metrics will be synthesized into a unified framework.',
+              ru: 'Научная новизна работы будет заключаться в разработке и оценке модели «Умное ограничение» (Smart Bottleneck), синтезирующей теорию ограничений (TOC) Э. Голдратта, цепочку ценности М. Портера, Lean Six Sigma, ТРИЗ, промышленный IoT и ESG-метрики.',
+              tag: 'Future Simple Active + Passive'
+            },
+            {
+              en: 'The investigation will establish how targeted digitalization of systemic constraints will affect throughput, capital efficiency, and transparency across capital-constrained plants.',
+              ru: 'В исследовании будет установлено, как точечная цифровизация системных ограничений повлияет на выпуск, эффективность капитала и прозрачность предприятий с ограниченным финансированием.',
+              tag: 'Future Simple Active'
+            }
+          ],
+          [
+            {
+              en: 'The relevance of the topic lies in the urgent need to close the widening productivity gap between domestic enterprises reliant on aging fixed assets and global leaders operating cyber-physical networks.',
+              ru: 'Актуальность темы обусловлена необходимостью сократить разрыв в производительности между отечественными предприятиями с изношенными фондами и мировыми лидерами киберфизического производства.',
+              tag: 'Present Simple Active'
+            },
+            {
+              en: 'The proposed research will address this problem by examining why costly Western full-automation templates fail locally and establishing a basis for selective, self-financing modernization.',
+              ru: 'Предлагаемое исследование решит эту проблему за счет анализа провалов дорогих западных шаблонов полной автоматизации и создания базы для самофинансируемой цифровизации.',
+              tag: 'Future Simple Active'
+            }
+          ],
+          [
+            {
+              en: 'Hypothesis: The hypothesis is that combining value-chain prioritization, Theory of Constraints diagnostics, and non-invasive Industrial IoT deployment strictly at bottleneck nodes will enable Kazakhstani enterprises to achieve measurable throughput and ESG gains while avoiding excessive CAPEX.',
+              ru: 'Гипотеза: Гипотеза заключается в том, что сочетание приоритизации по цепочке ценности, диагностики TOC и неинвазивного внедрения промышленного IoT строго в «узких местах» позволит предприятиям Казахстана достичь измеримого роста выпуска и показателей ESG без чрезмерного CAPEX.',
+              tag: 'Present Simple + Future Simple Active'
+            },
+            {
+              en: 'This hypothesis will be evaluated through comparative economic modeling and applied industrial approbation.',
+              ru: 'Гипотеза будет проверена сравнительным экономическим моделированием и прикладной апробацией.',
+              tag: 'Future Simple Passive'
+            }
+          ],
+          [
+            {
+              en: 'Tasks: The study will analyse global and national prerequisites of Industry 4.0 modernization; diagnose structural, financial, technological, and organizational barriers in Kazakhstan’s industry; synthesize a first-principles framework uniting TOC, Porter’s value chain, Lean Six Sigma, TRIZ, and ESG metrics; develop the five-stage "Smart Bottleneck" algorithm; compare CAPEX and payback against blanket automation; validate the methodology through cross-disciplinary student projects; and formulate recommendations for industrial scaling.',
+              ru: 'Задачи: В исследовании будут проанализированы предпосылки Индустрии 4.0; диагностированы структурные, финансовые, технологические и организационные барьеры промышленности РК; синтезирована модель из первых принципов (TOC, цепочка ценности, Lean Six Sigma, ТРИЗ и ESG); разработан пятиэтапный алгоритм «Умного ограничения»; сопоставлены CAPEX и окупаемость со сплошной автоматизацией; проведена апробация в студенческих проектах; и сформулированы рекомендации по масштабированию.',
+              tag: 'Future Simple Active'
+            }
+          ]
+        ]
+      },
+      {
+        id: 'part1',
+        title: '2. First Part — Theory & Barriers',
+        subtitle: 'Первая часть реферирования • Теоретические основы и барьеры модернизации (Future Simple)',
+        headingSentence: {
+          en: '2. In the first part of this dissertation, the theoretical foundations of Industry 4.0 modernization and the systemic barriers facing Kazakhstan’s industrial sector will be examined by us, and the economic criteria governing selective digitalization will be discussed by us.',
+          ru: '2. В первой части данной диссертации нами будут рассмотрены теоретические основы модернизации Индустрии 4.0 и системные барьеры промышленности Казахстана, а также нами будут обсуждены экономические критерии селективной цифровизации.',
+          tag: 'Future Simple Passive'
+        },
+        paragraphs: [
+          [
+            {
+              en: 'In the first part of this dissertation, the problem of modernizing industrial enterprises under the fourth industrial revolution will be considered.',
+              ru: 'В первой части диссертации будет рассмотрена проблема модернизации промышленных предприятий в условиях четвертой промышленной революции.',
+              tag: 'Future Simple Passive'
+            },
+            {
+              en: 'The discussion will focus on the relationship between digital technology adoption and economic efficiency in resource-oriented emerging economies, challenging the assumption that purchasing automation hardware automatically guarantees higher productivity.',
+              ru: 'Обсуждение сосредоточится на взаимосвязи внедрения цифровых технологий и экономической эффективности в ресурсных развивающихся экономиках, пересматривая допущение о том, что покупка автоматизации автоматически повышает производительность.',
+              tag: 'Future Simple Active'
+            }
+          ],
+          [
+            {
+              en: 'International Scopus-indexed taxonomies of Industry 4.0—specifically the distinction between front-end smart manufacturing applications and foundational base technologies such as IoT, cloud computing, and analytics (Frank et al., 2019; Dalenogare et al., 2018)—will be examined as the analytical starting point.',
+              ru: 'Отправной точкой станут международные таксономии Индустрии 4.0 из базы Scopus — разграничение прикладных систем умного производства и базовых технологий (IoT, облака, аналитика) у Frank et al. (2019) и Dalenogare et al. (2018).',
+              tag: 'Future Simple Passive'
+            },
+            {
+              en: 'Building on these models, a first-principles management architecture will be introduced by uniting Porter’s value-chain analysis, Goldratt’s Theory of Constraints (TOC), Lean Six Sigma waste elimination, and TRIZ inventive problem-solving.',
+              ru: 'На их основе будет предложена управленческая архитектура из первых принципов, объединяющая цепочку ценности М. Портера, теорию ограничений (TOC) Э. Голдратта, Lean Six Sigma и ТРИЗ.',
+              tag: 'Future Simple Passive'
+            }
+          ],
+          [
+            {
+              en: 'Within this synthesis, Porter’s value chain will map primary and support activities to separate high-margin value creation from routine overhead.',
+              ru: 'В этом синтезе цепочка ценности М. Портера отделит высокомаржинальные этапы от накладных процессов.',
+              tag: 'Future Simple Active'
+            },
+            {
+              en: 'Goldratt’s TOC will then isolate the single governing bottleneck dictating overall plant throughput.',
+              ru: 'Затем теория ограничений Э. Голдратта локализует единственное ключевое «узкое место», задающее выпуск завода.',
+              tag: 'Future Simple Active'
+            },
+            {
+              en: 'Lean Six Sigma will target process losses around the constraint, while TRIZ will resolve technical contradictions without costly hardware replacement.',
+              ru: 'Lean Six Sigma устранит потери вокруг ограничения, а ТРИЗ разрешит технические противоречия без дорогой замены оборудования.',
+              tag: 'Future Simple Active'
+            },
+            {
+              en: 'Additionally, Environmental, Social, and Governance (ESG) metrics will be embedded directly into modernization criteria as mandatory competitiveness parameters for Kazakhstani exporters.',
+              ru: 'Дополнительно ESG-метрики будут встроены в критерии модернизации как обязательный фактор экспортной конкурентоспособности.',
+              tag: 'Future Simple Passive'
+            }
+          ],
+          [
+            {
+              en: 'A comprehensive diagnostic assessment of modernization barriers in Kazakhstan’s manufacturing, mining, metallurgy, and heavy engineering sectors will form another central component.',
+              ru: 'Важным элементом станет диагностика барьеров в обрабатывающей, горнодобывающей, металлургической и машиностроительной отраслях Казахстана.',
+              tag: 'Future Simple Active'
+            },
+            {
+              en: 'Severe physical and moral depreciation of legacy fixed assets, combined with expensive credit and tight liquidity, will be analysed in detail.',
+              ru: 'Будут проанализированы высокий физический и моральный износ активов, дороговизна кредитов и дефицит ликвидности.',
+              tag: 'Future Simple Passive'
+            },
+            {
+              en: 'The discussion will demonstrate how simultaneous, plant-wide "blanket" automation across mixed-generation machinery will trigger a CAPEX trap characterized by prohibitive upfront outlays, protracted payback horizons, and operational disruption without proportional output growth.',
+              ru: 'В обсуждении будет показано, как сплошная автоматизация разнородных станков приведет к «ловушке CAPEX» с неподъемными вложениями, затянутой окупаемостью и сбоями без роста выпуска.',
+              tag: 'Future Simple Active'
+            }
+          ],
+          [
+            {
+              en: 'Furthermore, the technological disconnect between corporate accounting platforms (standalone ERP systems) and shop-floor equipment will be examined.',
+              ru: 'Кроме того, будет исследован технологический разрыв между корпоративными ERP-платформами и цеховым оборудованием.',
+              tag: 'Future Simple Passive'
+            },
+            {
+              en: 'Because legacy machines will lack native digital interfaces, manual data recording will introduce delays and distortion, obstructing predictive maintenance and verifiable ESG reporting.',
+              ru: 'Отсутствие встроенных цифровых интерфейсов на старых станках приведет к задержкам ручного учета, препятствуя предиктивному управлению и ESG-отчетности.',
+              tag: 'Future Simple Active'
+            },
+            {
+              en: 'Organizational barriers—including silos between engineering and economics departments and shortages of cross-disciplinary digital specialists—will also be categorized.',
+              ru: 'Будут систематизированы организационные барьеры — разобщенность служб и дефицит кросс-функциональных специалистов.',
+              tag: 'Future Simple Passive'
+            },
+            {
+              en: 'Finally, principal evaluation criteria (aggregate throughput, entry-level CAPEX, payback period, equipment utilization, IT/OT transparency, and ESG energy performance) will be established to guide the second part of the dissertation.',
+              ru: 'В итоге будут определены критерии оценки (пропускная способность, CAPEX, окупаемость, загрузка, прозрачность IT/OT и энергоэффективность ESG) для второй части работы.',
+              tag: 'Future Simple Passive'
+            }
+          ]
+        ]
+      },
+      {
+        id: 'part2',
+        title: '3. Second Part — Smart Bottleneck',
+        subtitle: 'Вторая часть реферирования • Модель «Умное ограничение», расчёты и апробация (Future Simple)',
+        headingSentence: {
+          en: '3. In the second part of this dissertation, the "Smart Bottleneck" modernization methodology will be developed by us, and its economic and operational viability will be assessed by us through comparative modeling and empirical approbation, followed by a comparison of modernization scenarios and recommendations for industrial implementation.',
+          ru: '3. Во второй части данной диссертации нами будет разработана методология «Умное ограничение», и нами будет оценена ее экономическая и операционная эффективность через моделирование и апробацию с последующим сравнением сценариев и рекомендациями по внедрению.',
+          tag: 'Future Simple Passive'
+        },
+        paragraphs: [
+          [
+            {
+              en: 'In the second part of this dissertation, the architecture and operational mechanics of the original "Smart Bottleneck" methodology will be developed in detail.',
+              ru: 'Во второй части диссертации будут детально разработаны архитектура и операционный механизм модели «Умное ограничение» (Smart Bottleneck).',
+              tag: 'Future Simple Passive'
+            },
+            {
+              en: 'Instead of replacing entire production lines or deploying plant-wide digital twins at once, the proposed model will direct surgical, low-CAPEX digital interventions strictly toward the systemic constraint governing aggregate output, decoupling digital intelligence from expensive mechanical replacement.',
+              ru: 'Вместо замены целых линий или единовременных цифровых двойников всего завода модель направит точечные решения с минимальным CAPEX строго на системное ограничение, отделяя цифровой интеллект от дорогого обновления механики.',
+              tag: 'Future Simple Active'
+            }
+          ],
+          [
+            {
+              en: 'The methodology will operate through a disciplined five-stage algorithmic cycle.',
+              ru: 'Методология будет работать как пятиэтапный цикл.',
+              tag: 'Future Simple Active'
+            },
+            {
+              en: 'At the first stage, an interdisciplinary team will map the enterprise’s value chain via Porter’s framework to locate priority revenue streams and cost drivers.',
+              ru: 'На первом этапе междисциплинарная группа картирует цепочку ценности по М. Портеру, выделяя ключевые потоки выручки и затрат.',
+              tag: 'Future Simple Active'
+            },
+            {
+              en: 'At the second stage, TOC throughput diagnostics will isolate the principal physical, logistical, or informational bottleneck restricting aggregate plant output.',
+              ru: 'На втором этапе диагностика TOC локализует главное физическое, логистическое или информационное «узкое место», сдерживающее выпуск.',
+              tag: 'Future Simple Active'
+            }
+          ],
+          [
+            {
+              en: 'At the third stage, engineers will retrofit affordable, non-invasive Industrial IoT sensors, edge controllers, and lightweight dashboards strictly onto the bottleneck asset.',
+              ru: 'На третьем этапе инженеры установят бюджетные неинвазивные датчики промышленного IoT, периферийные контроллеры и легкие дашборды строго на проблемный узел.',
+              tag: 'Future Simple Active'
+            },
+            {
+              en: 'Existing mechanical infrastructure will be preserved while continuous real-time telemetry on equipment utilization, vibration, cycle time, and energy load will be captured under explicitly stated technical and financial assumptions.',
+              ru: 'Действующая механическая база сохранится при непрерывном сборе телеметрии по загрузке, вибрации, циклу и энергопотреблению на основе явно заданных технических и финансовых допущений.',
+              tag: 'Future Simple Passive'
+            }
+          ],
+          [
+            {
+              en: 'Particular attention will be given to the fourth stage, where bottleneck telemetry will be synchronized via lightweight middleware with existing corporate ERP platforms, aligning shop-floor availability directly with financial KPIs, unit-cost tracking, and ESG energy indicators.',
+              ru: 'Особое внимание будет уделено четвертому этапу, где телеметрия «узкого места» через легкий шлюз синхронизируется с корпоративной ERP, увязывая цеховую доступность с финансовыми KPI, себестоимостью и ESG-индикаторами.',
+              tag: 'Future Simple Passive'
+            },
+            {
+              en: 'At the fifth stage, the immediate economic surplus generated by elevating bottleneck throughput and reducing unplanned downtime will be systematically reinvested into digitalizing the next emerging constraint, converting modernization into a self-financing iterative cycle.',
+              ru: 'На пятом этапе экономический профицит от расшивки ограничения и снижения простоев будет реинвестироваться в следующее «узкое место», формируя самофинансируемый итерационный цикл.',
+              tag: 'Future Simple Passive'
+            }
+          ],
+          [
+            {
+              en: 'Economic modeling will then be performed to evaluate entry-level CAPEX, operational cost savings, throughput gains, payback horizons, and sensitivity to borrowing rates and energy tariffs.',
+              ru: 'Затем будет выполнено экономическое моделирование стартового CAPEX, экономии затрат, прироста выпуска, окупаемости и чувствительности к ставкам и энерготарифам.',
+              tag: 'Future Simple Passive'
+            },
+            {
+              en: 'A comparative scenario analysis will subsequently contrast wholesale "blanket" automation with the "Smart Bottleneck" approach by varying asset-age, downtime, and capital parameters while holding baseline plant conditions constant, quantifying risk reductions in vendor lock-in and sunk-cost exposure.',
+              ru: 'Сравнительный сценарный анализ сопоставит сплошную автоматизацию и «Умное ограничение» при варьировании параметров износа, простоев и капитала, оценив снижение рисков vendor lock-in и невозвратных затрат.',
+              tag: 'Future Simple Active'
+            }
+          ],
+          [
+            {
+              en: 'To verify practical feasibility beyond modeling, empirical approbation will be conducted through cross-disciplinary university-industry student projects at Abylkas Saginov Karaganda Technical University.',
+              ru: 'Для проверки реализуемости на практике будет проведена эмпирическая апробация в кросс-дисциплинарных студенческих проектах КарТУ имени Абылкаса Сагинова.',
+              tag: 'Future Simple Passive'
+            },
+            {
+              en: 'Engineering and economics students will audit real production bottlenecks and prototype low-cost IoT monitoring modules, and empirical outcomes will be compared with theoretical calculations to test consistency.',
+              ru: 'Студенты инженерных и экономических направлений проведут аудит реальных ограничений и создадут бюджетные прототипы IoT-мониторинга, а результаты будут сопоставлены с расчетами.',
+              tag: 'Future Simple Active + Passive'
+            },
+            {
+              en: 'Finally, practical recommendations for selecting modernization parameters, prioritizing digital investments, and planning longitudinal industrial scaling will be formulated.',
+              ru: 'В завершение будут сформулированы рекомендации по выбору параметров, приоритизации инвестиций и масштабированию.',
+              tag: 'Future Simple Passive'
+            }
+          ]
+        ]
+      },
+      {
+        id: 'conclusion',
+        title: 'Conclusion',
+        subtitle: 'Заключение • Ожидаемые результаты, ограничения, теоретическая и практическая значимость',
+        paragraphs: [
+          [
+            {
+              en: 'In conclusion, this dissertation will present the theoretical synthesis, barrier diagnostics, and applied assessment of the "Smart Bottleneck" methodology for modernizing Kazakhstan’s industry under Industry 4.0.',
+              ru: 'В заключении диссертация представит теоретический синтез, диагностику барьеров и прикладную оценку методологии «Умное ограничение» для модернизации промышленности Казахстана в условиях Индустрии 4.0.',
+              tag: 'Future Simple Active'
+            },
+            {
+              en: 'The research will link value-chain prioritization and TOC diagnostics with non-invasive IoT integration, ERP synchronization, ESG alignment, and comparative CAPEX modeling.',
+              ru: 'Исследование свяжет цепочку ценности и TOC с неинвазивным IoT, интеграцией ERP, ESG и моделированием CAPEX.',
+              tag: 'Future Simple Active'
+            }
+          ],
+          [
+            {
+              en: 'The following results will be obtained:',
+              ru: 'Будут получены следующие результаты:',
+              tag: 'Future Simple Passive'
+            },
+            {
+              en: '1. Modernization methodology ("Smart Bottleneck" model): A first-principles framework uniting TOC, Porter’s value chain, Lean Six Sigma, TRIZ, Industrial IoT, and ESG benchmarks will be developed, and its five-stage operational cycle will be defined.',
+              ru: '1. Методология модернизации (модель «Умное ограничение»): Будет разработана управленческая модель из первых принципов (TOC, цепочка ценности, Lean Six Sigma, ТРИЗ, IoT, ESG) и определен ее пятиэтапный цикл.',
+              tag: 'Future Simple Passive'
+            },
+            {
+              en: '2. Diagnostic and economic evaluation scheme: A classification of Kazakhstan’s industrial modernization barriers and a calculation framework will be established to evaluate CAPEX efficiency, throughput expansion, and payback horizons.',
+              ru: '2. Диагностическая и расчетная база: Будет сформирована классификация барьеров модернизации промышленности РК и расчетная схема оценки CAPEX, выпуска и окупаемости.',
+              tag: 'Future Simple Passive'
+            },
+            {
+              en: '3. IoT, ERP, and ESG integration blueprint: A non-invasive telemetry and middleware architecture will be formulated to link legacy bottleneck machinery with corporate ERP platforms and auditable ESG indicators.',
+              ru: '3. Архитектура интеграции IoT, ERP и ESG: Будет предложена неинвазивная схема телеметрии и связующего ПО для подключения старого оборудования в «узких местах» к ERP и ESG-отчетности.',
+              tag: 'Future Simple Passive'
+            },
+            {
+              en: '4. Implementation and scaling recommendations: Comparative scenarios of blanket versus selective digitalization will be assessed, and practical guidelines for parameter selection, risk mitigation, and university-industry validation will be formulated.',
+              ru: '4. Рекомендации по внедрению и масштабированию: Будут оценены сценарии сплошной и селективной цифровизации и сформулированы рекомендации по выбору параметров, снижению рисков и студенческой апробации.',
+              tag: 'Future Simple Passive'
+            }
+          ],
+          [
+            {
+              en: 'The hypothesis that combining value-chain prioritization, TOC diagnostics, and non-invasive IoT deployment at bottleneck nodes will deliver measurable throughput and ESG gains without prohibitive CAPEX will be evaluated based on comparative economic calculations and empirical case approbation rather than conceptual modeling alone.',
+              ru: 'Будет проверена гипотеза о том, что сочетание приоритизации по цепочке ценности, диагностики TOC и неинвазивного IoT в «узких местах» обеспечит измеримый рост выпуска и ESG без избыточного CAPEX на основе сравнительных расчетов и эмпирической апробации, а не только концептуального моделирования.',
+              tag: 'Future Simple Active + Passive'
+            }
+          ],
+          [
+            {
+              en: 'In addition, the investigation will establish methodological limitations: conclusions will remain conditional on enterprise capital structure, legacy equipment compatibility, energy-tariff dynamics, and organizational readiness, and modeled returns will not be presented as universally guaranteed factory outcomes without site-specific auditing.',
+              ru: 'Также будут установлены методологические ограничения: выводы останутся обусловленными структурой капитала, совместимостью оборудования, тарифами и организационной готовностью, а расчетная отдача не будет трактоваться как универсальная гарантия без аудита площадки.',
+              tag: 'Future Simple Active + Passive'
+            },
+            {
+              en: 'Because a configuration that will perform favourably in one sector will not automatically suit every plant, recommendations will remain linked to defined diagnostic criteria.',
+              ru: 'Поскольку эффективная для одной отрасли конфигурация не подойдет автоматически каждому заводу, рекомендации будут привязаны к заданным критериям.',
+              tag: 'Future Simple Active'
+            }
+          ],
+          [
+            {
+              en: 'Overall, the work will provide a coherent theoretical, economic, and applied basis for selective Industry 4.0 modernization in capital-constrained emerging economies, establishing clear priorities for industrial pilots and subsequent doctoral (PhD) research.',
+              ru: 'В целом работа сформирует целостную теоретическую, экономическую и прикладную основу селективной модернизации в условиях Индустрии 4.0 для капиталоограниченных экономик, задавая приоритеты для пилотных проектов и будущей докторской (PhD) диссертации.',
+              tag: 'Future Simple Active'
+            }
+          ],
+          [
+            {
+              en: 'Theoretical use: departments of industrial economics, operations management, and digital transformation.',
+              ru: 'Теоретическая значимость: кафедры экономики промышленности, операционного менеджмента и цифровой трансформации.',
+              tag: 'Academic Cliché'
+            },
+            {
+              en: 'This work will provide a framework for studying the relationship between production constraints, selective IoT adoption, CAPEX optimization, and ESG competitiveness in post-Soviet resource-oriented economies.',
+              ru: 'Работа предоставит рамку для изучения связи производственных ограничений, селективного IoT, оптимизации CAPEX и ESG-конкурентоспособности в постсоветских ресурсных экономиках.',
+              tag: 'Future Simple Active'
+            }
+          ],
+          [
+            {
+              en: 'Practical use: industrial enterprises, mining and manufacturing holdings, startup trackers, regional innovation hubs, and industrial policy agencies.',
+              ru: 'Практическая значимость: промышленные предприятия, горно-металлургические и обрабатывающие холдинги, трекеры стартапов, региональные технопарки и органы промышленной политики.',
+              tag: 'Academic Cliché'
+            },
+            {
+              en: 'This work will provide recommendations for prioritizing production bottlenecks, minimizing capital risk, and organizing applied university-industry prototyping teams, while full-scale plant rollouts will require additional site-specific verification.',
+              ru: 'Работа даст рекомендации по приоритизации «узких мест», снижению капитального риска и организации студенческих команд прототипирования, при этом заводское развертывание потребует дополнительной верификации на площадке.',
+              tag: 'Future Simple Active'
+            }
+          ]
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 2. BUILT-IN ACADEMIC DICTIONARY, IRREGULAR VERBS & EXCEPTIONS
+    // =========================================================================
+    const DICT = {
+      // Core Academic & Economic Terms
+      'dissertation': { ru: 'диссертация', pos: 'Существительное', ipa: '/ˌdɪs.əˈteɪ.ʃən/' },
+      'modernization': { ru: 'модернизация, обновление', pos: 'Существительное', ipa: '/ˌmɒd.ə.naɪˈzeɪ.ʃən/' },
+      'industry': { ru: 'промышленность, отрасль', pos: 'Существительное', ipa: '/ˈɪn.də.stri/' },
+      'industrial': { ru: 'промышленный, индустриальный', pos: 'Прилагательное', ipa: '/ɪnˈdʌs.tri.əl/' },
+      'challenges': { ru: 'вызовы, системные проблемы', pos: 'Существительное (мн.ч.)', ipa: '/ˈtʃæl.ɪn.dʒɪz/', base: 'challenge' },
+      'barriers': { ru: 'барьеры, препятствия', pos: 'Существительное (мн.ч.)', ipa: '/ˈbær.i.əz/', base: 'barrier' },
+      'economic': { ru: 'экономический', pos: 'Прилагательное', ipa: '/ˌek.əˈnɒm.ɪk/' },
+      'economics': { ru: 'экономика (наука)', pos: 'Существительное (неисч.)', ipa: '/ˌek.əˈnɒm.ɪks/' },
+      'technological': { ru: 'технологический', pos: 'Прилагательное', ipa: '/ˌtek.nəˈlɒdʒ.ɪ.kəl/' },
+      'organizational': { ru: 'организационный', pos: 'Прилагательное', ipa: '/ˌɔː.ɡən.aɪˈzeɪ.ʃən.əl/' },
+      'research': { ru: 'исследование (неисч.)', pos: 'Существительное (неисч.)', ipa: '/rɪˈsɜːtʃ/' },
+      'methodology': { ru: 'методология', pos: 'Существительное', ipa: '/ˌmeθ.əˈdɒl.ə.dʒi/' },
+      'methodological': { ru: 'методологический', pos: 'Прилагательное', ipa: '/ˌmeθ.ə.dəˈlɒdʒ.ɪ.kəl/' },
+      'throughput': { ru: 'пропускная способность, совокупный выпуск (TOC)', pos: 'Существительное (неисч.)', ipa: '/ˈθruː.pʊt/' },
+      'capex': { ru: 'капитальные затраты (Capital Expenditures)', pos: 'Аббревиатура', ipa: '/ˈkæp.eks/' },
+      'expenditures': { ru: 'расходы, затраты', pos: 'Существительное (мн.ч.)', ipa: '/ɪkˈspen.dɪ.tʃəz/', base: 'expenditure' },
+      'capital-efficient': { ru: 'капиталоэффективный', pos: 'Прилагательное', ipa: '/ˈkæp.ɪ.təl ɪˈfɪʃ.ənt/' },
+      'capital-constrained': { ru: 'ограниченный в капитале', pos: 'Прилагательное', ipa: '/ˈkæp.ɪ.təl kənˈstreɪnd/' },
+      'constraints': { ru: 'ограничения, «узкие места»', pos: 'Существительное (мн.ч.)', ipa: '/kənˈstreɪnts/', base: 'constraint' },
+      'constraint': { ru: 'системное ограничение', pos: 'Существительное', ipa: '/kənˈstreɪnt/' },
+      'bottleneck': { ru: '«узкое место», ограничивающее звено', pos: 'Существительное', ipa: '/ˈbɒt.əl.nek/' },
+      'bottlenecks': { ru: '«узкие места»', pos: 'Существительное (мн.ч.)', ipa: '/ˈbɒt.əl.neks/', base: 'bottleneck' },
+      'value-chain': { ru: 'цепочка создания ценности', pos: 'Существительное / Прил.', ipa: '/ˈvæl.juː tʃeɪn/' },
+      'framework': { ru: 'аналитическая рамка, система, модель', pos: 'Существительное', ipa: '/ˈfreɪm.wɜːk/' },
+      'unified': { ru: 'единый, объединённый', pos: 'Прилагательное', ipa: '/ˈjuː.nɪ.faɪd/' },
+      'metrics': { ru: 'метрики, показатели', pos: 'Существительное (мн.ч.)', ipa: '/ˈmet.rɪks/', base: 'metric' },
+      'criteria': { ru: 'критерии (мн.ч. от criterion)', pos: 'Существительное (мн.ч.)', ipa: '/kraɪˈtɪə.ri.ə/', base: 'criterion' },
+      'competitiveness': { ru: 'конкурентоспособность', pos: 'Существительное', ipa: '/kəmˈpet.ɪ.tɪv.nəs/' },
+      'unviability': { ru: 'нерентабельность, нежизнеспособность', pos: 'Существительное', ipa: '/ˌʌn.vaɪ.əˈbɪl.ə.ti/' },
+      'viability': { ru: 'жизнеспособность, реализуемость', pos: 'Существительное', ipa: '/ˌvaɪ.əˈbɪl.ə.ti/' },
+      'wholesale': { ru: 'сплошной, тотальный (здесь: по всему заводу)', pos: 'Прилагательное', ipa: '/ˈhəʊl.seɪl/' },
+      'plant-wide': { ru: 'общезаводской, по всему предприятию', pos: 'Прилагательное', ipa: '/ˈplɑːnt.waɪd/' },
+      'blanket': { ru: 'сплошной, недифференцированный', pos: 'Прилагательное', ipa: '/ˈblæŋ.kɪt/' },
+      'automation': { ru: 'автоматизация', pos: 'Существительное', ipa: '/ˌɔː.təˈmeɪ.ʃən/' },
+      'enterprises': { ru: 'предприятия', pos: 'Существительное (мн.ч.)', ipa: '/ˈen.tə.praɪ.zɪz/', base: 'enterprise' },
+      'enterprise': { ru: 'предприятие', pos: 'Существительное', ipa: '/ˈen.tə.praɪz/' },
+      'legacy': { ru: 'устаревший, унаследованный (о парке оборудования)', pos: 'Прилагательное', ipa: '/ˈleɡ.ə.si/' },
+      'equipment': { ru: 'оборудование (неисч.)', pos: 'Существительное (неисч.)', ipa: '/ɪˈkwɪp.mənt/' },
+      'machinery': { ru: 'машинный парк, станки (неисч.)', pos: 'Существительное (неисч.)', ipa: '/məˈʃiː.nə.ri/' },
+      'selective': { ru: 'селективный, выборочный, точечный', pos: 'Прилагательное', ipa: '/sɪˈlek.tɪv/' },
+      'digitalization': { ru: 'цифровизация', pos: 'Существительное', ipa: '/ˌdɪdʒ.ɪ.təl.aɪˈzeɪ.ʃən/' },
+      'non-invasive': { ru: 'неинвазивный (без вмешательства в конструкцию)', pos: 'Прилагательное', ipa: '/ˌnɒn.ɪnˈveɪ.sɪv/' },
+      'telemetry': { ru: 'телеметрия (удалённый сбор данных)', pos: 'Существительное', ipa: '/təˈlem.ə.tri/' },
+      'analytics': { ru: 'аналитика данных', pos: 'Существительное (неисч.)', ipa: '/ˌæn.əˈlɪt.ɪks/' },
+      'nodes': { ru: 'узлы (производственной цепи)', pos: 'Существительное (мн.ч.)', ipa: '/nəʊdz/', base: 'node' },
+      'comparative': { ru: 'сравнительный', pos: 'Прилагательное', ipa: '/kəmˈpær.ə.tɪv/' },
+      'cross-disciplinary': { ru: 'кросс-дисциплинарный, междисциплинарный', pos: 'Прилагательное', ipa: '/ˌkrɒs.dɪs.əˈplɪn.ər.i/' },
+      'roadmap': { ru: 'дорожная карта', pos: 'Существительное', ipa: '/ˈrəʊd.mæp/' },
+      'executives': { ru: 'руководители, топ-менеджеры', pos: 'Существительное (мн.ч.)', ipa: '/ɪɡˈzek.jə.tɪvz/', base: 'executive' },
+      'foundation': { ru: 'фундамент, основа, базис', pos: 'Существительное', ipa: '/faʊnˈdeɪ.ʃən/' },
+      'doctoral': { ru: 'докторский (PhD)', pos: 'Прилагательное', ipa: '/ˈdɒk.tər.əl/' },
+      'purpose': { ru: 'цель, назначение', pos: 'Существительное', ipa: '/ˈpɜː.pəs/' },
+      'subject': { ru: 'предмет (исследования)', pos: 'Существительное', ipa: '/ˈsʌb.dʒekt/' },
+      'depreciation': { ru: 'износ, амортизация', pos: 'Существительное', ipa: '/dɪˌpriː.ʃiˈeɪ.ʃən/' },
+      'assets': { ru: 'основные фонды, активы', pos: 'Существительное (мн.ч.)', ipa: '/ˈæs.ets/', base: 'asset' },
+      'shop-floor': { ru: 'цеховой, производственный (уровень цеха)', pos: 'Прилагательное', ipa: '/ˈʃɒp.flɔːr/' },
+      'payback': { ru: 'окупаемость', pos: 'Существительное', ipa: '/ˈpeɪ.bæk/' },
+      'approbation': { ru: 'апробация, практическая проверка', pos: 'Существительное', ipa: '/ˌæp.rəˈbeɪ.ʃən/' },
+      'consistency': { ru: 'согласованность, непротиворечивость', pos: 'Существительное', ipa: '/kənˈsɪs.tən.si/' },
+      'limitations': { ru: 'ограничения (метода/исследования)', pos: 'Существительное (мн.ч.)', ipa: '/ˌlɪm.ɪˈteɪ.ʃənz/', base: 'limitation' },
+      'novelty': { ru: 'научная новизна', pos: 'Существительное', ipa: '/ˈnɒv.əl.ti/' },
+      'relevance': { ru: 'актуальность', pos: 'Существительное', ipa: '/ˈrel.ə.vəns/' },
+      'hypothesis': { ru: 'гипотеза', pos: 'Существительное', ipa: '/haɪˈpɒθ.ə.sɪs/' },
+      'tasks': { ru: 'задачи (исследования)', pos: 'Существительное (мн.ч.)', ipa: '/tɑːsks/', base: 'task' },
+      'prerequisites': { ru: 'предпосылки', pos: 'Существительное (мн.ч.)', ipa: '/ˌpriːˈrek.wɪ.zɪts/', base: 'prerequisite' },
+      'first-principles': { ru: 'из первых принципов (фундаментальный подход)', pos: 'Прилагательное', ipa: '/ˌfɜːst ˈprɪn.sə.pəlz/' },
+      'taxonomies': { ru: 'таксономии, классификации', pos: 'Существительное (мн.ч.)', ipa: '/tækˈsɒn.ə.miz/', base: 'taxonomy' },
+      'overhead': { ru: 'накладные расходы, вспомогательные процессы', pos: 'Существительное', ipa: '/ˌəʊ.vəˈhed/' },
+      'contradictions': { ru: 'технические противоречия (ТРИЗ)', pos: 'Существительное (мн.ч.)', ipa: '/ˌkɒn.trəˈdɪk.ʃənz/' },
+      'liquidity': { ru: 'ликвидность', pos: 'Существительное', ipa: '/lɪˈkwɪd.ə.ti/' },
+      'prohibitive': { ru: 'неподъёмный, запредельно высокий (о затратах)', pos: 'Прилагательное', ipa: '/prəˈhɪb.ɪ.tɪv/' },
+      'outlays': { ru: 'вложения, затраты', pos: 'Существительное (мн.ч.)', ipa: '/ˈaʊt.leɪz/', base: 'outlay' },
+      'protracted': { ru: 'затянутый, чрезмерно длительный', pos: 'Прилагательное', ipa: '/prəˈtræk.tɪd/' },
+      'middleware': { ru: 'связующее программное обеспечение (неисч.)', pos: 'Существительное (неисч.)', ipa: '/ˈmɪd.əl.weər/' },
+      'downtime': { ru: 'простой (оборудования)', pos: 'Существительное (неисч.)', ipa: '/ˈdaʊn.taɪm/' },
+      'surplus': { ru: 'профицит, экономический излишек', pos: 'Существительное', ipa: '/ˈsɜː.pləs/' },
+      'silos': { ru: 'ведомственная разобщённость, «информационные колодцы»', pos: 'Существительное (мн.ч.)', ipa: '/ˈsaɪ.ləʊz/' },
+      'self-financing': { ru: 'самофинансируемый', pos: 'Прилагательное', ipa: '/ˌselfˈfaɪ.næn.sɪŋ/' },
+      'vendor': { ru: 'поставщик, вендор', pos: 'Существительное', ipa: '/ˈven.dər/' },
+      'sunk-cost': { ru: 'невозвратные затраты', pos: 'Прилагательное', ipa: '/ˌsʌŋk ˈkɒst/' },
+      'blueprint': { ru: 'архитектурный план, схема', pos: 'Существительное', ipa: '/ˈbluː.prɪnt/' },
+      'longitudinal': { ru: 'долгосрочный, продольный (о замерах)', pos: 'Прилагательное', ipa: '/ˌlɒn.dʒɪˈtjuː.dɪ.nəl/' },
+      'feasibility': { ru: 'практическая реализуемость', pos: 'Существительное', ipa: '/ˌfiː.zəˈbɪl.ə.ti/' },
+      'empirical': { ru: 'эмпирический, опытный', pos: 'Прилагательное', ipa: '/ɪmˈpɪr.ɪ.kəl/' },
+      'mitigation': { ru: 'снижение, смягчение (рисков)', pos: 'Существительное', ipa: '/ˌmɪt.ɪˈɡeɪ.ʃən/' },
+      'rollouts': { ru: 'полномасштабное развёртывание', pos: 'Существительное (мн.ч.)', ipa: '/ˈrəʊl.aʊts/' },
+      'data': { ru: 'данные', pos: 'Существительное', ipa: '/ˈdeɪ.tə/' },
+      'software': { ru: 'программное обеспечение (неисч.)', pos: 'Существительное (неисч.)', ipa: '/ˈsɒft.weər/' },
+      'hardware': { ru: 'аппаратное обеспечение, оборудование (неисч.)', pos: 'Существительное (неисч.)', ipa: '/ˈhɑːd.weər/' },
+
+      // Verbs (Base & Inflected)
+      'investigated': { ru: 'исследуются / исследованный', pos: 'Глагол (V3)', ipa: '/ɪnˈves.tɪ.ɡeɪ.tɪd/', base: 'investigate' },
+      'investigate': { ru: 'исследовать', pos: 'Глагол (V1)', ipa: '/ɪnˈves.tɪ.ɡeɪt/' },
+      'conducted': { ru: 'проводится / проведённый', pos: 'Глагол (V3)', ipa: '/kənˈdʌk.tɪd/', base: 'conduct' },
+      'developed': { ru: 'разрабатывается / разработанный', pos: 'Глагол (V3)', ipa: '/dɪˈvel.əpt/', base: 'develop' },
+      'develop': { ru: 'разрабатывать', pos: 'Глагол (V1)', ipa: '/dɪˈvel.əp/' },
+      'integrated': { ru: 'объединяются / интегрированный', pos: 'Глагол (V3)', ipa: '/ˈɪn.tɪ.ɡreɪ.tɪd/', base: 'integrate' },
+      'embedded': { ru: 'встраиваются / встроенный', pos: 'Глагол (V3)', ipa: '/ɪmˈbed.ɪd/', base: 'embed' },
+      'demonstrated': { ru: 'доказывается, демонстрируется', pos: 'Глагол (V3)', ipa: '/ˈdem.ən.streɪ.tɪd/', base: 'demonstrate' },
+      'demonstrate': { ru: 'доказывать, демонстрировать', pos: 'Глагол (V1)', ipa: '/ˈdem.ən.streɪt/' },
+      'introduced': { ru: 'предлагается, вводится', pos: 'Глагол (V3)', ipa: '/ˌɪn.trəˈdjuːst/', base: 'introduce' },
+      'deployed': { ru: 'внедряются, развёртываются', pos: 'Глагол (V3)', ipa: '/dɪˈplɔɪd/', base: 'deploy' },
+      'validated': { ru: 'проверяется, валидируется', pos: 'Глагол (V3)', ipa: '/ˈvæl.ɪ.deɪ.tɪd/', base: 'validate' },
+      'validate': { ru: 'валидировать, проверять на практике', pos: 'Глагол (V1)', ipa: '/ˈvæl.ɪ.deɪt/' },
+      'provided': { ru: 'предоставляется, формируется', pos: 'Глагол (V3)', ipa: '/prəˈvaɪ.dɪd/', base: 'provide' },
+      'provide': { ru: 'предоставлять, обеспечивать', pos: 'Глагол (V1)', ipa: '/prəˈvaɪd/' },
+      'established': { ru: 'закладывается, устанавливается', pos: 'Глагол (V3)', ipa: '/ɪˈstæb.lɪʃt/', base: 'establish' },
+      'establish': { ru: 'устанавливать, формировать', pos: 'Глагол (V1)', ipa: '/ɪˈstæb.lɪʃ/' },
+      'intended': { ru: 'предназначен', pos: 'Глагол (V3)', ipa: '/ɪnˈten.dɪd/', base: 'intend' },
+      'focuses': { ru: 'сосредоточен на', pos: 'Глагол (Present 3-е л.)', ipa: '/ˈfəʊ.kə.sɪz/', base: 'focus' },
+      'focus': { ru: 'сосредоточиться', pos: 'Глагол (V1)', ipa: '/ˈfəʊ.kəs/' },
+      'directed': { ru: 'направлено', pos: 'Глагол (V3)', ipa: '/daɪˈrek.tɪd/', base: 'direct' },
+      'include': { ru: 'включать в себя', pos: 'Глагол (V1)', ipa: '/ɪnˈkluːd/' },
+      'compared': { ru: 'сопоставлены, сравнены', pos: 'Глагол (V3)', ipa: '/kəmˈpeəd/', base: 'compare' },
+      'compare': { ru: 'сравнивать', pos: 'Глагол (V1)', ipa: '/kəmˈpeər/' },
+      'lie': { ru: 'заключаться в (неправ. глагол)', pos: 'Глагол (V1)', ipa: '/laɪ/' },
+      'lies': { ru: 'заключается в (неправ. глагол)', pos: 'Глагол (Present 3-е л.)', ipa: '/laɪz/', base: 'lie' },
+      'synthesized': { ru: 'синтезированы', pos: 'Глагол (V3)', ipa: '/ˈsɪn.θə.saɪzd/', base: 'synthesize' },
+      'synthesize': { ru: 'синтезировать', pos: 'Глагол (V1)', ipa: '/ˈsɪn.θə.saɪz/' },
+      'affect': { ru: 'влиять на', pos: 'Глагол (V1)', ipa: '/əˈfekt/' },
+      'address': { ru: 'решать (проблему)', pos: 'Глагол (V1)', ipa: '/əˈdres/' },
+      'enable': { ru: 'позволять, давать возможность', pos: 'Глагол (V1)', ipa: '/ɪˈneɪ.bəl/' },
+      'evaluated': { ru: 'оценена, проверена', pos: 'Глагол (V3)', ipa: '/ɪˈvæl.ju.eɪ.tɪd/', base: 'evaluate' },
+      'analyse': { ru: 'анализировать (брит. написание)', pos: 'Глагол (V1)', ipa: '/ˈæn.əl.aɪz/' },
+      'analysed': { ru: 'проанализированы', pos: 'Глагол (V3)', ipa: '/ˈæn.əl.aɪzd/', base: 'analyse' },
+      'examined': { ru: 'рассмотрены, изучены', pos: 'Глагол (V3)', ipa: '/ɪɡˈzæm.ɪnd/', base: 'examine' },
+      'discussed': { ru: 'обсуждены', pos: 'Глагол (V3)', ipa: '/dɪˈskʌst/', base: 'discuss' },
+      'considered': { ru: 'рассмотрена, учтена', pos: 'Глагол (V3)', ipa: '/kənˈsɪd.əd/', base: 'consider' },
+      'map': { ru: 'картировать, отображать', pos: 'Глагол (V1)', ipa: '/mæp/' },
+      'isolate': { ru: 'локализовывать, выделять', pos: 'Глагол (V1)', ipa: '/ˈaɪ.sə.leɪt/' },
+      'target': { ru: 'направлять на, устранять', pos: 'Глагол (V1)', ipa: '/ˈtɑː.ɡɪt/' },
+      'resolve': { ru: 'разрешать (противоречие/парадокс)', pos: 'Глагол (V1)', ipa: '/rɪˈzɒlv/' },
+      'trigger': { ru: 'запускать, вызывать (ловушку)', pos: 'Глагол (V1)', ipa: '/ˈtrɪɡ.ər/' },
+      'categorized': { ru: 'систематизированы, классифицированы', pos: 'Глагол (V3)', ipa: '/ˈkæt.ə.ɡə.raɪzd/', base: 'categorize' },
+      'assessed': { ru: 'оценена', pos: 'Глагол (V3)', ipa: '/əˈsest/', base: 'assess' },
+      'retrofit': { ru: 'дооснащать (старое оборудование датчиками)', pos: 'Глагол (V1)', ipa: '/ˈret.rəʊ.fɪt/' },
+      'preserved': { ru: 'сохранена', pos: 'Глагол (V3)', ipa: '/prɪˈzɜːvd/', base: 'preserve' },
+      'captured': { ru: 'собираться, фиксироваться (о данных)', pos: 'Глагол (V3)', ipa: '/ˈkæp.tʃəd/', base: 'capture' },
+      'given': { ru: 'уделено (V3 от give)', pos: 'Глагол (V3, неправ.)', ipa: '/ˈɡɪv.ən/', base: 'give' },
+      'synchronized': { ru: 'синхронизирована', pos: 'Глагол (V3)', ipa: '/ˈsɪŋ.krə.naɪzd/', base: 'synchronize' },
+      'reinvested': { ru: 'реинвестирован', pos: 'Глагол (V3)', ipa: '/ˌriː.ɪnˈves.tɪd/', base: 'reinvest' },
+      'performed': { ru: 'выполнено', pos: 'Глагол (V3)', ipa: '/pəˈfɔːmd/', base: 'perform' },
+      'contrast': { ru: 'сопоставлять, противопоставлять', pos: 'Глагол (V1)', ipa: '/kənˈtrɑːst/' },
+      'holding': { ru: 'удерживая (от неправ. hold)', pos: 'Причастие (V-ing)', ipa: '/ˈhəʊl.dɪŋ/', base: 'hold' },
+      'audit': { ru: 'проводить аудит', pos: 'Глагол (V1)', ipa: '/ˈɔː.dɪt/' },
+      'formulated': { ru: 'сформулированы', pos: 'Глагол (V3)', ipa: '/ˈfɔː.mjə.leɪ.tɪd/', base: 'formulate' },
+      'present': { ru: 'представлять', pos: 'Глагол (V1)', ipa: '/prɪˈzent/' },
+      'presented': { ru: 'представлена', pos: 'Глагол (V3)', ipa: '/prɪˈzen.tɪd/', base: 'present' },
+      'link': { ru: 'связывать', pos: 'Глагол (V1)', ipa: '/lɪŋk/' },
+      'obtained': { ru: 'получены', pos: 'Глагол (V3)', ipa: '/əbˈteɪnd/', base: 'obtain' },
+      'defined': { ru: 'определён', pos: 'Глагол (V3)', ipa: '/dɪˈfaɪnd/', base: 'define' },
+      'deliver': { ru: 'обеспечивать, приносить (результат)', pos: 'Глагол (V1)', ipa: '/dɪˈlɪv.ər/' },
+      'remain': { ru: 'оставаться', pos: 'Глагол (V1)', ipa: '/rɪˈmeɪn/' },
+      'perform': { ru: 'показывать результаты, работать', pos: 'Глагол (V1)', ipa: '/pəˈfɔːm/' },
+      'suit': { ru: 'подходить', pos: 'Глагол (V1)', ipa: '/suːt/' },
+      'require': { ru: 'требовать', pos: 'Глагол (V1)', ipa: '/rɪˈkwaɪər/' },
+      'fail': { ru: 'терпеть неудачу, не окупаться', pos: 'Глагол (V1)', ipa: '/feɪl/' },
+      'guarantees': { ru: 'гарантирует', pos: 'Глагол (Present 3-е л.)', ipa: '/ˌɡær.ənˈtiːz/', base: 'guarantee' },
+      'form': { ru: 'формировать, составлять', pos: 'Глагол (V1)', ipa: '/fɔːm/' },
+      'lack': { ru: 'испытывать недостаток, не иметь', pos: 'Глагол (V1)', ipa: '/læk/' },
+      'direct': { ru: 'направлять', pos: 'Глагол (V1)', ipa: '/daɪˈrekt/' },
+      'operate': { ru: 'функционировать, работать', pos: 'Глагол (V1)', ipa: '/ˈɒp.ər.eɪt/' },
+      'will': { ru: 'вспомогательный глагол Future Simple', pos: 'Мод./Вспом. глагол', ipa: '/wɪl/' },
+      'be': { ru: 'быть (вспом. глагол пассива)', pos: 'Глагол (неправ.)', ipa: '/biː/' },
+      'is': { ru: 'является (3-е л. ед.ч. от be)', pos: 'Глагол (неправ.)', ipa: '/ɪz/', base: 'be' },
+      'are': { ru: 'являются (мн.ч. от be)', pos: 'Глагол (неправ.)', ipa: '/ɑːr/', base: 'be' }
+    };
+
+    const IRREGULAR_VERBS = [
+      { forms: 'be – was/were – been', ru: 'быть, являться', note: 'Ключевой глагол для Passive Voice (is/are + V3; will be + V3).', keys: ['be', 'is', 'are', 'was', 'were', 'been'] },
+      { forms: 'lie – lay – lain', ru: 'заключаться (в чём-либо)', note: 'Не путать с правильным глаголом lie – lied (лгать) и lay – laid (класть). В тексте: «The novelty will lie in...», «The relevance lies in...».', keys: ['lie', 'lies', 'lay', 'lain'] },
+      { forms: 'give – gave – given', ru: 'уделять (внимание), давать', note: 'В тексте используется V3 в Future Simple Passive: «Particular attention will be given to...».', keys: ['give', 'gives', 'gave', 'given'] },
+      { forms: 'hold – held – held', ru: 'удерживать (параметры постоянными)', note: 'В тексте: «while holding baseline plant conditions constant».', keys: ['hold', 'holds', 'held', 'holding'] },
+      { forms: 'build – built – built', ru: 'опираться на, строить', note: 'В тексте: «Building on these models...».', keys: ['build', 'builds', 'built', 'building'] },
+      { forms: 'show – showed – shown', ru: 'показывать', note: 'Частый академический глагол с неправильным V3 (shown).', keys: ['show', 'showed', 'shown'] },
+      { forms: 'find – found – found', ru: 'выявлять, находить', note: 'Не путать с правильным глаголом found – founded (основывать).', keys: ['find', 'found', 'findings'] },
+      { forms: 'lead – led – led', ru: 'вести к, приводить к', note: 'В прошедшем времени и V3 пишется led (без буквы a).', keys: ['lead', 'leads', 'led'] }
+    ];
+
+    const ACADEMIC_EXCEPTIONS = [
+      { word: 'criteria', cat: 'Греческое мн.ч.', note: 'Единственное число — criterion, множественное — criteria (без -s!). Глагол ставится во мн.ч.: «criteria will be established».', keys: ['criteria', 'criterion'] },
+      { word: 'hypothesis / hypotheses', cat: 'Греческое мн.ч.', note: 'Единственное число — hypothesis /-sɪs/, множественное — hypotheses /-siːz/.', keys: ['hypothesis', 'hypotheses'] },
+      { word: 'analysis / analyses', cat: 'Греческое мн.ч.', note: 'Единственное число — analysis, множественное — analyses. Аналогично: basis → bases.', keys: ['analysis', 'analyses', 'basis', 'bases'] },
+      { word: 'research', cat: 'Неисчисляемое (Uncountable)', note: 'В академическом английском НИКОГДА не употребляется во мн.ч. (нельзя «researches») и не принимает артикль «a».', keys: ['research'] },
+      { word: 'equipment / machinery', cat: 'Неисчисляемые (Uncountable)', note: 'Всегда в единственном числе, без окончания -s: «legacy equipment is...», «machinery will trigger...».', keys: ['equipment', 'machinery'] },
+      { word: 'middleware / software / hardware', cat: 'Неисчисляемые IT-термины', note: 'Никогда не принимают окончание -s и согласуются с глаголом в ед.ч.', keys: ['middleware', 'software', 'hardware'] },
+      { word: 'economics / analytics', cat: 'Науки на -ics (ед.ч.)', note: 'Несмотря на окончание -s, обозначают единую дисциплину и согласуются с глаголом в ед.ч. (Economics is...).', keys: ['economics', 'analytics'] },
+      { word: 'data', cat: 'Латинское мн.ч. / Неисч.', note: 'Изначально мн.ч. от datum. В современных технических текстах допустимо и как неисчисляемое (ед.ч.), и как мн.ч.', keys: ['data'] },
+      { word: 'throughput / downtime', cat: 'Производственные неисчисляемые', note: 'Сложные термины (compound uncountable nouns) из теории ограничений и Индустрии 4.0 — обычно без -s.', keys: ['throughput', 'downtime'] },
+      { word: 'analyse / favourably', cat: 'Британская орфография', note: 'В академическом стиле (как в образце ESQUIRE) часто используется британское написание -yse / -our вместо амер. -yze / -or.', keys: ['analyse', 'analysed', 'favourably'] }
+    ];
+
+    const CLICHES = [
+      'in this dissertation',
+      'are investigated by us',
+      'is introduced by us',
+      'as a result',
+      'the main purpose of this work',
+      'the subject of the study',
+      'particular attention is directed towards',
+      'particular attention will be given',
+      'research methods will include',
+      'the novelty of the work will lie',
+      'the relevance of the topic lies',
+      'the hypothesis is that',
+      'this hypothesis will be evaluated',
+      'in the first part of this dissertation',
+      'will be examined by us',
+      'will be discussed by us',
+      'in the second part of this dissertation',
+      'will be developed by us',
+      'will be assessed by us',
+      'in conclusion',
+      'the following results will be obtained',
+      'in addition',
+      'overall',
+      'theoretical use',
+      'practical use'
+    ];
+
+    const TOP25_TERMS = [
+      { word: 'throughput', ipa: '/ˈθruː.pʊt/', pos: 'Сущ. (TOC)', ru: 'пропускная способность, совокупный выпуск', note: 'Ключевая метрика теории ограничений Э. Голдратта.' },
+      { word: 'bottleneck', ipa: '/ˈbɒt.əl.nek/', pos: 'Сущ.', ru: '«узкое место», лимитирующее звено', note: 'Ограничение, задающее максимальный выпуск завода.' },
+      { word: 'CAPEX', ipa: '/ˈkæp.eks/', pos: 'Аббр.', ru: 'капитальные затраты (Capital Expenditures)', note: 'Единовременные вложения в основные фонды и оборудование.' },
+      { word: 'legacy equipment', ipa: '/ˈleɡ.ə.si ɪˈkwɪp.mənt/', pos: 'Словосоч.', ru: 'устаревшее оборудование (неисч.)', note: 'Equipment — всегда в ед.ч., без -s!' },
+      { word: 'non-invasive', ipa: '/ˌnɒn.ɪnˈveɪ.sɪv/', pos: 'Прил.', ru: 'неинвазивный (без разборки станков)', note: 'Навесные IoT-датчики на действующие станки.' },
+      { word: 'retrofit', ipa: '/ˈret.rəʊ.fɪt/', pos: 'Глагол', ru: 'дооснащать, модернизировать старую технику', note: 'will retrofit sensors onto the bottleneck asset.' },
+      { word: 'depreciation', ipa: '/dɪˌpriː.ʃiˈeɪ.ʃən/', pos: 'Сущ.', ru: 'износ, амортизация основных фондов', note: 'Physical and moral depreciation of legacy assets.' },
+      { word: 'approbation', ipa: '/ˌæp.rəˈbeɪ.ʃən/', pos: 'Сущ.', ru: 'апробация, практическая проверка', note: 'Empirical approbation through student projects.' },
+      { word: 'value chain', ipa: '/ˈvæl.juː tʃeɪn/', pos: 'Сущ.', ru: 'цепочка создания ценности (М. Портер)', note: 'Разделение основных и вспомогательных процессов.' },
+      { word: 'unviability', ipa: '/ˌʌn.vaɪ.əˈbɪl.ə.ti/', pos: 'Сущ.', ru: 'финансовая нерентабельность', note: 'Unviability of wholesale automation.' },
+      { word: 'blanket automation', ipa: '/ˈblæŋ.kɪt ˌɔː.təˈmeɪ.ʃən/', pos: 'Словосоч.', ru: 'сплошная (тотальная) автоматизация', note: 'Противопоставляется selective digitalization.' },
+      { word: 'payback horizon', ipa: '/ˈpeɪ.bæk həˈraɪ.zən/', pos: 'Словосоч.', ru: 'горизонт / срок окупаемости', note: 'Protracted payback horizons — затянутые сроки.' },
+      { word: 'middleware', ipa: '/ˈmɪd.əl.weər/', pos: 'Сущ. (неисч.)', ru: 'связующее ПО (между IoT и ERP)', note: 'Неисчисляемое существительное, без -s.' },
+      { word: 'downtime', ipa: '/ˈdaʊn.taɪm/', pos: 'Сущ. (неисч.)', ru: 'простой оборудования', note: 'Reducing unplanned downtime — снижение простоев.' },
+      { word: 'prohibitive outlays', ipa: '/prəˈhɪb.ɪ.tɪv ˈaʊt.leɪz/', pos: 'Словосоч.', ru: 'неподъёмные стартовые вложения', note: 'Ключевой признак «ловушки CAPEX».' },
+      { word: 'sunk-cost trap', ipa: '/ˌsʌŋk ˈkɒst træp/', pos: 'Словосоч.', ru: 'ловушка невозвратных затрат', note: 'Риск масштабных провальных IT-проектов.' },
+      { word: 'vendor lock-in', ipa: '/ˈven.dər ˈlɒk.ɪn/', pos: 'Словосоч.', ru: 'жёсткая привязка к поставщику', note: 'Зависимость от одного вендора автоматизации.' },
+      { word: 'criteria', ipa: '/kraɪˈtɪə.ri.ə/', pos: 'Сущ. (мн.ч.)', ru: 'критерии (ед.ч. — criterion)', note: 'Исключение греческого происхождения!' },
+      { word: 'novelty', ipa: '/ˈnɒv.əl.ti/', pos: 'Сущ.', ru: 'научная новизна', note: 'The novelty of the work will lie in...' },
+      { word: 'relevance', ipa: '/ˈrel.ə.vəns/', pos: 'Сущ.', ru: 'актуальность темы', note: 'The relevance of the topic lies in...' },
+      { word: 'feasibility', ipa: '/ˌfiː.zəˈbɪl.ə.ti/', pos: 'Сущ.', ru: 'практическая реализуемость', note: 'To verify practical feasibility beyond modeling.' },
+      { word: 'consistency', ipa: '/kənˈsɪs.tən.si/', pos: 'Сущ.', ru: 'согласованность, непротиворечивость', note: 'To assess consistency of calculations.' },
+      { word: 'self-financing cycle', ipa: '/ˌselfˈfaɪ.næn.sɪŋ/', pos: 'Словосоч.', ru: 'самофинансируемый цикл', note: 'Реинвестирование профицита в следующее «узкое место».' },
+      { word: 'prerequisites', ipa: '/ˌpriːˈrek.wɪ.zɪts/', pos: 'Сущ. (мн.ч.)', ru: 'предпосылки', note: 'Global and national prerequisites of Industry 4.0.' },
+      { word: 'mitigation', ipa: '/ˌmɪt.ɪˈɡeɪ.ʃən/', pos: 'Сущ.', ru: 'снижение, смягчение (рисков)', note: 'Risk mitigation guidelines.' }
+    ];
+
+    // =========================================================================
+    // 3. TOKENIZER, VERB-PHRASE ENGINE & CLICHÉ DETECTOR
+    // =========================================================================
+    function tokenizeSentence(text) {
+      const re = /([A-Za-z]+(?:[’'\-][A-Za-z]+)*|\d+(?:\.\d+)?|[^A-Za-z\d]+)/g;
+      const tokens = [];
+      let m;
+      let idx = 0;
+      while ((m = re.exec(text)) !== null) {
+        const raw = m[0];
+        const isWord = /^[A-Za-z]/.test(raw);
+        tokens.push({
+          idx: idx++,
+          raw,
+          lower: raw.toLowerCase().replace(/’/g, "'"),
+          type: isWord ? 'word' : 'other',
+          start: m.index,
+          end: m.index + raw.length
+        });
+      }
+      return tokens;
+    }
+
+    const IRREG_V3_SET = new Set([
+      'been', 'given', 'held', 'built', 'shown', 'found', 'led', 'made', 'done',
+      'taken', 'seen', 'known', 'written', 'driven', 'drawn', 'grown', 'kept',
+      'set', 'cut', 'put', 'run', 'become', 'begun', 'brought', 'bought', 'caught',
+      'chosen', 'dealt', 'felt', 'gotten', 'heard', 'laid', 'lain', 'left', 'lost',
+      'meant', 'met', 'paid', 'proven', 'read', 'risen', 'said', 'sent', 'sold',
+      'spent', 'spoken', 'stood', 'struck', 'taught', 'thought', 'told', 'understood', 'won'
+    ]);
+
+    const ADVERB_BRIDGE = new Set([
+      'not', 'also', 'then', 'subsequently', 'systematically', 'directly',
+      'automatically', 'strictly', 'explicitly', 'gradually', 'finally', 'never', 'often', 'already'
+    ]);
+
+    const NON_VERB_ED = new Set([
+      'fixed', 'proposed', 'advanced', 'targeted', 'mixed-generation', 'resource-oriented',
+      'capital-constrained', 'constraint-oriented', 'project-based', 'applied', 'expected',
+      'defined', 'selected', 'adopted', 'unplanned', 'modeled', 'detailed', 'structured',
+      'unified', 'required', 'limited', 'related', 'isolated', 'aging'
+    ]);
+
+    function isLikelyV3(wordLower) {
+      if (!wordLower) return false;
+      if (IRREG_V3_SET.has(wordLower)) return true;
+      if (wordLower.length > 4 && /ed$/.test(wordLower)) return true;
+      return false;
+    }
+
+    function detectVerbPhrases(tokens) {
+      const words = tokens.filter(t => t.type === 'word');
+      const map = {};
+
+      const assignSpan = (wordList, info) => {
+        const ids = wordList.map(w => w.idx);
+        const phrase = wordList.map(w => w.raw).join(' ');
+        const payload = { ...info, ids, phrase };
+        ids.forEach(id => { map[id] = payload; });
+      };
+
+      for (let i = 0; i < words.length; i++) {
+        const w0 = words[i];
+        if (map[w0.idx]) continue;
+
+        // 1. FUTURE SIMPLE (Passive & Active): will + [adv...] + be + [adv...] + V3  OR  will + [adv...] + V1
+        if (w0.lower === 'will') {
+          const span = [w0];
+          let j = i + 1;
+          while (j < words.length && ADVERB_BRIDGE.has(words[j].lower)) {
+            span.push(words[j]);
+            j++;
+          }
+          if (j < words.length && words[j].lower === 'be') {
+            span.push(words[j]);
+            let k = j + 1;
+            while (k < words.length && ADVERB_BRIDGE.has(words[k].lower)) {
+              span.push(words[k]);
+              k++;
+            }
+            if (k < words.length && isLikelyV3(words[k].lower)) {
+              span.push(words[k]);
+              const v3 = words[k].lower;
+              const base = (DICT[v3] && DICT[v3].base) || v3.replace(/ied$/, 'y').replace(/ed$/, '');
+              const hasNot = span.some(x => x.lower === 'not');
+              assignSpan(span, {
+                cls: 'vp-fut-pas',
+                tense: hasNot ? 'Future Simple Passive (отрицание)' : 'Future Simple Passive',
+                formula: hasNot ? 'will + not + be + V3 (-ed)' : 'will + be + V3 (-ed)',
+                base: `Инфинитив: to ${base}`,
+                why: 'Будущее время в страдательном залоге — основной стандарт реферирования планируемой диссертации.'
+              });
+              i = k;
+              continue;
+            }
+          } else if (j < words.length) {
+            span.push(words[j]);
+            const v1 = words[j].lower;
+            const hasNot = span.some(x => x.lower === 'not');
+            assignSpan(span, {
+              cls: 'vp-fut-act',
+              tense: hasNot ? 'Future Simple Active (отрицание)' : 'Future Simple Active',
+              formula: hasNot ? 'will + not + V1' : 'will + V1',
+              base: `Инфинитив: to ${v1}`,
+              why: 'Будущее время в действительном залоге — описывает планируемые действия, задачи и эффекты исследования.'
+            });
+            i = j;
+            continue;
+          }
+        }
+
+        // 2. PRESENT SIMPLE PASSIVE: is / are / am + [adv...] + V3
+        if (w0.lower === 'is' || w0.lower === 'are' || w0.lower === 'am') {
+          const span = [w0];
+          let j = i + 1;
+          while (j < words.length && ADVERB_BRIDGE.has(words[j].lower)) {
+            span.push(words[j]);
+            j++;
+          }
+          if (j < words.length && isLikelyV3(words[j].lower) && !NON_VERB_ED.has(words[j].lower)) {
+            span.push(words[j]);
+            const v3 = words[j].lower;
+            const base = (DICT[v3] && DICT[v3].base) || v3.replace(/ied$/, 'y').replace(/ed$/, '');
+            assignSpan(span, {
+              cls: 'vp-pres-pas',
+              tense: 'Present Simple Passive',
+              formula: `${w0.lower} + V3 (-ed)`,
+              base: `Инфинитив: to ${base}`,
+              why: 'Настоящее время в страдательном залоге — академический стандарт аннотации и описания предмета работы.'
+            });
+            i = j;
+            continue;
+          }
+        }
+
+        // 3. PRESENT SIMPLE ACTIVE (key verbs from Introduction)
+        if (['focuses', 'lies', 'guarantees', 'fail'].includes(w0.lower)) {
+          const base = (DICT[w0.lower] && DICT[w0.lower].base) || w0.lower;
+          assignSpan([w0], {
+            cls: 'vp-pres-act',
+            tense: 'Present Simple Active',
+            formula: w0.lower === 'fail' ? 'V1 (мн.ч.)' : 'V-s / V-es (3-е л. ед.ч.)',
+            base: `Инфинитив: to ${base}`,
+            why: 'Настоящее простое время — используется во введении для описания предмета, актуальности и общих фактов.'
+          });
+        }
+      }
+      return map;
+    }
+
+    function detectClicheIndices(sentenceText, tokens) {
+      const set = new Set();
+      const lowerText = sentenceText.toLowerCase().replace(/’/g, "'");
+      CLICHES.forEach(phrase => {
+        let pos = lowerText.indexOf(phrase);
+        while (pos !== -1) {
+          const endPos = pos + phrase.length;
+          tokens.forEach(t => {
+            if (t.type === 'word' && t.start >= pos && t.end <= endPos) {
+              set.add(t.idx);
+            }
+          });
+          pos = lowerText.indexOf(phrase, pos + 1);
+        }
+      });
+      return set;
+    }
+
+    function getExceptionInfo(wordRaw) {
+      const low = (wordRaw || '').toLowerCase().replace(/’/g, "'");
+      for (const irr of IRREGULAR_VERBS) {
+        if (irr.keys.includes(low)) {
+          return {
+            title: `Неправильный глагол: ${irr.forms}`,
+            body: `${irr.ru}. ${irr.note}`
+          };
+        }
+      }
+      for (const exc of ACADEMIC_EXCEPTIONS) {
+        if (exc.keys.includes(low)) {
+          return {
+            title: `${exc.cat} (${exc.word})`,
+            body: exc.note
+          };
+        }
+      }
+      return null;
+    }
+
+    function lookupWordLocal(wordRaw) {
+      const low = (wordRaw || '').toLowerCase().replace(/’/g, "'");
+      if (DICT[low]) return DICT[low];
+      if (state.wordCache[low]) return state.wordCache[low];
+      // Try simple plural / singular normalization
+      if (low.endsWith('s') && DICT[low.slice(0, -1)]) {
+        const base = DICT[low.slice(0, -1)];
+        return { ...base, base: low.slice(0, -1) };
+      }
+      return null;
+    }
+
+    // =========================================================================
+    // 4. APPLICATION STATE & DOCUMENT STORAGE
+    // =========================================================================
+    const DEFAULT_DOC_ID = 'doc_dissertation_v4';
+
+    function buildDefaultDoc() {
+      return {
+        id: DEFAULT_DOC_ID,
+        title: 'Диссертация: Индустрия 4.0 (Аннотация + Реферирование)',
+        isDefault: true,
+        sections: JSON.parse(JSON.stringify(SECTIONS))
+      };
+    }
+
+    let state = {
+      mode: 'reader',
+      docs: [],
+      activeDocId: localStorage.getItem('ae_activeDocId') || DEFAULT_DOC_ID,
+      section: 'all',
+      theme: localStorage.getItem('ae_theme') || 'light',
+      fontSize: parseInt(localStorage.getItem('ae_fontSize') || '18', 10),
+      fontFamily: localStorage.getItem('ae_fontFamily') || 'serif',
+      speechRate: parseFloat(localStorage.getItem('ae_speechRate') || '1.0'),
+      voiceAccent: localStorage.getItem('ae_voiceAccent') || 'auto',
+      geminiApiKey: localStorage.getItem('ae_geminiApiKey') || '',
+      cachedVoices: [],
+      isSpeaking: false,
+      activeSpeakBtn: null,
+      grammarOn: false,
+      clicheOn: false,
+      allTransOn: false,
+      editMode: false,
+      editingSid: null,
+      undoStack: [],
+      savedWords: JSON.parse(localStorage.getItem('ae_savedWords') || '[]'),
+      wordCache: JSON.parse(localStorage.getItem('ae_wordCache') || '{}'),
+      vocabDeck: 'top25',
+      trainerMode: 'cards',
+      cardIdx: 0,
+      quizScore: 0,
+      quizCurrent: null,
+      activePopWord: null
+    };
+    if (![0.5, 0.75, 1, 1.25].includes(state.speechRate)) state.speechRate = 1.0;
+          state.docs = stored;
+        } else {
+          state.docs = [buildDefaultDoc()];
+        }
+      } catch (e) {
+        state.docs = [buildDefaultDoc()];
+      }
+      if (!state.docs.some(d => d.id === state.activeDocId)) {
+        state.activeDocId = state.docs[0].id;
+      }
+    }
+
+    function saveDocs() {
+      localStorage.setItem('ae_docs_v2', JSON.stringify(state.docs));
+      localStorage.setItem('ae_activeDocId', state.activeDocId);
+    }
+
+    function getActiveDoc() {
+      return state.docs.find(d => d.id === state.activeDocId) || state.docs[0];
+    }
+
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById('toast-box');
+      document.getElementById('toast-msg').textContent = msg;
+      box.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => box.classList.add('hidden'), 3000);
+    }
+
+    function openConfirmModal(title, msg, onConfirm) {
+      document.getElementById('confirm-title').textContent = title;
+      document.getElementById('confirm-msg').textContent = msg;
+      const btn = document.getElementById('confirm-ok-btn');
+      btn.onclick = () => { closeConfirmModal(); onConfirm(); };
+      document.getElementById('confirm-modal').classList.remove('hidden');
+    }
+
+    function closeConfirmModal() {
+      document.getElementById('confirm-modal').classList.add('hidden');
+    }
+
+    // =========================================================================
+    // 4B. GEMINI API HELPER (EXPONENTIAL BACKOFF + SAFE JSON + FALLBACK)
+    // =========================================================================
+    function safeParseJson(rawText) {
+      if (!rawText || typeof rawText !== 'string') throw new Error('Empty JSON text');
+      const cleaned = rawText.trim()
+        .replace(/^```(?:json)?\s*/i, '')
+        .replace(/\s*```$/i, '')
+        .trim();
+      try {
+        return JSON.parse(cleaned);
+      } catch (_) {
+        const arrMatch = cleaned.match(/\[[\s\S]*\]/);
+        if (arrMatch) {
+          try { return JSON.parse(arrMatch[0]); } catch (__) {}
+        }
+        const objMatch = cleaned.match(/\{[\s\S]*\}/);
+        if (objMatch) {
+          try { return JSON.parse(objMatch[0]); } catch (__) {}
+        }
+        throw new Error('Invalid JSON response');
+      }
+    }
+
+    function detectSentenceGrammarTag(sentence) {
+      const s = (sentence || '').trim();
+      if (!s) return 'Academic English';
+      try {
+        const toks = tokenizeSentence(s);
+        const vpMap = detectVerbPhrases(toks);
+        const vps = Object.values(vpMap || {});
+        if (vps.length > 0) {
+          const clsPriority = ['vp-fut-pas', 'vp-fut-act', 'vp-pres-pas', 'vp-pres-act'];
+          for (const c of clsPriority) {
+            const found = vps.find(v => v.cls === c);
+            if (found && found.tense) return found.tense;
+          }
+          if (vps[0].tense) return vps[0].tense;
+        }
+      } catch (_) {}
+
+      if (/\bwill\s+(?:not\s+)?be\s+[a-z]+(?:ed|en|wn|ht|pt|lt|de|ne)\b/i.test(s)) return 'Future Simple Passive';
+      if (/\bwill\s+(?:not\s+)?[a-z]{2,}\b/i.test(s)) return 'Future Simple Active';
+      if (/\b(?:has|have)\s+(?:not\s+)?been\s+[a-z]+(?:ed|en)\b/i.test(s)) return 'Present Perfect Passive';
+      if (/\b(?:has|have)\s+(?:not\s+)?[a-z]+(?:ed|en|wn|ht)\b/i.test(s)) return 'Present Perfect';
+      if (/\b(?:was|were)\s+(?:not\s+)?[a-z]+(?:ed|en|wn|ht)\b/i.test(s)) return 'Past Simple Passive';
+      if (/\b(?:is|are|am)\s+(?:not\s+)?[a-z]+(?:ed|en|wn|ht)\b/i.test(s)) return 'Present Simple Passive';
+      if (/\b(?:can|could|may|might|must|should)\s+(?:not\s+)?be\s+[a-z]+(?:ed|en)\b/i.test(s)) return 'Modal Passive';
+      return 'Present Simple Active';
+    }
+
+    async function fallbackTranslateText(text) {
+      const q = (text || '').trim();
+      if (!q) return '';
+
+      try {
+        const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=ru&dt=t&q=${encodeURIComponent(q)}`;
+        const res = await fetch(url);
+        if (res.ok) {
+          const data = await res.json();
+          if (Array.isArray(data) && Array.isArray(data[0])) {
+            const joined = data[0].map(seg => (Array.isArray(seg) ? seg[0] : '')).join('').trim();
+            if (joined) return joined;
+          }
+        }
+      } catch (_) {}
+
+      try {
+        const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(q.slice(0, 480))}&langpair=en|ru`;
+        const res = await fetch(url);
+        if (res.ok) {
+          const data = await res.json();
+          const tr = data?.responseData?.translatedText;
+          if (tr && !/MYMEMORY WARNING/i.test(tr)) return tr.trim();
+        }
+      } catch (_) {}
+
+      throw new Error('All translation providers unavailable');
+    }
+
+    async function fallbackStructuredResponse(userPrompt, responseSchema) {
+      if (responseSchema && responseSchema.type === 'ARRAY') {
+        const sentences = [];
+        const lineRe = /^\s*\d+\.\s+(.+)$/gm;
+        let m;
+        while ((m = lineRe.exec(userPrompt)) !== null) {
+          sentences.push(m[1].trim());
+        }
+        if (sentences.length === 0) throw new Error('No sentences extracted');
+        const results = [];
+        for (let i = 0; i < sentences.length; i += 3) {
+          const slice = sentences.slice(i, i + 3);
+          const translatedSlice = await Promise.all(slice.map(async (en) => {
+            const ru = await fallbackTranslateText(en);
+            return { ru, tag: detectSentenceGrammarTag(en) };
+          }));
+          results.push(...translatedSlice);
+        }
+        return results;
+      }
+
+      const props = responseSchema?.properties || {};
+      if (props.ru && props.tag) {
+        let target = '';
+        const explicitMatch = userPrompt.match(/(?:sentence|text)\s*:\s*["“]?([^\n"”]+)["”]?/i);
+        const quotedMatch = userPrompt.match(/["“]([^"”]{5,})["”]/);
+        if (explicitMatch) target = explicitMatch[1].trim();
+        else if (quotedMatch) target = quotedMatch[1].trim();
+        else {
+          const nonEmpty = userPrompt.split('\n').map(l => l.trim()).filter(Boolean);
+          target = nonEmpty[nonEmpty.length - 1] || userPrompt;
+        }
+        const ru = await fallbackTranslateText(target);
+        return { ru, tag: detectSentenceGrammarTag(target) };
+      }
+
+      let word = '';
+      const wordExplicit = userPrompt.match(/word\s*[:=]?\s*["“']?([A-Za-z][A-Za-z'-]*)["”']?/i);
+      const wordQuoted = userPrompt.match(/["“']([A-Za-z][A-Za-z'-]*)["”']/);
+      word = (wordExplicit && wordExplicit[1]) || (wordQuoted && wordQuoted[1]) || '';
+      if (!word) {
+        const tokens = userPrompt.match(/[A-Za-z][A-Za-z'-]*/g) || [];
+        word = tokens[tokens.length - 1] || '';
+      }
+      const ru = await fallbackTranslateText(word);
+      const low = word.toLowerCase();
+      let pos = 'Академическая лексика';
+      if (/(tion|sion|ment|ness|ity|ship|ance|ence|ism|logy)$/i.test(low)) pos = 'Существительное';
+      else if (/ly$/i.test(low) && low.length > 4) pos = 'Наречие';
+      else if (/(ive|al|ic|ous|able|ible|ary|ory|ful|less)$/i.test(low)) pos = 'Прилагательное';
+      else if (/(ize|ise|ify|ate)$/i.test(low)) pos = 'Глагол';
+      else if (/(ing|ed)$/i.test(low)) pos = 'Глагол / Причастие';
+      return { ru, pos, ipa: '', base: low, exc: '' };
+    }
+
+    async function callGeminiStructured(userPrompt, systemPrompt, responseSchema) {
+      const apiKey = state.geminiApiKey || "";
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+      const attemptGemini = async (useSchema) => {
+        const genConfig = { responseMimeType: "application/json" };
+        if (useSchema && responseSchema) genConfig.responseSchema = responseSchema;
+        const finalSystem = useSchema
+          ? systemPrompt
+          : `${systemPrompt} Return ONLY valid JSON matching the requested structure without markdown code fences.`;
+
+        const payload = {
+          contents: [{ parts: [{ text: userPrompt }] }],
+          systemInstruction: { parts: [{ text: finalSystem }] },
+          generationConfig: genConfig
+        };
+
+        let delay = 1000;
+        for (let attempt = 0; attempt < 4; attempt++) {
+          const res = await fetch(apiUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+
+          if (!res.ok) {
+            if (res.status === 400 || res.status === 401 || res.status === 403 || res.status === 404) {
+              const err = new Error('HTTP ' + res.status);
+              err.status = res.status;
+              throw err;
+            }
+            if (attempt === 3) throw new Error('HTTP ' + res.status);
+            await new Promise(r => setTimeout(r, delay));
+            delay *= 2;
+            continue;
+          }
+
+          const data = await res.json();
+          const parts = data?.candidates?.[0]?.content?.parts || [];
+          const outputParts = parts.filter(p => typeof p.text === 'string' && !p.thought);
+          const text = outputParts.length > 0
+            ? outputParts.map(p => p.text).join('')
+            : (parts[parts.length - 1]?.text || '');
+
+          if (!text) throw new Error('Empty response');
+          return safeParseJson(text);
+        }
+      };
+
+      try {
+        try {
+          return await attemptGemini(true);
+        } catch (err) {
+          if (err && (err.status === 400 || err.message === 'Invalid JSON response')) {
+            return await attemptGemini(false);
+          }
+          throw err;
+        }
+      } catch (geminiErr) {
+        return await fallbackStructuredResponse(userPrompt, responseSchema);
+      }
+    }
+
+    function splitTextToParagraphs(rawText) {
+      const paras = rawText.trim().split(/\n\s*\n+/).map(p => p.trim()).filter(Boolean);
+      const abbrRe = /\b(et al|e\.g|i\.e|vs|etc|Fig|Figs|Eq|Dr|Prof|Mr|Mrs|Ms|No|Vol|pp|Inc|Ltd|U\.S|U\.K|St)\./gi;
+      return paras.map(p => {
+        const clean = p.replace(/\s+/g, ' ');
+        const masked = clean
+          .replace(abbrRe, (m) => m.slice(0, -1) + '\u0000')
+          .replace(/\b([A-Z])\.(?=\s+[A-Z])/g, '$1\u0000');
+        const parts = masked.match(/[^.!?]+(?:[.!?]+(?=\s|$)|$)/g) || [masked];
+        return parts
+          .map(s => s.replace(/\u0000/g, '.').trim())
+          .filter(Boolean);
+      });
+    }
+
+    // =========================================================================
+    // 5. DOCUMENT LIBRARY, INSERT MODAL, BULK EDIT & UNDO
+    // =========================================================================
+    function renderDocSelector() {
+      const sel = document.getElementById('doc-selector');
+      sel.innerHTML = state.docs.map(d =>
+        `<option value="${d.id}" ${d.id === state.activeDocId ? 'selected' : ''}>${escapeHtml(d.title)}</option>`
+      ).join('');
+      const active = getActiveDoc();
+      document.getElementById('btn-doc-delete-label').textContent = active.isDefault ? 'Сбросить' : 'Удалить';
+    }
+
+    function renderSectionPills() {
+      const doc = getActiveDoc();
+      const cont = document.getElementById('section-pills-container');
+      let html = `<button onclick="filterSection('all')" data-sec="all" class="sec-pill px-2.5 py-1 rounded-full text-xs font-medium whitespace-nowrap transition-all">Все разделы</button>`;
+      doc.sections.forEach(s => {
+        const shortTitle = s.title.length > 22 ? s.title.slice(0, 20) + '…' : s.title;
+        html += `<button onclick="filterSection('${s.id}')" data-sec="${s.id}" class="sec-pill px-2.5 py-1 rounded-full text-xs font-medium whitespace-nowrap transition-all">${escapeHtml(shortTitle)}</button>`;
+      });
+      cont.innerHTML = html;
+      updateSectionPillsUI();
+    }
+
+    function updateSectionPillsUI() {
+      document.querySelectorAll('.sec-pill').forEach(btn => {
+        const active = btn.dataset.sec === state.section;
+        btn.style.backgroundColor = active ? 'var(--accent)' : 'var(--bg-subtle)';
+        btn.style.color = active ? '#ffffff' : 'var(--text-secondary)';
+      });
+    }
+
+    function filterSection(secId) {
+      state.section = secId;
+      updateSectionPillsUI();
+      renderReader();
+    }
+
+    function selectDoc(docId) {
+      state.activeDocId = docId;
+      state.section = 'all';
+      state.undoStack = [];
+      state.editingSid = null;
+      saveDocs();
+      renderDocSelector();
+      renderSectionPills();
+      renderReader();
+      updateUndoUI();
+    }
+
+    function deleteOrResetDoc() {
+      const doc = getActiveDoc();
+      if (doc.isDefault) {
+        openConfirmModal(
+          'Восстановить исходный текст диссертации?',
+          'Все ваши правки в базовом документе диссертации будут сброшены к оригинальной версии v4.',
+          () => {
+            const idx = state.docs.findIndex(d => d.id === DEFAULT_DOC_ID);
+            state.docs[idx] = buildDefaultDoc();
+            state.section = 'all';
+            state.undoStack = [];
+            saveDocs();
+            renderSectionPills();
+            renderReader();
+            showToast('Исходный текст диссертации восстановлен');
+          }
+        );
+      } else {
+        openConfirmModal(
+          'Удалить документ?',
+          `Документ «${doc.title}» будет удалён без возможности восстановления.`,
+          () => {
+            state.docs = state.docs.filter(d => d.id !== doc.id);
+            state.activeDocId = state.docs[0].id;
+            state.section = 'all';
+            saveDocs();
+            renderDocSelector();
+            renderSectionPills();
+            renderReader();
+            showToast('Документ удалён');
+          }
+        );
+      }
+    }
+
+    function openInsertModal() {
+      document.getElementById('insert-title').value = '';
+      document.getElementById('insert-en').value = '';
+      document.getElementById('insert-ru').value = '';
+      document.getElementById('insert-progress').classList.add('hidden');
+      document.getElementById('insert-modal').classList.remove('hidden');
+      toggleInsertModeUI();
+    }
+
+    function closeInsertModal() {
+      document.getElementById('insert-modal').classList.add('hidden');
+    }
+
+    function toggleInsertModeUI() {
+      const mode = document.querySelector('input[name="insert-mode"]:checked').value;
+      document.getElementById('insert-title-label').textContent =
+        mode === 'new' ? 'Название нового документа' : 'Название нового раздела (необязательно)';
+    }
+
+    async function pasteFromClipboard() {
+      try {
+        const text = await navigator.clipboard.readText();
+        if (text) {
+          document.getElementById('insert-en').value = text;
+          showToast('Текст вставлен из буфера обмена');
+        } else {
+          showToast('Буфер обмена пуст');
+        }
+      } catch (e) {
+        showToast('Нажмите Ctrl+V (или Cmd+V) в текстовом поле для вставки');
+        document.getElementById('insert-en').focus();
+      }
+    }
+
+    async function submitInsertModal(withAI) {
+      const mode = document.querySelector('input[name="insert-mode"]:checked').value;
+      const titleInput = document.getElementById('insert-title').value.trim();
+      const enRaw = document.getElementById('insert-en').value.trim();
+      const ruRaw = document.getElementById('insert-ru').value.trim();
+
+      if (!enRaw) {
+        showToast('Вставьте английский текст');
+        return;
+      }
+
+      const enParas = splitTextToParagraphs(enRaw);
+      const ruParas = ruRaw ? splitTextToParagraphs(ruRaw) : [];
+
+      let paragraphs = enParas.map((sents, pIdx) =>
+        sents.map((en, sIdx) => ({
+          en,
+          ru: (ruParas[pIdx] && ruParas[pIdx][sIdx]) ? ruParas[pIdx][sIdx] : '',
+          tag: detectSentenceGrammarTag(en)
+        }))
+      );
+
+      let translationFailed = false;
+      if (withAI) {
+        const flatSents = [];
+        paragraphs.forEach((p, pi) => p.forEach((s, si) => { if (!s.ru) flatSents.push({ pi, si, en: s.en }); }));
+
+        if (flatSents.length > 0) {
+          const prog = document.getElementById('insert-progress');
+          const progTxt = document.getElementById('insert-progress-text');
+          const btnAI = document.getElementById('btn-save-with-ai');
+          const btnNo = document.getElementById('btn-save-no-ai');
+          prog.classList.remove('hidden');
+          btnAI.disabled = true;
+          btnNo.disabled = true;
+
+          try {
+            const chunkSize = 8;
+            for (let i = 0; i < flatSents.length; i += chunkSize) {
+              const chunk = flatSents.slice(i, i + chunkSize);
+              progTxt.textContent = `Переводим предложения (${Math.min(i + chunkSize, flatSents.length)} из ${flatSents.length})...`;
+              const prompt = `Translate each academic English sentence into precise academic Russian and identify its main English tense/voice tag (e.g., "Present Simple Passive", "Future Simple Active", "Present Perfect"). Return a JSON array of objects in the exact same order.\nSentences:\n` +
+                chunk.map((c, idx) => `${idx + 1}. ${c.en}`).join('\n');
+              const schema = {
+                type: "ARRAY",
+                items: {
+                  type: "OBJECT",
+                  properties: {
+                    ru: { type: "STRING" },
+                    tag: { type: "STRING" }
+                  },
+                  required: ["ru", "tag"]
+                }
+              };
+              const translated = await callGeminiStructured(
+                prompt,
+                "You are an expert academic English-Russian translator and linguist.",
+                schema
+              );
+              const list = Array.isArray(translated)
+                ? translated
+                : (Object.values(translated || {}).find(Array.isArray) || []);
+
+              chunk.forEach((c, idx) => {
+                if (list[idx] && list[idx].ru) {
+                  paragraphs[c.pi][c.si].ru = list[idx].ru;
+                  paragraphs[c.pi][c.si].tag = list[idx].tag || detectSentenceGrammarTag(c.en);
+                }
+              });
+            }
+          } catch (err) {
+            translationFailed = true;
+          } finally {
+            prog.classList.add('hidden');
+            btnAI.disabled = false;
+            btnNo.disabled = false;
+          }
+        }
+      }
+
+      if (mode === 'new') {
+        const newDoc = {
+          id: 'doc_' + Date.now(),
+          title: titleInput || `Новый текст (${new Date().toLocaleDateString('ru-RU')})`,
+          isDefault: false,
+          sections: [{
+            id: 'sec_' + Date.now(),
+            title: titleInput || 'Текст для изучения',
+            subtitle: 'Пользовательский документ • Нажмите на слово или RU для разбора',
+            paragraphs
+          }]
+        };
+        state.docs.push(newDoc);
+        state.activeDocId = newDoc.id;
+        state.section = 'all';
+      } else {
+        pushUndo();
+        const doc = getActiveDoc();
+        doc.sections.push({
+          id: 'sec_' + Date.now(),
+          title: titleInput || `Добавленный раздел (${doc.sections.length + 1})`,
+          subtitle: 'Добавлено пользователем',
+          paragraphs
+        });
+      }
+
+      saveDocs();
+      closeInsertModal();
+      renderDocSelector();
+      renderSectionPills();
+      renderReader();
+      if (translationFailed) {
+        showToast('Сохранено без перевода — нажмите RU или «✨ Перевести (ИИ)»');
+      } else {
+        showToast(withAI ? 'Текст добавлен и переведён!' : 'Текст успешно добавлен!');
+      }
+    }
+
+    function pushUndo() {
+      const doc = getActiveDoc();
+      state.undoStack.push(JSON.stringify(doc.sections));
+      if (state.undoStack.length > 20) state.undoStack.shift();
+      updateUndoUI();
+    }
+
+    function undoLastAction() {
+      if (!state.undoStack.length) return;
+      const doc = getActiveDoc();
+      doc.sections = JSON.parse(state.undoStack.pop());
+      state.editingSid = null;
+      saveDocs();
+      renderSectionPills();
+      renderReader();
+      updateUndoUI();
+      showToast('Последнее изменение отменено');
+    }
+
+    function updateUndoUI() {
+      const btn = document.getElementById('btn-undo');
+      if (btn) btn.disabled = state.undoStack.length === 0;
+    }
+
+    function toggleEditMode() {
+      state.editMode = !state.editMode;
+      state.editingSid = null;
+      const btn = document.getElementById('btn-edit-mode');
+      btn.style.backgroundColor = state.editMode ? 'var(--accent-soft)' : 'transparent';
+      btn.style.borderColor = state.editMode ? 'var(--accent)' : 'var(--border-color)';
+      btn.style.color = state.editMode ? 'var(--accent)' : 'var(--text-main)';
+      document.getElementById('edit-mode-bar').classList.toggle('hidden', !state.editMode);
+      updateUndoUI();
+      renderReader();
+    }
+
+    function openBulkEditModal() {
+      const doc = getActiveDoc();
+      const lines = [];
+      doc.sections.forEach(sec => {
+        if (sec.headingSentence) lines.push(sec.headingSentence.en);
+        sec.paragraphs.forEach(p => lines.push(p.map(s => s.en).join(' ')));
+      });
+      document.getElementById('bulk-edit-textarea').value = lines.join('\n\n');
+      document.getElementById('bulk-edit-modal').classList.remove('hidden');
+    }
+
+    function closeBulkEditModal() {
+      document.getElementById('bulk-edit-modal').classList.add('hidden');
+    }
+
+    function saveBulkEdit() {
+      const raw = document.getElementById('bulk-edit-textarea').value.trim();
+      pushUndo();
+      const doc = getActiveDoc();
+
+      const existingMap = {};
+      doc.sections.forEach(sec => {
+        if (sec.headingSentence) existingMap[sec.headingSentence.en] = sec.headingSentence;
+        sec.paragraphs.forEach(p => p.forEach(s => { existingMap[s.en] = s; }));
+      });
+
+      const enParas = raw ? splitTextToParagraphs(raw) : [];
+      const newParas = enParas.map(sents => sents.map(en => {
+        if (existingMap[en]) return { ...existingMap[en] };
+        return { en, ru: '', tag: detectSentenceGrammarTag(en) };
+      }));
+
+      doc.sections = [{
+        id: 'sec_bulk_' + Date.now(),
+        title: doc.title,
+        subtitle: 'Отредактировано сплошным текстом',
+        paragraphs: newParas
+      }];
+      state.section = 'all';
+      saveDocs();
+      closeBulkEditModal();
+      renderSectionPills();
+      renderReader();
+      showToast('Текст обновлён');
+    }
+
+    function confirmClearDoc() {
+      openConfirmModal(
+        'Очистить весь текст?',
+        'Все абзацы в текущем документе будут удалены. Вы сможете вернуть их кнопкой «↩️ Отменить».',
+        () => {
+          pushUndo();
+          const doc = getActiveDoc();
+          doc.sections = [{
+            id: 'sec_empty_' + Date.now(),
+            title: doc.title,
+            subtitle: 'Документ очищен — нажмите «➕ Вставить текст»',
+            paragraphs: []
+          }];
+          state.section = 'all';
+          saveDocs();
+          renderSectionPills();
+          renderReader();
+          showToast('Текст очищен');
+        }
+      );
+    }
+
+    function startInlineEdit(sid) {
+      state.editingSid = sid;
+      renderReader();
+    }
+
+    function cancelInlineEdit() {
+      state.editingSid = null;
+      renderReader();
+    }
+
+    function saveInlineEdit(secIdx, pIdx, sIdx) {
+      const enVal = document.getElementById('inline-en').value.trim();
+      const ruVal = document.getElementById('inline-ru').value.trim();
+      const tagVal = document.getElementById('inline-tag').value.trim() || detectSentenceGrammarTag(enVal);
+      if (!enVal) return;
+      pushUndo();
+      const doc = getActiveDoc();
+      if (pIdx === -1) {
+        doc.sections[secIdx].headingSentence = { en: enVal, ru: ruVal, tag: tagVal };
+      } else {
+        doc.sections[secIdx].paragraphs[pIdx][sIdx] = { en: enVal, ru: ruVal, tag: tagVal };
+      }
+      state.editingSid = null;
+      saveDocs();
+      renderReader();
+      showToast('Предложение сохранено');
+    }
+
+    function insertSentenceAfter(secIdx, pIdx, sIdx) {
+      pushUndo();
+      const doc = getActiveDoc();
+      const newSent = { en: 'New English sentence here.', ru: '', tag: '' };
+      doc.sections[secIdx].paragraphs[pIdx].splice(sIdx + 1, 0, newSent);
+      const secId = doc.sections[secIdx].id;
+      state.editingSid = `${secId}_p${pIdx}_s${sIdx + 1}`;
+      saveDocs();
+      renderReader();
+    }
+
+    function deleteSentence(secIdx, pIdx, sIdx) {
+      pushUndo();
+      const doc = getActiveDoc();
+      doc.sections[secIdx].paragraphs[pIdx].splice(sIdx, 1);
+      if (doc.sections[secIdx].paragraphs[pIdx].length === 0) {
+        doc.sections[secIdx].paragraphs.splice(pIdx, 1);
+      }
+      saveDocs();
+      renderReader();
+      showToast('Предложение удалено (можно отменить)');
+    }
+
+    function deleteParagraph(secIdx, pIdx) {
+      pushUndo();
+      const doc = getActiveDoc();
+      doc.sections[secIdx].paragraphs.splice(pIdx, 1);
+      saveDocs();
+      renderReader();
+      showToast('Абзац удалён (можно отменить)');
+    }
+
+    function addParagraphToSection(secIdx) {
+      pushUndo();
+      const doc = getActiveDoc();
+      doc.sections[secIdx].paragraphs.push([{ en: 'New paragraph sentence.', ru: '', tag: '' }]);
+      const pIdx = doc.sections[secIdx].paragraphs.length - 1;
+      state.editingSid = `${doc.sections[secIdx].id}_p${pIdx}_s0`;
+      saveDocs();
+      renderReader();
+    }
+
+    // =========================================================================
+    // 6. APPEARANCE & STUDY TOGGLES
+    // =========================================================================
+    function switchMode(mode) {
+      state.mode = mode;
+      closePopover();
+      ['reader', 'grammar', 'vocab'].forEach(m => {
+        document.getElementById('view-' + m).classList.toggle('hidden', m !== mode);
+        const tab = document.getElementById('tab-' + m);
+        tab.style.backgroundColor = m === mode ? 'var(--bg-surface)' : 'transparent';
+        tab.style.color = m === mode ? 'var(--accent)' : 'var(--text-secondary)';
+        tab.style.boxShadow = m === mode ? '0 1px 2px rgba(0,0,0,0.06)' : 'none';
+      });
+      document.getElementById('reader-toolbar').classList.toggle('hidden', mode !== 'reader');
+      document.getElementById('doc-library-bar').classList.toggle('hidden', mode !== 'reader');
+      document.getElementById('grammar-legend').classList.toggle('hidden', mode !== 'reader' || !state.grammarOn);
+      if (mode === 'vocab') renderVocab();
+    }
+
+    function toggleGrammarHighlight() {
+      state.grammarOn = !state.grammarOn;
+      const btn = document.getElementById('btn-grammar-hl');
+      btn.style.backgroundColor = state.grammarOn ? 'var(--accent-soft)' : 'transparent';
+      btn.style.borderColor = state.grammarOn ? 'var(--accent)' : 'var(--border-color)';
+      btn.style.color = state.grammarOn ? 'var(--accent)' : 'var(--text-main)';
+      document.getElementById('grammar-legend').classList.toggle('hidden', !state.grammarOn);
+      applyReaderClasses();
+    }
+
+    function toggleClicheHighlight() {
+      state.clicheOn = !state.clicheOn;
+      const btn = document.getElementById('btn-cliche-hl');
+      btn.style.backgroundColor = state.clicheOn ? 'rgba(16, 185, 129, 0.14)' : 'transparent';
+      btn.style.borderColor = state.clicheOn ? '#10b981' : 'var(--border-color)';
+      btn.style.color = state.clicheOn ? '#059669' : 'var(--text-main)';
+      applyReaderClasses();
+    }
+
+    function toggleAllTranslations() {
+      state.allTransOn = !state.allTransOn;
+      const btn = document.getElementById('btn-all-trans');
+      btn.style.backgroundColor = state.allTransOn ? 'var(--accent-soft)' : 'transparent';
+      btn.style.borderColor = state.allTransOn ? 'var(--accent)' : 'var(--border-color)';
+      btn.style.color = state.allTransOn ? 'var(--accent)' : 'var(--text-main)';
+      document.querySelectorAll('.sent-trans-box').forEach(el => el.classList.toggle('open', state.allTransOn));
+      document.querySelectorAll('.ru-trigger').forEach(el => el.classList.toggle('open', state.allTransOn));
+    }
+
+    function applyReaderClasses() {
+      const paper = document.getElementById('paper-container');
+      paper.classList.toggle('edit-mode-active', state.editMode);
+      paper.classList.toggle('grammar-on', state.grammarOn);
+      paper.classList.toggle('cliche-on', state.clicheOn);
+      paper.classList.toggle('font-serif-reader', state.fontFamily === 'serif');
+      paper.classList.toggle('font-sans-reader', state.fontFamily === 'sans');
+      paper.style.fontSize = state.fontSize + 'px';
+      document.getElementById('btn-font-family').textContent = state.fontFamily === 'serif' ? 'Serif' : 'Sans';
+    }
+
+    function setTheme(theme) {
+      state.theme = theme;
+      localStorage.setItem('ae_theme', theme);
+      document.body.setAttribute('data-theme', theme);
+      ['light', 'sepia', 'dark'].forEach(t => {
+        const el = document.getElementById('th-' + t);
+        el.style.backgroundColor = t === theme ? 'var(--bg-surface)' : 'transparent';
+      });
+    }
+
+    function changeFontSize(delta) {
+      state.fontSize = Math.max(14, Math.min(24, state.fontSize + delta));
+      localStorage.setItem('ae_fontSize', state.fontSize);
+      applyReaderClasses();
+    }
+
+    function toggleFontFamily() {
+      state.fontFamily = state.fontFamily === 'serif' ? 'sans' : 'serif';
+      localStorage.setItem('ae_fontFamily', state.fontFamily);
+      applyReaderClasses();
+    }
+
+    // =========================================================================
+    // 7. RENDER READER
+    // =========================================================================
+    function renderReader() {
+      const container = document.getElementById('paper-container');
+      sentenceStore = {};
+      const doc = getActiveDoc();
+      let html = '';
+      let hasUntranslated = false;
+
+      const visibleSections = state.section === 'all'
+        ? doc.sections
+        : doc.sections.filter(s => s.id === state.section);
+
+      if (!visibleSections.length || visibleSections.every(s => !s.paragraphs.length && !s.headingSentence)) {
+        html = `
+          <div class="text-center py-12 font-sans-reader">
+            <div class="text-3xl mb-3">📄</div>
+            <p class="text-sm font-medium mb-4" style="color: var(--text-secondary);">В этом документе пока нет текста.</p>
+            <button onclick="openInsertModal()" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-white" style="background-color: var(--accent);">➕ Вставить английский текст</button>
+          </div>`;
+        container.innerHTML = html;
+        applyReaderClasses();
+        return;
+      }
+
+      visibleSections.forEach((sec, vIdx) => {
+        const secIdx = doc.sections.indexOf(sec);
+        if (vIdx > 0) {
+          html += `<hr class="my-8" style="border-color: var(--border-color);" />`;
+        }
+
+        html += `<div class="mb-6">`;
+        html += `<div class="font-sans-reader mb-4">`;
+        html += `<h2 class="text-xl sm:text-2xl font-bold tracking-tight">${escapeHtml(sec.title)}</h2>`;
+        if (sec.subtitle) html += `<p class="text-xs sm:text-sm mt-0.5" style="color: var(--text-muted);">${escapeHtml(sec.subtitle)}</p>`;
+        if (sec.meta) html += `<div class="mt-3 px-3.5 py-2 rounded-lg text-xs border" style="background-color: var(--bg-subtle); border-color: var(--border-color); color: var(--text-secondary);">${escapeHtml(sec.meta)}</div>`;
+        if (sec.bibCard) html += `<div class="mt-3 px-3.5 py-2.5 rounded-lg text-xs border" style="background-color: var(--bg-subtle); border-color: var(--border-color); color: var(--text-secondary);">${escapeHtml(sec.bibCard)}</div>`;
+        html += `</div>`;
+
+        if (sec.headingSentence) {
+          const sid = `${sec.id}_h`;
+          if (!sec.headingSentence.ru) hasUntranslated = true;
+          html += `<div class="mb-4 font-semibold">${renderSentenceHTML(sid, sec.headingSentence, secIdx, -1, 0)}</div>`;
+        }
+
+        sec.paragraphs.forEach((para, pIdx) => {
+          html += `<div class="para-block mb-4">`;
+          html += `
+            <div class="para-edit-bar items-center justify-between mb-2 pb-1.5 border-b text-[11px] font-sans-reader" style="border-color: var(--border-color); color: var(--text-muted);">
+              <span>Абзац ${pIdx + 1}</span>
+              <button onclick="deleteParagraph(${secIdx}, ${pIdx})" class="text-rose-500 hover:underline">🗑️ Удалить абзац</button>
+            </div>`;
+          para.forEach((sent, sentIdx) => {
+            if (!sent.ru) hasUntranslated = true;
+            const sid = `${sec.id}_p${pIdx}_s${sentIdx}`;
+            html += renderSentenceHTML(sid, sent, secIdx, pIdx, sentIdx);
+          });
+          html += `</div>`;
+        });
+
+        if (state.editMode) {
+          html += `
+            <div class="mt-2 mb-4 font-sans-reader">
+              <button onclick="addParagraphToSection(${secIdx})" class="px-3 py-1.5 rounded-lg border border-dashed text-xs font-medium hover:opacity-80" style="border-color: var(--accent); color: var(--accent);">
+                ➕ Добавить абзац в раздел
+              </button>
+            </div>`;
+        }
+
+        if (sec.keywordsEn) {
+          html += `
+            <div class="mt-5 pt-3 border-t text-sm font-sans-reader" style="border-color: var(--border-color);">
+              <div><strong style="color: var(--text-main);">Keywords:</strong> <span style="color: var(--text-secondary);">${escapeHtml(sec.keywordsEn)}</span></div>
+              <div class="mt-1 text-xs" style="color: var(--text-muted);"><strong>Ключевые слова:</strong> ${escapeHtml(sec.keywordsRu || '')}</div>
+            </div>`;
+        }
+        html += `</div>`;
+      });
+
+      container.innerHTML = html;
+      document.getElementById('btn-ai-batch').classList.toggle('hidden', !hasUntranslated);
+      applyReaderClasses();
+    }
+
+    function renderSentenceHTML(sid, sentObj, secIdx, pIdx, sIdx) {
+      if (state.editMode && state.editingSid === sid) {
+        return `
+          <div class="my-3 p-3.5 rounded-xl border font-sans-reader space-y-2.5" style="background-color: var(--bg-subtle); border-color: var(--accent);">
+            <div class="text-xs font-bold" style="color: var(--accent);">✏️ Редактирование предложения</div>
+            <textarea id="inline-en" rows="3" class="w-full px-3 py-2 rounded-lg border text-sm outline-none font-serif-reader" style="background-color: var(--bg-surface); border-color: var(--border-color); color: var(--text-main);">${escapeHtml(sentObj.en)}</textarea>
+            <textarea id="inline-ru" rows="2" placeholder="Перевод на русский (можно оставить пустым для ИИ)" class="w-full px-3 py-2 rounded-lg border text-xs sm:text-sm outline-none" style="background-color: var(--bg-surface); border-color: var(--border-color); color: var(--text-main);">${escapeHtml(sentObj.ru || '')}</textarea>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <input id="inline-tag" type="text" value="${escapeHtml(sentObj.tag || '')}" placeholder="Грамматический тег (например: Future Simple Passive)" class="flex-1 min-w-[180px] px-2.5 py-1.5 rounded-lg border text-xs outline-none" style="background-color: var(--bg-surface); border-color: var(--border-color); color: var(--text-main);" />
+              <div class="flex items-center gap-1.5">
+                <button onclick="cancelInlineEdit()" class="px-3 py-1.5 rounded-lg border text-xs font-medium" style="border-color: var(--border-color);">Отмена</button>
+                <button onclick="saveInlineEdit(${secIdx}, ${pIdx}, ${sIdx})" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-white" style="background-color: var(--accent);">Сохранить</button>
+              </div>
+            </div>
+          </div>`;
+      }
+
+      const tokens = tokenizeSentence(sentObj.en);
+      const vpMap = detectVerbPhrases(tokens);
+      const clicheSet = detectClicheIndices(sentObj.en, tokens);
+      sentenceStore[sid] = { sentObj, tokens, vpMap, secIdx, pIdx, sIdx };
+
+      let wordsHtml = '';
+      tokens.forEach(tok => {
+        if (tok.type === 'word') {
+          const vp = vpMap[tok.idx];
+          const hasExc = !!getExceptionInfo(tok.raw);
+          const classes = ['w-tok'];
+          if (vp) classes.push(vp.cls);
+          if (hasExc) classes.push('w-exc');
+          if (clicheSet.has(tok.idx)) classes.push('w-cliche');
+          wordsHtml += `<span class="${classes.join(' ')}" data-sid="${sid}" data-tid="${tok.idx}" onclick="onWordClick(event, '${sid}', ${tok.idx})">${escapeHtml(tok.raw)}</span>`;
+        } else {
+          wordsHtml += escapeHtml(tok.raw);
+        }
+      });
+
+      const isOpen = state.allTransOn ? 'open' : '';
+      const editBtns = pIdx >= 0 ? `
+        <span class="edit-controls items-center gap-1 ml-1 mr-1.5 font-sans-reader align-middle">
+          <button type="button" onclick="startInlineEdit('${sid}')" title="Изменить предложение" class="px-1.5 py-0.5 rounded border text-[10px] hover:opacity-80" style="background-color: var(--bg-subtle); border-color: var(--border-color);">✏️</button>
+          <button type="button" onclick="insertSentenceAfter(${secIdx}, ${pIdx}, ${sIdx})" title="Вставить предложение после" class="px-1.5 py-0.5 rounded border text-[10px] hover:opacity-80" style="background-color: var(--bg-subtle); border-color: var(--border-color);">➕</button>
+          <button type="button" onclick="deleteSentence(${secIdx}, ${pIdx}, ${sIdx})" title="Удалить предложение" class="px-1.5 py-0.5 rounded border text-[10px] text-rose-500 hover:opacity-80" style="background-color: var(--bg-subtle); border-color: var(--border-color);">🗑️</button>
+        </span>` : `
+        <span class="edit-controls items-center gap-1 ml-1 mr-1.5 font-sans-reader align-middle">
+          <button type="button" onclick="startInlineEdit('${sid}')" title="Изменить заголовок" class="px-1.5 py-0.5 rounded border text-[10px]" style="background-color: var(--bg-subtle); border-color: var(--border-color);">✏️</button>
+        </span>`;
+
+      const ruContent = sentObj.ru
+        ? escapeHtml(sentObj.ru)
+        : `<span class="italic text-xs" style="color: var(--text-muted);">Нажмите RU для автоматического ИИ-перевода...</span>`;
+      const rateLabel = formatRate(state.speechRate);
+
+      return `
+        <span class="sent-wrap">
+          ${wordsHtml}<button type="button" class="ru-trigger ${isOpen}" id="trig-${sid}" title="Показать перевод предложения" onclick="toggleSentenceTrans('${sid}')">RU</button>${editBtns}
+        </span>
+        <div class="sent-trans-box ${isOpen}" id="trans-${sid}">
+          <div id="trans-text-${sid}" class="text-sm sm:text-[15px] leading-relaxed mb-2" style="color: var(--text-main);">${ruContent}</div>
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t text-[11px]" style="border-color: var(--border-color);">
+            <span id="trans-tag-${sid}" class="px-2 py-0.5 rounded-md font-medium" style="background-color: var(--accent-soft); color: var(--accent);">📌 ${escapeHtml(sentObj.tag || 'Academic English')}</span>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <div class="flex items-center gap-0.5 p-0.5 rounded-lg border" style="background-color: var(--bg-surface); border-color: var(--border-color);">
+                <button type="button" onclick="setSpeechRate(0.5, '${sid}')" data-rate="0.5" class="speed-pill px-1.5 py-0.5 rounded text-[10px] font-semibold">0.5x</button>
+                <button type="button" onclick="setSpeechRate(0.75, '${sid}')" data-rate="0.75" class="speed-pill px-1.5 py-0.5 rounded text-[10px] font-semibold">0.75x</button>
+                <button type="button" onclick="setSpeechRate(1, '${sid}')" data-rate="1" class="speed-pill px-1.5 py-0.5 rounded text-[10px] font-semibold">1.0x</button>
+                <button type="button" onclick="setSpeechRate(1.25, '${sid}')" data-rate="1.25" class="speed-pill px-1.5 py-0.5 rounded text-[10px] font-semibold">1.25x</button>
+              </div>
+              <button type="button" onclick="speakSentence('${sid}', this)" class="px-2.5 py-1 rounded-lg border font-medium hover:opacity-80 flex items-center gap-1" style="background-color: var(--bg-surface); border-color: var(--border-color); color: var(--text-main);">
+                <span>🔊 Озвучить</span>
+                <span class="speed-badge font-semibold" style="color: var(--accent);">${rateLabel}</span>
+              </button>
+              <button type="button" onclick="stopSpeech()" class="stop-speak-btn hidden px-2 py-1 rounded-lg border font-medium text-rose-600 dark:text-rose-400 hover:opacity-80" style="background-color: var(--bg-surface); border-color: var(--border-color);">
+                ⏹ Стоп
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 8. INTERACTIVE WORD POPOVER & SENTENCE TRANSLATION (HYBRID LOCAL + AI)
+    // =========================================================================
+    async function onWordClick(event, sid, tid) {
+      event.stopPropagation();
+      const entry = sentenceStore[sid];
+      if (!entry) return;
+      const tok = entry.tokens.find(t => t.idx === tid);
+      if (!tok) return;
+
+      // Clear previous word highlights
+      document.querySelectorAll('.w-tok.w-active').forEach(el => el.classList.remove('w-active'));
+
+      const vp = entry.vpMap[tid];
+      if (vp) {
+        vp.ids.forEach(id => {
+          const el = document.querySelector(`.w-tok[data-sid="${sid}"][data-tid="${id}"]`);
+          if (el) el.classList.add('w-active');
+        });
+      } else {
+        event.currentTarget.classList.add('w-active');
+      }
+
+      const displayWord = tok.raw;
+      const localInfo = lookupWordLocal(displayWord);
+      const excInfo = getExceptionInfo(displayWord);
+      // Speak buttons & interactive speed pills inside popover
+      const speakTarget = vp ? vp.phrase : displayWord;
+      const popSpeakBtn = document.getElementById('pop-speak');
+      popSpeakBtn.onclick = () => speakText(speakTarget, state.speechRate, popSpeakBtn);
+      document.querySelectorAll('.pop-speed-btn').forEach(btn => {
+        btn.onclick = (ev) => {
+          ev.stopPropagation();
+          const newRate = parseFloat(btn.dataset.rate);
+          setSpeechRate(newRate);
+          speakText(speakTarget, newRate, popSpeakBtn);
+        };
+      });
+      syncSpeedUI();
+
+      // Verb phrase block
+      const vpBlock = document.getElementById('pop-verb-block');
+      if (vp) {
+        vpBlock.classList.remove('hidden');
+        document.getElementById('pop-vp-phrase').textContent = vp.phrase;
+        document.getElementById('pop-vp-tense').textContent = vp.tense;
+        document.getElementById('pop-vp-formula').textContent = `Формула: ${vp.formula}`;
+        document.getElementById('pop-vp-base').textContent = vp.base || '';
+        document.getElementById('pop-vp-why').textContent = vp.why || '';
+      } else {
+        vpBlock.classList.add('hidden');
+      }
+
+      // Exception block
+      const excBlock = document.getElementById('pop-exc-block');
+      if (excInfo) {
+        excBlock.classList.remove('hidden');
+        document.getElementById('pop-exc-title').textContent = excInfo.title;
+        document.getElementById('pop-exc-body').textContent = excInfo.body;
+      } else {
+        excBlock.classList.add('hidden');
+      }
+
+      state.activePopWord = {
+        word: displayWord.toLowerCase().replace(/’/g, "'"),
+        display: displayWord,
+        ru: localInfo?.ru || '',
+        pos: localInfo?.pos || 'Слово',
+        ipa: localInfo?.ipa || '',
+        note: vp ? `${vp.tense} (${vp.formula})` : (excInfo ? excInfo.title : '')
+      };
+      updatePopSaveButton();
+
+      // Show & position popover
+      pop.classList.remove('hidden');
+      backdrop.classList.remove('hidden');
+      positionPopover(event.currentTarget);
+
+      // Fetch AI/fallback lookup if not in local dictionary
+      if (!localInfo) {
+        try {
+          const prompt = `Explain the academic English word "${displayWord}" in Russian inside the context: "${entry.sentObj.en}". Return JSON with: ru (concise contextual Russian translation), pos (Russian part of speech), ipa (British IPA transcription), base (dictionary lemma), exc (brief Russian grammar/irregularity note if any, else empty string).`;
+          const schema = {
+            type: "OBJECT",
+            properties: {
+              ru: { type: "STRING" },
+              pos: { type: "STRING" },
+              ipa: { type: "STRING" },
+              base: { type: "STRING" },
+              exc: { type: "STRING" }
+            },
+            required: ["ru", "pos"]
+          };
+          const res = await callGeminiStructured(
+            prompt,
+            "You are an expert English-Russian academic dictionary assistant.",
+            schema
+          );
+          const key = displayWord.toLowerCase().replace(/’/g, "'");
+          const cached = {
+            ru: res.ru || 'Перевод недоступен',
+            pos: res.pos || 'Академическая лексика',
+            ipa: res.ipa || '',
+            base: res.base || key,
+            exc: res.exc || ''
+          };
+          state.wordCache[key] = cached;
+          localStorage.setItem('ae_wordCache', JSON.stringify(state.wordCache));
+
+          // Update popover if still open on the same word
+          if (state.activePopWord && state.activePopWord.word === key) {
+            document.getElementById('pop-ru').textContent = cached.ru;
+            document.getElementById('pop-pos').textContent = cached.pos;
+            document.getElementById('pop-ipa').textContent = cached.ipa;
+            state.activePopWord.ru = cached.ru;
+            state.activePopWord.pos = cached.pos;
+            state.activePopWord.ipa = cached.ipa;
+            if (!excInfo && cached.exc) {
+              excBlock.classList.remove('hidden');
+              document.getElementById('pop-exc-title').textContent = 'Грамматическая заметка';
+              document.getElementById('pop-exc-body').textContent = cached.exc;
+            }
+          }
+        } catch (err) {
+          document.getElementById('pop-ru').textContent = 'Не удалось загрузить перевод (проверьте сеть)';
+          document.getElementById('pop-pos').textContent = 'Ошибка сети';
+        }
+      }
+    }
+
+    function positionPopover(targetEl) {
+      const pop = document.getElementById('word-popover');
+      if (window.innerWidth < 640) {
+        pop.style.top = '';
+        pop.style.left = '';
+        pop.style.bottom = '0px';
+        return;
+      }
+      pop.style.bottom = 'auto';
+      const rect = targetEl.getBoundingClientRect();
+      const popW = pop.offsetWidth || 370;
+      const popH = pop.offsetHeight || 260;
+
+      let left = rect.left + rect.width / 2 - popW / 2;
+      left = Math.max(12, Math.min(window.innerWidth - popW - 12, left));
+
+      let top = rect.bottom + 10;
+      if (top + popH > window.innerHeight - 12) {
+        top = Math.max(12, rect.top - popH - 10);
+      }
+      pop.style.left = left + 'px';
+      pop.style.top = top + 'px';
+    }
+
+    function closePopover() {
+      document.getElementById('word-popover').classList.add('hidden');
+      document.getElementById('popover-backdrop').classList.add('hidden');
+      document.querySelectorAll('.w-tok.w-active').forEach(el => el.classList.remove('w-active'));
+      state.activePopWord = null;
+    }
+
+    async function toggleSentenceTrans(sid) {
+      const box = document.getElementById('trans-' + sid);
+      const trig = document.getElementById('trig-' + sid);
+      if (!box || !trig) return;
+
+      const willOpen = !box.classList.contains('open');
+      box.classList.toggle('open', willOpen);
+      trig.classList.toggle('open', willOpen);
+
+      const entry = sentenceStore[sid];
+      if (willOpen && entry && !entry.sentObj.ru) {
+        const textEl = document.getElementById('trans-text-' + sid);
+        const tagEl = document.getElementById('trans-tag-' + sid);
+        textEl.innerHTML = `<span class="italic text-xs" style="color: var(--accent);">⏳ Переводим предложение...</span>`;
+        try {
+          const prompt = `Translate this academic English sentence into accurate academic Russian and provide its primary English tense/voice tag.\nSentence: "${entry.sentObj.en}"`;
+          const schema = {
+            type: "OBJECT",
+            properties: {
+              ru: { type: "STRING" },
+              tag: { type: "STRING" }
+            },
+            required: ["ru", "tag"]
+          };
+          const res = await callGeminiStructured(
+            prompt,
+            "You are an expert academic English-Russian translator.",
+            schema
+          );
+          entry.sentObj.ru = res.ru || '';
+          entry.sentObj.tag = res.tag || detectSentenceGrammarTag(entry.sentObj.en);
+          textEl.textContent = entry.sentObj.ru;
+          tagEl.textContent = '📌 ' + entry.sentObj.tag;
+          saveDocs();
+        } catch (err) {
+          textEl.innerHTML = `<span class="text-xs text-rose-500">Не удалось перевести предложение. Попробуйте ещё раз.</span>`;
+        }
+      }
+    }
+
+    async function translateUntranslatedBatch() {
+      const doc = getActiveDoc();
+      const missing = [];
+      doc.sections.forEach(sec => {
+        if (sec.headingSentence && !sec.headingSentence.ru) missing.push(sec.headingSentence);
+        sec.paragraphs.forEach(p => p.forEach(s => { if (!s.ru) missing.push(s); }));
+      });
+      if (!missing.length) {
+        showToast('Все предложения уже переведены!');
+        return;
+      }
+
+      const btn = document.getElementById('btn-ai-batch');
+      btn.disabled = true;
+      const origHtml = btn.innerHTML;
+      btn.innerHTML = `<span class="animate-spin inline-block">⏳</span> Перевод...`;
+
+      try {
+        const chunkSize = 8;
+        for (let i = 0; i < missing.length; i += chunkSize) {
+          const chunk = missing.slice(i, i + chunkSize);
+          showToast(`Перевод предложений ${Math.min(i + chunkSize, missing.length)} из ${missing.length}...`);
+          const prompt = `Translate each academic English sentence into precise academic Russian and identify its main English tense/voice tag. Return a JSON array in the exact same order.\nSentences:\n` +
+            chunk.map((c, idx) => `${idx + 1}. ${c.en}`).join('\n');
+          const schema = {
+            type: "ARRAY",
+            items: {
+              type: "OBJECT",
+              properties: {
+                ru: { type: "STRING" },
+                tag: { type: "STRING" }
+              },
+              required: ["ru", "tag"]
+            }
+          };
+          const translated = await callGeminiStructured(
+            prompt,
+            "You are an expert academic English-Russian translator.",
+            schema
+          );
+          const list = Array.isArray(translated)
+            ? translated
+            : (Object.values(translated || {}).find(Array.isArray) || []);
+          chunk.forEach((c, idx) => {
+            if (list[idx] && list[idx].ru) {
+              c.ru = list[idx].ru;
+              c.tag = list[idx].tag || detectSentenceGrammarTag(c.en);
+            }
+          });
+        }
+        saveDocs();
+        renderReader();
+        showToast('Все предложения успешно переведены!');
+      } catch (err) {
+        showToast('Ошибка перевода — проверьте подключение к сети');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = origHtml;
+      }
+    }
+
+    // =========================================================================
+    // 9. SPEECH SYNTHESIS (TTS) WITH PERSISTENT SPEED & CHROME/SAFARI FIXES
+    // =========================================================================
+    function formatRate(r) {
+      const n = parseFloat(r) || 1.0;
+      return n === 1 ? '1.0x' : `${n}x`;
+    }
+
+    function initVoices() {
+      if (!('speechSynthesis' in window)) return;
+      const load = () => {
+        const list = window.speechSynthesis.getVoices();
+        if (list && list.length) state.cachedVoices = list;
+      };
+      load();
+      window.speechSynthesis.onvoiceschanged = load;
+    }
+
+    function pickEnglishVoice() {
+      const voices = state.cachedVoices.length
+        ? state.cachedVoices
+        : (('speechSynthesis' in window) ? window.speechSynthesis.getVoices() : []);
+      if (!voices.length) return null;
+
+      if (state.voiceAccent === 'en-US') {
+        return voices.find(v => /en[-_]US/i.test(v.lang) && /Google|Natural|Samantha|Aria/i.test(v.name))
+          || voices.find(v => /en[-_]US/i.test(v.lang))
+          || voices.find(v => /^en/i.test(v.lang));
+      }
+      if (state.voiceAccent === 'en-GB') {
+        return voices.find(v => /en[-_]GB/i.test(v.lang) && /Google|Natural|Daniel|Libby/i.test(v.name))
+          || voices.find(v => /en[-_]GB/i.test(v.lang))
+          || voices.find(v => /^en/i.test(v.lang));
+      }
+      return voices.find(v => /^en[-_](US|GB)/i.test(v.lang) && /Google|Natural/i.test(v.name))
+        || voices.find(v => /^en[-_](US|GB)/i.test(v.lang))
+        || voices.find(v => /^en/i.test(v.lang));
+    }
+
+    function syncSpeedUI() {
+      const current = parseFloat(state.speechRate) || 1.0;
+      const label = formatRate(current);
+      document.querySelectorAll('.speed-pill').forEach(btn => {
+        const r = parseFloat(btn.dataset.rate);
+        btn.classList.toggle('active-speed', Math.abs(r - current) < 0.01);
+      });
+      document.querySelectorAll('.speed-badge').forEach(el => {
+        el.textContent = label;
+      });
+    }
+
+    function setSpeechRate(rate, replaySid = null) {
+      const clamped = Math.max(0.5, Math.min(1.5, parseFloat(rate) || 1.0));
+      state.speechRate = clamped;
+      localStorage.setItem('ae_speechRate', String(clamped));
+      syncSpeedUI();
+      if (replaySid) {
+        speakSentence(replaySid);
+      } else {
+        showToast(`Скорость озвучки: ${formatRate(clamped)}`);
+      }
+    }
+
+    function clearSpeakVisuals() {
+      state.isSpeaking = false;
+      if (state.activeSpeakBtn) {
+        state.activeSpeakBtn.classList.remove('speaking-pulse');
+        state.activeSpeakBtn = null;
+      }
+      document.querySelectorAll('.stop-speak-btn').forEach(b => b.classList.add('hidden'));
+    }
+
+    function stopSpeech() {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+      clearTimeout(window._speakTimer);
+      clearSpeakVisuals();
+    }
+
+    function speakText(text, rate = null, triggerBtn = null) {
+      if (!('speechSynthesis' in window)) {
+        showToast('Озвучивание не поддерживается вашим браузером');
+        return;
+      }
+      const cleanText = (text || '').trim();
+      if (!cleanText) return;
+
+      const appliedRate = Math.max(0.5, Math.min(1.5, parseFloat(rate !== null ? rate : state.speechRate) || 1.0));
+      window.speechSynthesis.cancel();
+      clearTimeout(window._speakTimer);
+      clearSpeakVisuals();
+
+      // Small delay ensures Chrome/Edge/Safari apply the new rate cleanly after cancel()
+      window._speakTimer = setTimeout(() => {
+        const utter = new SpeechSynthesisUtterance(cleanText);
+        utter.rate = appliedRate;
+        utter.lang = state.voiceAccent === 'auto' ? 'en-US' : state.voiceAccent;
+        const voice = pickEnglishVoice();
+        if (voice) {
+          utter.voice = voice;
+          utter.lang = voice.lang;
+        }
+
+        state.isSpeaking = true;
+        if (triggerBtn) {
+          state.activeSpeakBtn = triggerBtn;
+          triggerBtn.classList.add('speaking-pulse');
+        }
+        if (cleanText.length > 40) {
+          document.querySelectorAll('.stop-speak-btn').forEach(b => b.classList.remove('hidden'));
+        }
+
+        utter.onend = () => clearSpeakVisuals();
+        utter.onerror = () => clearSpeakVisuals();
+        window.speechSynthesis.speak(utter);
+      }, 45);
+    }
+
+    function speakSentence(sid, triggerBtn = null) {
+      const entry = sentenceStore[sid];
+      if (entry) speakText(entry.sentObj.en, state.speechRate, triggerBtn);
+    }
+
+    // =========================================================================
+    // 9B. SETTINGS MODAL & JSON BACKUP (FOR RENDER DEPLOYMENT)
+    // =========================================================================
+    function openSettingsModal() {
+      document.getElementById('settings-accent').value = state.voiceAccent || 'auto';
+      document.getElementById('settings-api-key').value = state.geminiApiKey || '';
+      document.getElementById('settings-modal').classList.remove('hidden');
+    }
+
+    function closeSettingsModal() {
+      document.getElementById('settings-modal').classList.add('hidden');
+    }
+
+    function saveSettings() {
+      state.voiceAccent = document.getElementById('settings-accent').value || 'auto';
+      state.geminiApiKey = document.getElementById('settings-api-key').value.trim();
+      localStorage.setItem('ae_voiceAccent', state.voiceAccent);
+      localStorage.setItem('ae_geminiApiKey', state.geminiApiKey);
+      closeSettingsModal();
+      showToast('Настройки сохранены');
+    }
+
+    function exportBackupJSON() {
+      const payload = {
+        version: 2,
+        exportedAt: new Date().toISOString(),
+        docs: state.docs,
+        savedWords: state.savedWords,
+        wordCache: state.wordCache
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `academic-english-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Резервная копия скачана');
+    }
+
+    function importBackupJSON(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const data = JSON.parse(e.target.result);
+          if (Array.isArray(data.docs) && data.docs.length > 0) {
+            state.docs = data.docs;
+            state.activeDocId = state.docs[0].id;
+            saveDocs();
+          }
+          if (Array.isArray(data.savedWords)) {
+            state.savedWords = data.savedWords;
+            localStorage.setItem('ae_savedWords', JSON.stringify(state.savedWords));
+          }
+          if (data.wordCache && typeof data.wordCache === 'object') {
+            state.wordCache = { ...state.wordCache, ...data.wordCache };
+            localStorage.setItem('ae_wordCache', JSON.stringify(state.wordCache));
+          }
+          renderDocSelector();
+          renderSectionPills();
+          renderReader();
+          updateSavedBadge();
+          closeSettingsModal();
+          showToast('Резервная копия успешно загружена!');
+        } catch (err) {
+          showToast('Ошибка: некорректный JSON-файл');
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'en-GB';
+      utter.rate = rate;
+      const voices = window.speechSynthesis.getVoices();
+      const enVoice = voices.find(v => /^en[-_](GB|US)/i.test(v.lang)) || voices.find(v => /^en/i.test(v.lang));
+      if (enVoice) utter.voice = enVoice;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function speakSentence(sid) {
+      const entry = sentenceStore[sid];
+      if (entry) speakText(entry.sentObj.en, 0.95);
+    }
+
+    // =========================================================================
+    // 10. SAVED VOCABULARY, GRAMMAR TABLES, FLASHCARDS & QUIZ
+    // =========================================================================
+    function updateSavedBadge() {
+      document.getElementById('saved-count-badge').textContent = state.savedWords.length;
+    }
+
+    function updatePopSaveButton() {
+      const btn = document.getElementById('pop-save-btn');
+      if (!state.activePopWord) return;
+      const exists = state.savedWords.some(w => w.word === state.activePopWord.word);
+      if (exists) {
+        btn.textContent = '★ Сохранено в словаре (удалить)';
+        btn.style.backgroundColor = 'var(--accent-soft)';
+        btn.style.borderColor = 'var(--accent)';
+        btn.style.color = 'var(--accent)';
+      } else {
+        btn.textContent = '☆ Сохранить в мой словарь';
+        btn.style.backgroundColor = 'var(--bg-subtle)';
+        btn.style.borderColor = 'var(--border-color)';
+        btn.style.color = 'var(--text-main)';
+      }
+    }
+
+    function toggleSaveCurrentWord() {
+      if (!state.activePopWord) return;
+      const idx = state.savedWords.findIndex(w => w.word === state.activePopWord.word);
+      if (idx >= 0) {
+        state.savedWords.splice(idx, 1);
+        showToast('Слово удалено из словаря');
+      } else {
+        state.savedWords.unshift({
+          word: state.activePopWord.word,
+          ipa: state.activePopWord.ipa || '',
+          pos: state.activePopWord.pos || 'Слово',
+          ru: state.activePopWord.ru || '—',
+          note: state.activePopWord.note || ''
+        });
+        showToast('Слово добавлено в личный словарь');
+      }
+      localStorage.setItem('ae_savedWords', JSON.stringify(state.savedWords));
+      updateSavedBadge();
+      updatePopSaveButton();
+    }
+
+    function renderGrammarTables() {
+      const irrBody = document.getElementById('irregular-table-body');
+      irrBody.innerHTML = IRREGULAR_VERBS.map(v => `
+        <tr>
+          <td class="p-3 font-mono font-semibold text-xs">${escapeHtml(v.forms)}</td>
+          <td class="p-3">${escapeHtml(v.ru)}</td>
+          <td class="p-3 text-xs" style="color: var(--text-secondary);">${escapeHtml(v.note)}</td>
+        </tr>`).join('');
+
+      const excBody = document.getElementById('exceptions-table-body');
+      excBody.innerHTML = ACADEMIC_EXCEPTIONS.map(e => `
+        <tr>
+          <td class="p-3 font-semibold">${escapeHtml(e.word)}</td>
+          <td class="p-3 text-xs"><span class="px-2 py-0.5 rounded-full" style="background-color: var(--accent-soft); color: var(--accent);">${escapeHtml(e.cat)}</span></td>
+          <td class="p-3 text-xs" style="color: var(--text-secondary);">${escapeHtml(e.note)}</td>
+        </tr>`).join('');
+    }
+
+    function getActiveDeck() {
+      return state.vocabDeck === 'top25' ? TOP25_TERMS : state.savedWords;
+    }
+
+    function setVocabDeck(deck) {
+      state.vocabDeck = deck;
+      state.cardIdx = 0;
+      renderVocab();
+    }
+
+    function setTrainerMode(tMode) {
+      state.trainerMode = tMode;
+      renderVocab();
+    }
+
+    function renderVocab() {
+      ['top25', 'saved'].forEach(d => {
+        const b = document.getElementById('deck-' + d);
+        b.style.backgroundColor = state.vocabDeck === d ? 'var(--bg-surface)' : 'transparent';
+        b.style.color = state.vocabDeck === d ? 'var(--accent)' : 'var(--text-secondary)';
+      });
+      ['cards', 'quiz', 'list'].forEach(m => {
+        const b = document.getElementById('tr-' + m);
+        b.style.backgroundColor = state.trainerMode === m ? 'var(--accent-soft)' : 'transparent';
+        b.style.color = state.trainerMode === m ? 'var(--accent)' : 'var(--text-secondary)';
+        document.getElementById('trainer-' + m).classList.toggle('hidden', state.trainerMode !== m);
+      });
+
+      if (state.trainerMode === 'cards') renderFlashcard();
+      else if (state.trainerMode === 'quiz') nextQuizQuestion();
+      else renderVocabList();
+    }
+
+    function renderFlashcard() {
+      const deck = getActiveDeck();
+      const emptyEl = document.getElementById('flashcard-empty');
+      const stageEl = document.getElementById('flashcard-stage');
+      if (!deck.length) {
+        emptyEl.classList.remove('hidden');
+        stageEl.classList.add('hidden');
+        return;
+      }
+      emptyEl.classList.add('hidden');
+      stageEl.classList.remove('hidden');
+      state.cardIdx = ((state.cardIdx % deck.length) + deck.length) % deck.length;
+      const item = deck[state.cardIdx];
+      document.getElementById('flip-inner').classList.remove('flipped');
+      document.getElementById('fc-pos').textContent = item.pos || 'Термин';
+      document.getElementById('fc-word').textContent = item.word;
+      document.getElementById('fc-ipa').textContent = item.ipa || '';
+      document.getElementById('fc-ru').textContent = item.ru;
+      document.getElementById('fc-note').textContent = item.note || '';
+      document.getElementById('fc-counter').textContent = `${state.cardIdx + 1} / ${deck.length}`;
+    }
+
+    function flipCard() {
+      document.getElementById('flip-inner').classList.toggle('flipped');
+    }
+    function nextCard() { state.cardIdx++; renderFlashcard(); }
+    function prevCard() { state.cardIdx--; renderFlashcard(); }
+
+    function nextQuizQuestion() {
+      const deck = getActiveDeck();
+      const pool = deck.length >= 4 ? deck : TOP25_TERMS;
+      const q = pool[Math.floor(Math.random() * pool.length)];
+      state.quizCurrent = q;
+
+      const distractors = TOP25_TERMS.filter(t => t.word !== q.word).sort(() => Math.random() - 0.5).slice(0, 3);
+      const options = [q, ...distractors].sort(() => Math.random() - 0.5);
+
+      document.getElementById('quiz-word').textContent = q.word;
+      document.getElementById('quiz-score').textContent = `Счёт: ${state.quizScore}`;
+      document.getElementById('quiz-feedback').textContent = '';
+
+      const optsEl = document.getElementById('quiz-options');
+      optsEl.innerHTML = options.map((opt, i) => `
+        <button onclick="answerQuiz(${i}, ${opt.word === q.word})" class="quiz-opt text-left px-4 py-2.5 rounded-xl border text-sm font-medium transition-all hover:opacity-85" style="background-color: var(--bg-surface); border-color: var(--border-color);">
+          ${escapeHtml(opt.ru)}
+        </button>`).join('');
+    }
+
+    function answerQuiz(idx, isCorrect) {
+      const btns = document.querySelectorAll('.quiz-opt');
+      btns.forEach(b => b.disabled = true);
+      const fb = document.getElementById('quiz-feedback');
+      if (isCorrect) {
+        state.quizScore++;
+        btns[idx].style.borderColor = '#10b981';
+        btns[idx].style.backgroundColor = 'rgba(16, 185, 129, 0.14)';
+        fb.innerHTML = `<span class="text-emerald-600 dark:text-emerald-400">✅ Верно! ${escapeHtml(state.quizCurrent.note || '')}</span>`;
+      } else {
+        btns[idx].style.borderColor = '#f43f5e';
+        btns[idx].style.backgroundColor = 'rgba(244, 63, 94, 0.12)';
+        fb.innerHTML = `<span class="text-rose-600 dark:text-rose-400">❌ Правильный ответ: <strong>${escapeHtml(state.quizCurrent.ru)}</strong></span>`;
+      }
+      document.getElementById('quiz-score').textContent = `Счёт: ${state.quizScore}`;
+    }
+
+    function renderVocabList() {
+      const deck = getActiveDeck();
+      const cont = document.getElementById('vocab-list-container');
+      if (!deck.length) {
+        cont.innerHTML = `<div class="p-8 text-center text-sm" style="color: var(--text-muted);">Список пока пуст.</div>`;
+        return;
+      }
+      cont.innerHTML = deck.map((item, i) => `
+        <div class="p-3.5 flex items-center justify-between gap-3" style="background-color: var(--bg-surface);">
+          <div>
+            <div class="flex items-center gap-2">
+              <strong class="text-sm">${escapeHtml(item.word)}</strong>
+              <span class="text-xs font-mono" style="color: var(--text-muted);">${escapeHtml(item.ipa || '')}</span>
+            </div>
+            <div class="text-xs sm:text-sm mt-0.5" style="color: var(--text-secondary);">${escapeHtml(item.ru)}</div>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button onclick="speakText('${escapeHtml(item.word).replace(/'/g, "\\'")}', null, this)" class="px-2.5 py-1 rounded-lg border text-xs" style="border-color: var(--border-color);">🔊</button>
+            ${state.vocabDeck === 'saved' ? `<button onclick="removeSavedWord(${i})" class="px-2 py-1 rounded-lg border text-xs text-rose-500" style="border-color: var(--border-color);">🗑️</button>` : ''}
+          </div>
+        </div>`).join('');
+    }
+
+    function removeSavedWord(idx) {
+      state.savedWords.splice(idx, 1);
+      localStorage.setItem('ae_savedWords', JSON.stringify(state.savedWords));
+      updateSavedBadge();
+      renderVocabList();
+    }
+
+    // Close popover when clicking outside
+    document.addEventListener('click', (e) => {
+      const pop = document.getElementById('word-popover');
+      if (!pop.classList.contains('hidden') && !pop.contains(e.target) && !e.target.closest('.w-tok')) {
+        closePopover();
+      }
+    });
+
+    // =========================================================================
+    // 11. INITIALIZATION
+    // =========================================================================
+    window.onload = function () {
+      initDocs();
+      initVoices();
+      setTheme(state.theme);
+      renderDocSelector();
+      renderSectionPills();
+      renderGrammarTables();
+      updateSavedBadge();
+      switchMode('reader');
+      renderReader();
+      syncSpeedUI();
+    };
+  </script>
+</body>
+</html>
